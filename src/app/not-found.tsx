@@ -1,54 +1,44 @@
 'use client';
 
-import React from 'react';
 import { useRouter } from 'next/navigation';
-import Icon from '@/components/ui/AppIcon';
 
 export default function NotFound() {
   const router = useRouter();
 
   const handleGoHome = () => {
-    router?.push('/');
+    router.push('/');
   };
 
   const handleGoBack = () => {
-    if (typeof window !== 'undefined') {
-      window.history?.back();
-    }
+    window.history.back();
   };
 
   return (
-    <div className="min-h-screen flex flex-col items-center justify-center bg-background p-4">
-      <div className="text-center max-w-md">
-        <div className="flex justify-center mb-6">
-          <div className="relative">
-            <h1 className="text-9xl font-bold text-primary opacity-20">404</h1>
-          </div>
-        </div>
-
-        <h2 className="text-2xl font-medium text-onBackground mb-2">Page Not Found</h2>
-        <p className="text-onBackground/70 mb-8">
-          The page you are looking for does not exist. Let&apos;s get you back!
+    <main className="page-container flex min-h-[70vh] items-center">
+      <div className="max-w-xl">
+        <p className="numeric-index">404</p>
+        <h1 className="heading-section mt-6">Page not found.</h1>
+        <p className="body-large mt-6 text-muted">
+          The page you are looking for does not exist. Let&apos;s get you back.
         </p>
-
-        <div className="flex flex-col sm:flex-row gap-4 justify-center">
+        <div className="mt-8 flex flex-col gap-4 sm:flex-row">
           <button
+            type="button"
             onClick={handleGoBack}
-            className="inline-flex items-center justify-center gap-2 bg-primary text-primary-foreground px-6 py-3 rounded-lg font-medium hover:bg-primary/90 transition-colors duration-200"
+            className="metadata border border-line px-5 py-3 text-foreground hover:border-signal"
           >
-            <Icon name="ArrowLeftIcon" size={16} />
             Go Back
           </button>
 
           <button
+            type="button"
             onClick={handleGoHome}
-            className="inline-flex items-center justify-center gap-2 border border-border bg-background text-foreground px-6 py-3 rounded-lg font-medium hover:bg-accent hover:text-accent-foreground transition-colors duration-200"
+            className="metadata border border-signal bg-signal px-5 py-3 text-background"
           >
-            <Icon name="HomeIcon" size={16} />
             Back to Home
           </button>
         </div>
       </div>
-    </div>
+    </main>
   );
 }

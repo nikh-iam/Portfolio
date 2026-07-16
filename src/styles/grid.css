@@ -1,0 +1,66 @@
+:root {
+  --grid-columns: 4;
+  --grid-gap: 0.75rem;
+}
+
+@media (min-width: 768px) {
+  :root {
+    --grid-columns: 8;
+    --grid-gap: 1rem;
+  }
+}
+
+@media (min-width: 1200px) {
+  :root {
+    --grid-columns: 12;
+    --grid-gap: 1.25rem;
+  }
+}
+
+.site-shell {
+  position: relative;
+  isolation: isolate;
+  min-height: 100vh;
+}
+
+.structural-grid {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background-image:
+    linear-gradient(to right, var(--line) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(241, 240, 236, 0.045) 1px, transparent 1px);
+  background-position: var(--page-padding) 0;
+  background-size:
+    calc((100vw - (var(--page-padding) * 2)) / var(--grid-columns)) 100%,
+    100% 8rem;
+  opacity: 0.52;
+}
+
+.page-container {
+  width: 100%;
+  padding-inline: var(--page-padding);
+}
+
+.grid-container {
+  display: grid;
+  grid-template-columns: repeat(var(--grid-columns), minmax(0, 1fr));
+  gap: var(--grid-gap);
+}
+
+.section-boundary {
+  border-top: 1px solid var(--line);
+}
+
+.section-space {
+  padding-block: var(--section-spacing);
+}
+
+.metadata-row {
+  display: grid;
+  grid-template-columns: repeat(var(--grid-columns), minmax(0, 1fr));
+  gap: var(--grid-gap);
+  border-top: 1px solid var(--line);
+  padding-top: 0.875rem;
+}

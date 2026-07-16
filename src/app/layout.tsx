@@ -1,24 +1,19 @@
 import React from 'react';
 import type { Metadata, Viewport } from 'next';
-import { DM_Sans, Fraunces } from 'next/font/google';
+import { Geist, Geist_Mono } from 'next/font/google';
 import '../styles/tailwind.css';
-import { SettingsProvider } from '@/components/SettingsProvider';
-import FloatingMusicButton from '@/components/FloatingMusicButton';
-import MobileScrollChrome from '@/components/MobileScrollChrome';
-import ReportBugButton from '@/components/ReportBugButton';
-import GridPreloader from './components/GridPreloader';
+import SiteHeader from '@/components/layout/SiteHeader';
+import SiteFooter from '@/components/layout/SiteFooter';
 
-const dmSans = DM_Sans({
+const geistSans = Geist({
   subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
-  variable: '--font-dm-sans',
+  variable: '--font-sans',
   display: 'swap',
 });
 
-const fraunces = Fraunces({
+const geistMono = Geist_Mono({
   subsets: ['latin'],
-  weight: ['400', '700'],
-  variable: '--font-fraunces',
+  variable: '--font-mono',
   display: 'swap',
 });
 
@@ -39,16 +34,14 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${dmSans.variable} ${fraunces.variable}`} suppressHydrationWarning>
-      <head suppressHydrationWarning />
-      <body className={dmSans.className} suppressHydrationWarning>
-        <SettingsProvider>
-          <MobileScrollChrome />
-          <GridPreloader />
+    <html lang="en" className={`${geistSans.variable} ${geistMono.variable}`}>
+      <body>
+        <div className="site-shell">
+          <div className="structural-grid" aria-hidden="true" />
+          <SiteHeader />
           {children}
-          <ReportBugButton />
-          <FloatingMusicButton />
-        </SettingsProvider>
+          <SiteFooter />
+        </div>
       </body>
     </html>
   );

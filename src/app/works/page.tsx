@@ -1,5 +1,5 @@
 import { redirect } from 'next/navigation';
 
 export default function WorksPage() {
-  redirect('/?tab=works');
+  redirect('/#work');
 }

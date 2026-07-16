@@ -1,0 +1,97 @@
+:root {
+  --background: #080808;
+  --surface: #111111;
+  --surface-raised: #171717;
+  --foreground: #f1f0ec;
+  --muted: #8d8d88;
+
+  --line: rgba(241, 240, 236, 0.14);
+  --line-strong: rgba(241, 240, 236, 0.32);
+
+  --signal: #ff3b1f;
+  --signal-soft: rgba(255, 59, 31, 0.14);
+
+  --page-padding: clamp(1rem, 3vw, 4rem);
+  --section-spacing: clamp(6rem, 12vw, 12rem);
+
+  --radius-small: 0.25rem;
+  --radius-medium: 0.75rem;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --duration-fast: 180ms;
+  --duration-medium: 500ms;
+  --duration-slow: 900ms;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--background);
+  color: var(--foreground);
+  scroll-behavior: auto;
+}
+
+body {
+  min-height: 100vh;
+  overflow-x: hidden;
+  overflow-x: clip;
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  text-rendering: geometricPrecision;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p,
+figure,
+blockquote {
+  margin: 0;
+}
+
+a {
+  color: inherit;
+  text-decoration-color: var(--signal);
+  text-underline-offset: 0.18em;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button {
+  color: inherit;
+}
+
+img,
+picture,
+video,
+canvas,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+::selection {
+  background: var(--signal);
+  color: var(--background);
+}
+
+:focus-visible {
+  outline: 2px solid var(--signal);
+  outline-offset: 4px;
+}

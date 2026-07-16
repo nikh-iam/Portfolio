@@ -1,7 +1,13 @@
 import React from 'react';
 import type { Metadata } from 'next';
-import PortfolioTabs from './components/PortfolioTabs';
-import type { PortfolioTabId } from '@/components/Header';
+import Hero from '@/components/home/Hero';
+import SelectedWork from '@/components/home/SelectedWork';
+import EngineeringProfile from '@/components/home/EngineeringProfile';
+import CapabilityMatrix from '@/components/home/CapabilityMatrix';
+import SystemMap from '@/components/home/SystemMap';
+import ExperienceTimeline from '@/components/home/ExperienceTimeline';
+import Principles from '@/components/home/Principles';
+import ContactSection from '@/components/home/ContactSection';
 
 export const metadata: Metadata = {
   title: 'Nikhil A Mathew - Systems Software Engineer',
@@ -15,20 +21,17 @@ export const metadata: Metadata = {
   },
 };
 
-type HomePageProps = {
-  searchParams?: Promise<{
-    tab?: string | string[];
-  }>;
-};
-
-const tabs: PortfolioTabId[] = ['home', 'works', 'skills', 'contact'];
-
-function getInitialTab(tab?: string | string[]): PortfolioTabId {
-  const value = Array.isArray(tab) ? tab[0] : tab;
-  return value && tabs.includes(value as PortfolioTabId) ? (value as PortfolioTabId) : 'home';
-}
-
-export default async function HomePage({ searchParams }: HomePageProps) {
-  const params = await searchParams;
-  return <PortfolioTabs initialTab={getInitialTab(params?.tab)} />;
+export default function HomePage() {
+  return (
+    <main>
+      <Hero />
+      <SelectedWork />
+      <EngineeringProfile />
+      <CapabilityMatrix />
+      <SystemMap />
+      <ExperienceTimeline />
+      <Principles />
+      <ContactSection />
+    </main>
+  );
 }
