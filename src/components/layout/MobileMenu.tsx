@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from 'react';
 import { cn } from '@/lib/utils';
 
 const links = [
-  { label: 'Index', href: '/' },
+  { label: 'Index', href: '/#hero' },
   { label: 'Work', href: '/#work' },
   { label: 'Profile', href: '/#profile' },
   { label: 'Contact', href: '/#contact' },
@@ -14,12 +14,14 @@ const links = [
 export default function MobileMenu() {
   const [open, setOpen] = useState(false);
   const triggerRef = useRef<HTMLButtonElement>(null);
+  const menuRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     if (!open) return undefined;
 
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
+    menuRef.current?.focus();
 
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
@@ -46,7 +48,7 @@ export default function MobileMenu() {
       <button
         ref={triggerRef}
         type="button"
-        className="metadata border border-line px-3 py-2 text-foreground"
+        className="metadata min-h-11 border border-line px-3 py-2 text-foreground"
         aria-label={open ? 'Close navigation menu' : 'Open navigation menu'}
         aria-expanded={open}
         aria-controls="mobile-menu"
@@ -56,12 +58,19 @@ export default function MobileMenu() {
       </button>
 
       <div
+        ref={menuRef}
         id="mobile-menu"
+        tabIndex={-1}
         className={cn(
-          'fixed inset-0 z-40 bg-background px-4 pb-8 pt-24 transition-opacity duration-200',
+          'fixed inset-0 z-40 bg-background px-4 pb-8 pt-20 transition-opacity duration-200',
           open ? 'pointer-events-auto opacity-100' : 'pointer-events-none opacity-0'
         )}
         aria-hidden={!open}
+        onKeyDown={(event) => {
+          if (event.key === 'Escape') {
+            closeMenu();
+          }
+        }}
       >
         <nav aria-label="Mobile navigation">
           <ul className="flex flex-col gap-4">
@@ -69,7 +78,7 @@ export default function MobileMenu() {
               <li key={link.href}>
                 <Link
                   href={link.href}
-                  className="display-lg block border-t border-line pt-4 text-foreground no-underline"
+                  className="display-lg block min-h-20 border-t border-line pt-4 text-foreground no-underline"
                   onClick={closeMenu}
                 >
                   <span className="numeric-index mr-3">0{index + 1}</span>

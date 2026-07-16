@@ -1,26 +1,77 @@
+import Image from 'next/image';
 import GridShell from '@/components/layout/GridShell';
-import SectionLabel from '@/components/ui/SectionLabel';
 import { profile } from '@/data/profile';
+import { experience } from '@/data/experience';
+import HeroReveal from './HeroReveal';
 
 export default function Hero() {
+  const current = experience.find((item) => item.isPresent);
+
   return (
-    <GridShell id="hero" className="min-h-[calc(100vh-4rem)] border-t-0 pt-16">
-      <div className="col-span-4 md:col-span-8 lg:col-span-10">
-        <SectionLabel index="01">Portfolio</SectionLabel>
-        <h1 className="display-xl mt-8 max-w-[11ch]">
-          Nikhil
-          <br />A Mathew
-        </h1>
-      </div>
-      <div className="col-span-4 md:col-span-5 lg:col-span-5 lg:col-start-7">
-        <p className="body-large">Engineering secure systems for the real world. {profile.bio}</p>
-      </div>
-      <div className="metadata-row col-span-4 md:col-span-8 lg:col-span-12">
-        <p className="metadata col-span-2 text-muted md:col-span-2">Trivandrum, India</p>
-        <p className="metadata col-span-2 text-muted md:col-span-2">2025-Present</p>
-        <p className="metadata col-span-4 text-signal md:col-span-3 md:col-start-6">
-          {profile.availability}
+    <GridShell
+      id="hero"
+      className="min-h-[calc(100svh-3.5rem)] border-t-0 pb-16 pt-10 md:pt-14"
+      gridClassName="items-end gap-y-8"
+    >
+      <div className="metadata-row col-span-4 !border-t-0 !pt-0 md:col-span-8 lg:col-span-12">
+        <p className="metadata col-span-2 text-muted md:col-span-2">01 / Portfolio</p>
+        <p className="metadata col-span-4 text-muted md:col-span-2">{profile.role}</p>
+        <p className="metadata col-span-2 text-muted md:col-span-2">{profile.location}</p>
+        <p className="metadata col-span-4 text-signal md:col-span-3 lg:col-start-10">
+          {current ? `Currently at ${current.company}` : profile.availability}
         </p>
+      </div>
+
+      <div className="col-span-4 md:col-span-8 lg:col-span-8">
+        <HeroReveal>
+          <h1 className="hero-name max-w-[10ch]">
+            Nikhil
+            <br />A Mathew
+          </h1>
+        </HeroReveal>
+      </div>
+
+      <div className="col-span-4 md:col-span-4 md:col-start-5 lg:col-span-3 lg:col-start-10 lg:row-span-2">
+        <HeroReveal delay={0.08}>
+          <figure className="relative aspect-[4/5] overflow-hidden bg-surface">
+            {profile.avatar ? (
+              <Image
+                src={profile.avatar}
+                alt={`Portrait of ${profile.name}`}
+                fill
+                priority
+                sizes="(max-width: 767px) 100vw, (max-width: 1199px) 50vw, 26vw"
+                className="object-cover object-[50%_20%] grayscale"
+              />
+            ) : null}
+            <div className="absolute inset-x-0 bottom-0 bg-background/82 p-3">
+              <p className="metadata text-foreground">{profile.availability}</p>
+            </div>
+          </figure>
+        </HeroReveal>
+      </div>
+
+      <div className="col-span-4 md:col-span-8 lg:col-span-9">
+        <HeroReveal delay={0.12}>
+          <p className="hero-statement">
+            Engineering
+            <br />
+            secure systems
+            <br />
+            for the
+            <br />
+            real world.
+          </p>
+        </HeroReveal>
+      </div>
+
+      <div className="col-span-4 md:col-span-5 lg:col-span-5 lg:col-start-7">
+        <HeroReveal delay={0.18}>
+          <p className="body-large text-muted">{profile.bio}</p>
+          <a className="metadata mt-8 inline-block text-foreground hover:text-signal" href="#work">
+            View selected work -&gt;
+          </a>
+        </HeroReveal>
       </div>
     </GridShell>
   );

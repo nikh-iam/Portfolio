@@ -44,10 +44,23 @@ export interface Project {
   featured: boolean;
 }
 
+export type CapabilityCategory =
+  | 'System Design'
+  | 'Backend'
+  | 'Cloud'
+  | 'Security'
+  | 'Medical Imaging'
+  | 'Applied AI'
+  | 'Interface'
+  | 'Data';
+
 export interface Capability {
+  id: string;
   name: string;
-  category: string;
-  usedIn: string[];
+  category: CapabilityCategory;
+  summary: string;
+  projectSlugs: string[];
+  featured?: boolean;
 }
 
 export interface ExperienceEntry {

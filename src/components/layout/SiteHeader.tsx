@@ -3,7 +3,7 @@ import { profile } from '@/data/profile';
 import MobileMenu from './MobileMenu';
 
 const links = [
-  { label: 'Index', href: '/' },
+  { label: 'Index', href: '/#hero' },
   { label: 'Work', href: '/#work' },
   { label: 'Profile', href: '/#profile' },
   { label: 'Contact', href: '/#contact' },
@@ -11,9 +11,9 @@ const links = [
 
 export default function SiteHeader() {
   return (
-    <header className="sticky top-0 z-30 border-b border-line bg-background/92 backdrop-blur-sm">
-      <div className="page-container grid min-h-16 grid-cols-[1fr_auto] items-center gap-4 py-3 md:grid-cols-[1fr_auto_1fr]">
-        <Link href="/" className="metadata text-foreground no-underline">
+    <header className="sticky top-0 z-30 border-b border-line bg-background/94">
+      <div className="page-container grid min-h-14 grid-cols-[1fr_auto] items-center gap-4 py-2 md:grid-cols-[1fr_auto_1fr]">
+        <Link href="/#hero" className="metadata text-foreground no-underline hover:text-signal">
           Nikhil / Systems Engineer
         </Link>
 
@@ -23,7 +23,7 @@ export default function SiteHeader() {
               <li key={link.href}>
                 <Link
                   href={link.href}
-                  className="metadata text-muted no-underline transition-colors duration-200 hover:text-signal"
+                  className="metadata text-muted no-underline transition-colors duration-200 hover:text-signal focus-visible:text-signal"
                 >
                   {link.label}
                 </Link>
@@ -33,8 +33,7 @@ export default function SiteHeader() {
         </nav>
 
         <div className="hidden justify-self-end text-right md:block">
-          <p className="metadata text-foreground">{profile.location}</p>
-          <p className="metadata text-muted">{profile.timezoneLabel}</p>
+          <p className="metadata text-foreground">Trivandrum / {profile.timezoneLabel}</p>
         </div>
 
         <MobileMenu />

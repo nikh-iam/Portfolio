@@ -40,3 +40,8 @@ jest-test-results.json
 
 # Optional: if using TurboRepo or monorepo
 turbo/
+
+# Local headless browser screenshot profiles
+.chrome-shot-profile*/
+.edge-shot-profile*/
+.chrome-cdp-profile*/

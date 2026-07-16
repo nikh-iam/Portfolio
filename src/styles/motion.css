@@ -4,6 +4,24 @@
     opacity var(--duration-medium) var(--ease-out-expo);
 }
 
+.hero-reveal {
+  animation: hero-reveal var(--duration-medium) var(--ease-out-expo) both;
+}
+
+@keyframes hero-reveal {
+  from {
+    clip-path: inset(0 0 18% 0);
+    opacity: 0.001;
+    transform: translateY(1.125rem);
+  }
+
+  to {
+    clip-path: inset(0 0 0 0);
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -12,5 +30,9 @@
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+
+  .hero-reveal {
+    animation: none !important;
   }
 }
