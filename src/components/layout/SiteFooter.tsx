@@ -39,8 +39,7 @@ export default function SiteFooter() {
         </div>
 
         <div className="col-span-4 md:col-span-2 md:col-start-7">
-          <p className="metadata text-muted">Built with Next.js</p>
-          <p className="metadata mt-2 text-muted">Designed on a grid</p>
+          <p className="metadata mt-2 text-muted">Designed on a fluid-grid</p>
           <div className="mt-6">
             <MotionModeControl />
           </div>
