@@ -9,6 +9,7 @@ import { cn } from '@/lib/utils';
 
 type SkillSignalRowProps = {
   skill: PortfolioSkill;
+  category: string;
   active: boolean;
   locked: boolean;
   mode: MotionMode;
@@ -38,6 +39,7 @@ function getConnectionPath(index: number, total: number, localX = 50, bend = 0) 
 
 export default function SkillSignalRow({
   skill,
+  category,
   active,
   locked,
   mode,
@@ -161,6 +163,7 @@ export default function SkillSignalRow({
       onBlur={blur}
       onClick={() => onSelect(skill)}
     >
+      <span className="skill-signal-row__category">{category}</span>
       <span className="skill-signal-row__label">{skill.name}</span>
       <em>{skill.summary}</em>
       <small>{skill.projectSlugs.length} systems</small>

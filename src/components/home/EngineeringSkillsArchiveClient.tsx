@@ -25,11 +25,21 @@ function projectCode(slug: string) {
 
 export default function EngineeringSkillsArchiveClient() {
   const { mode } = useMotionMode();
-  const [hoveredId, setHoveredId] = useState(skills[0]?.id ?? '');
+  const flatSkills = useMemo(
+    () =>
+      skillGroups.flatMap((group) =>
+        group.skills.map((skill) => ({
+          group,
+          skill,
+        }))
+      ),
+    []
+  );
+  const [hoveredId, setHoveredId] = useState('');
   const [lockedId, setLockedId] = useState('');
   const [mounted, setMounted] = useState(false);
   const selectedSkill = useMemo(
-    () => skills.find((item) => item.id === (lockedId || hoveredId)) ?? skills[0],
+    () => skills.find((item) => item.id === (lockedId || hoveredId)) ?? null,
     [hoveredId, lockedId]
   );
 
@@ -54,52 +64,24 @@ export default function EngineeringSkillsArchiveClient() {
 
   return (
     <div className="skills-archive">
-      <div className="skills-archive__rows">
-        {skillGroups.map((group) => (
-          <section
-            key={group.title}
-            className="skills-archive__group"
-            aria-labelledby={group.index}
-          >
-            <div>
-              <p id={group.index} className="numeric-index text-signal">
-                {group.index}
-              </p>
-              <h3 className="metadata mt-2 text-muted">{group.title}</h3>
-            </div>
-            <div className="skills-archive__list">
-              {group.skills.map((skill) => {
-                const active = selectedSkill?.id === skill.id;
-                const locked = lockedId === skill.id;
-                return (
-                  <SkillSignalRow
-                    key={skill.id}
-                    skill={skill}
-                    active={active}
-                    locked={locked}
-                    mode={mode}
-                    projectCodes={skill.projectSlugs.map(projectCode)}
-                    onEngage={engageSkill}
-                    onSelect={selectSkill}
-                  />
-                );
-              })}
-            </div>
-            <div className="skills-archive__inline">
-              {group.skills.map((skill) =>
-                selectedSkill?.id === skill.id ? (
-                  <SkillEvidence
-                    key={skill.id}
-                    skill={skill}
-                    compact
-                    mode={mode}
-                    mounted={mounted}
-                  />
-                ) : null
-              )}
-            </div>
-          </section>
-        ))}
+      <div className="skills-archive__list" aria-label="Engineering skills">
+        {flatSkills.map(({ group, skill }) => {
+          const active = selectedSkill?.id === skill.id;
+          const locked = lockedId === skill.id;
+          return (
+            <SkillSignalRow
+              key={skill.id}
+              skill={skill}
+              category={group.title}
+              active={active}
+              locked={locked}
+              mode={mode}
+              projectCodes={skill.projectSlugs.map(projectCode)}
+              onEngage={engageSkill}
+              onSelect={selectSkill}
+            />
+          );
+        })}
       </div>
 
       <aside className="skills-archive__readout" aria-live="polite">
@@ -110,7 +92,14 @@ export default function EngineeringSkillsArchiveClient() {
             mode={mode}
             mounted={mounted}
           />
-        ) : null}
+        ) : (
+          <div className="skills-archive__evidence">
+            <p className="metadata text-signal">Select a skill</p>
+            <p className="body mt-3 text-muted">
+              Hover, focus, or lock a row to inspect where that capability is used.
+            </p>
+          </div>
+        )}
       </aside>
     </div>
   );

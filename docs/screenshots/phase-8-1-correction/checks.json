@@ -1,0 +1,19 @@
+{
+  "rest": {
+    "label": "Backend Engineer",
+    "engaged": false,
+    "active": false,
+    "baselineOpacity": "0",
+    "fieldOpacity": "0",
+    "fieldDisplay": "block",
+    "mode": "full"
+  },
+  "hover": {
+    "engaged": true,
+    "active": true,
+    "baselineOpacity": "1",
+    "fieldOpacity": "1",
+    "pathOffset": "0px"
+  },
+  "console": []
+}
