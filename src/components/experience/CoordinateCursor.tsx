@@ -18,9 +18,22 @@ type MaskBound = {
 };
 
 const DEFAULT_RADIUS = 4;
-const ACTION_RADIUS = 32;
 const MASK_OVERSCAN = 260;
 const hiddenSelector = 'input, textarea, select, [contenteditable="true"]';
+const textSelector = 'p, h1, h2, h3, h4, h5, h6, li, blockquote';
+
+type CursorKind = 'default' | 'text' | 'link' | 'project' | 'next' | 'submit' | 'input' | 'mask';
+
+const cursorConfig: Record<CursorKind, { radius: number; label: string }> = {
+  default: { radius: 4, label: '' },
+  text: { radius: 7, label: '' },
+  link: { radius: 20, label: '->' },
+  project: { radius: 32, label: 'VIEW' },
+  next: { radius: 32, label: 'NEXT' },
+  submit: { radius: 32, label: 'SEND' },
+  input: { radius: 9, label: '' },
+  mask: { radius: motionThemes.system.maskRadius, label: '' },
+};
 
 function selectionActive() {
   const selection = window.getSelection();
@@ -68,6 +81,38 @@ function resetMask(mask: HTMLElement) {
   mask.style.setProperty('--mask-radius', `${DEFAULT_RADIUS}px`);
 }
 
+function normalizeCursorKind(value?: string): CursorKind | undefined {
+  const normalized = value?.toLowerCase();
+  if (
+    normalized === 'text' ||
+    normalized === 'link' ||
+    normalized === 'project' ||
+    normalized === 'next' ||
+    normalized === 'submit' ||
+    normalized === 'input' ||
+    normalized === 'mask'
+  ) {
+    return normalized;
+  }
+  if (normalized === 'view') return 'project';
+  if (normalized === 'open') return 'link';
+  if (normalized === 'send') return 'submit';
+  return undefined;
+}
+
+function resolveCursorKind(targetElement: Element | null): CursorKind {
+  if (!targetElement) return 'default';
+  const explicit = normalizeCursorKind(
+    targetElement.closest<HTMLElement>('[data-cursor]')?.dataset.cursor
+  );
+  if (explicit) return explicit;
+  if (targetElement.closest(hiddenSelector)) return 'input';
+  if (targetElement.closest('button[type="submit"]')) return 'submit';
+  if (targetElement.closest('a')) return 'link';
+  if (targetElement.closest(textSelector)) return 'text';
+  return 'default';
+}
+
 export default function CoordinateCursor({ mode }: CoordinateCursorProps) {
   const cursorRef = useRef<HTMLDivElement | null>(null);
   const labelRef = useRef<HTMLSpanElement | null>(null);
@@ -96,23 +141,22 @@ export default function CoordinateCursor({ mode }: CoordinateCursorProps) {
       y: number,
       radius: number,
       options: {
-        active?: boolean;
         hidden?: boolean;
-        label?: string;
-        mask?: boolean;
+        kind?: CursorKind;
         duration?: number;
         ease?: string;
       } = {}
     ) => {
+      const kind = options.kind ?? 'default';
+      const config = cursorConfig[kind];
       cursor.style.setProperty('--cursor-x', `${x}px`);
       cursor.style.setProperty('--cursor-y', `${y}px`);
       cursor.style.setProperty('--cursor-size', `${radius * 2}px`);
       cursor.style.setProperty('--cursor-duration', `${options.duration ?? 180}ms`);
       cursor.style.setProperty('--cursor-ease', options.ease ?? 'var(--ease-out-expo)');
-      cursor.dataset.cursorActive = options.active ? 'true' : 'false';
       cursor.dataset.cursorHidden = options.hidden ? 'true' : 'false';
-      cursor.dataset.cursorMask = options.mask ? 'true' : 'false';
-      labelNode.textContent = options.mask ? '' : (options.label ?? '');
+      cursor.dataset.cursorKind = kind;
+      labelNode.textContent = config.label;
     };
 
     const cancelMaskAnimation = () => {
@@ -281,17 +325,18 @@ export default function CoordinateCursor({ mode }: CoordinateCursorProps) {
       const { x, y } = pointRef.current;
       const target = document.elementFromPoint(x, y);
       const targetElement = target instanceof Element ? target : null;
+      const selection = selectionActive();
       const hide =
         !targetElement ||
-        Boolean(targetElement.closest(hiddenSelector)) ||
-        selectionActive() ||
+        selection ||
         document.documentElement.dataset.routeTransition === 'active';
+      document.documentElement.classList.toggle('custom-cursor-ready', !selection);
       const maskTarget = hide ? null : getMaskLine(x, y, maskBoundsRef.current);
 
       if (maskTarget) {
         const radius = activateMask(maskTarget.headline, x, y);
         setCursor(x, y, radius, {
-          mask: true,
+          kind: 'mask',
           duration: lifecycleRef.current === 'leaving' ? 480 : 360,
           ease: 'cubic-bezier(0.16, 1, 0.3, 1)',
         });
@@ -302,13 +347,12 @@ export default function CoordinateCursor({ mode }: CoordinateCursorProps) {
         scheduleReleaseMask();
       }
 
-      const interactive = targetElement?.closest<HTMLElement>('[data-cursor]');
-      const label = interactive?.dataset.cursor ?? '';
-      setCursor(x, y, label ? ACTION_RADIUS : 3.5, {
-        active: Boolean(label),
+      const kind = resolveCursorKind(targetElement);
+      const config = cursorConfig[kind];
+      setCursor(x, y, config.radius, {
         hidden: hide,
-        label,
-        duration: label ? 220 : 180,
+        kind,
+        duration: kind === 'default' ? 180 : 220,
       });
     };
 
@@ -326,10 +370,14 @@ export default function CoordinateCursor({ mode }: CoordinateCursorProps) {
 
     const hide = () => {
       cursor.dataset.cursorHidden = 'true';
+      if (selectionActive()) {
+        document.documentElement.classList.remove('custom-cursor-ready');
+      }
       scheduleReleaseMask();
     };
 
     refreshMaskBounds();
+    document.documentElement.classList.add('custom-cursor-ready');
     window.addEventListener('pointermove', schedule, { passive: true });
     window.addEventListener('scroll', refreshLayout, { passive: true });
     window.addEventListener('resize', refreshLayout);
@@ -347,6 +395,7 @@ export default function CoordinateCursor({ mode }: CoordinateCursorProps) {
       document.removeEventListener('selectionchange', hide);
       if (activeMaskRef.current) resetMask(activeMaskRef.current);
       activeMaskRef.current = null;
+      document.documentElement.classList.remove('custom-cursor-ready');
     };
   }, [mode]);
 

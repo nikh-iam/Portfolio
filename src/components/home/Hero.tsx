@@ -65,9 +65,10 @@ export default function Hero() {
             id="hero"
             as="p"
             visibleLines={['Engineering', 'secure systems', 'for the', 'real world.']}
-            alternateLines={['Built for', 'when the', 'happy path', 'ends.']}
+            alternateLines={['Built for', 'when the', 'happy path', 'disappears.']}
             className="hero-statement"
             radius={220}
+            alternateScale={0.92}
           />
         </HeroReveal>
       </div>
@@ -78,7 +79,7 @@ export default function Hero() {
           <a
             className="metadata mt-8 inline-block text-foreground hover:text-signal"
             href="#work"
-            data-cursor="VIEW"
+            data-cursor="project"
           >
             View selected work -&gt;
           </a>

@@ -31,10 +31,16 @@ export default function EngineeringProfile() {
               'secure data movement',
               'and intelligent systems.',
             ]}
-            alternateLines={['Because', '"it works locally"', 'is not a', 'deployment strategy.']}
+            alternateLines={[
+              '"It works locally"',
+              'is a test result,',
+              'not a deployment',
+              'strategy.',
+            ]}
             className="heading-section profile-signal"
             lineClassName="profile-signal__line"
             radius={220}
+            alternateScale={0.82}
           />
         </div>
       </div>

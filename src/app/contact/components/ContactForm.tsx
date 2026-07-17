@@ -119,7 +119,7 @@ export default function ContactForm() {
         type="submit"
         className="metadata mt-2 border border-signal bg-signal px-4 py-3 text-background transition-colors hover:bg-foreground disabled:cursor-not-allowed disabled:opacity-70"
         disabled={loading || submitted}
-        data-cursor="SEND"
+        data-cursor="submit"
       >
         {loading ? 'SENDING' : submitted ? 'MESSAGE SENT' : 'SEND MESSAGE'}
       </button>

@@ -16,7 +16,7 @@ export default function ArrowLink({ href, children, className }: ArrowLinkProps)
         'metadata inline-flex items-center gap-2 text-foreground decoration-signal underline-offset-4 hover:text-signal',
         className
       )}
-      data-cursor="OPEN"
+      data-cursor="link"
     >
       {children}
       <span aria-hidden="true">-&gt;</span>

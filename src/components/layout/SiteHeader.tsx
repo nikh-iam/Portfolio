@@ -7,7 +7,11 @@ export default function SiteHeader() {
   return (
     <header className="fixed inset-x-0 top-0 z-50 h-[var(--header-height)] border-b border-line bg-background">
       <div className="page-container grid h-full grid-cols-[1fr_auto] items-center gap-4 md:grid-cols-[1fr_auto_1fr]">
-        <Link href="/#hero" className="metadata text-foreground no-underline hover:text-signal">
+        <Link
+          href="/#hero"
+          className="metadata text-foreground no-underline hover:text-signal"
+          data-cursor="link"
+        >
           Nikhil / Software Engineer
         </Link>
 
