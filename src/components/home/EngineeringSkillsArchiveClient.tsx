@@ -3,12 +3,11 @@
 import Link from 'next/link';
 import { motion } from 'motion/react';
 import { useEffect, useMemo, useState } from 'react';
-import DecryptText from '@/components/motion/DecryptText';
 import { skillGroups, skills, type PortfolioSkill } from '@/data/skills';
 import { projects } from '@/data/projects';
 import { useMotionMode } from '@/hooks/useMotionMode';
 import { STAGGER_ITEM_DELAY, STAGGER_ITEM_DURATION, motionEase } from '@/lib/motion';
-import { cn } from '@/lib/utils';
+import SkillSignalRow from './SkillSignalRow';
 
 function getProject(slug: string) {
   return projects.find((project) => project.slug === slug);
@@ -28,8 +27,6 @@ export default function EngineeringSkillsArchiveClient() {
   const { mode } = useMotionMode();
   const [hoveredId, setHoveredId] = useState(skills[0]?.id ?? '');
   const [lockedId, setLockedId] = useState('');
-  const [decryptingId, setDecryptingId] = useState('');
-  const [revealedIds, setRevealedIds] = useState<Set<string>>(() => new Set());
   const [mounted, setMounted] = useState(false);
   const selectedSkill = useMemo(
     () => skills.find((item) => item.id === (lockedId || hoveredId)) ?? skills[0],
@@ -48,10 +45,6 @@ export default function EngineeringSkillsArchiveClient() {
 
   const engageSkill = (skill: PortfolioSkill) => {
     setHoveredId(skill.id);
-    if (!revealedIds.has(skill.id)) {
-      setDecryptingId(skill.id);
-      setRevealedIds((current) => new Set(current).add(skill.id));
-    }
   };
 
   const selectSkill = (skill: PortfolioSkill) => {
@@ -79,30 +72,16 @@ export default function EngineeringSkillsArchiveClient() {
                 const active = selectedSkill?.id === skill.id;
                 const locked = lockedId === skill.id;
                 return (
-                  <button
+                  <SkillSignalRow
                     key={skill.id}
-                    type="button"
-                    className={cn(
-                      'skills-archive__skill',
-                      active && 'is-active',
-                      locked && 'is-locked'
-                    )}
-                    aria-pressed={locked}
-                    onMouseEnter={() => engageSkill(skill)}
-                    onFocus={() => engageSkill(skill)}
-                    onClick={() => selectSkill(skill)}
-                  >
-                    <span>
-                      <DecryptText
-                        text={skill.name}
-                        trigger={decryptingId === skill.id}
-                        triggerOnce
-                        duration={320}
-                      />
-                    </span>
-                    <em>{skill.summary}</em>
-                    <small>{skill.projectSlugs.length} systems</small>
-                  </button>
+                    skill={skill}
+                    active={active}
+                    locked={locked}
+                    mode={mode}
+                    projectCodes={skill.projectSlugs.map(projectCode)}
+                    onEngage={engageSkill}
+                    onSelect={selectSkill}
+                  />
                 );
               })}
             </div>

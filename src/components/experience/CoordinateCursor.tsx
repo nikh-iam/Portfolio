@@ -1,6 +1,7 @@
 'use client';
 
-import { useEffect, useRef } from 'react';
+import { useCallback, useEffect, useRef } from 'react';
+import { usePointerPosition, type PointerPoint } from '@/hooks/usePointerPosition';
 import { motionThemes, type MotionMode } from '@/lib/gridAnomaly';
 
 type CoordinateCursorProps = {
@@ -126,6 +127,13 @@ export default function CoordinateCursor({ mode }: CoordinateCursorProps) {
   const maskBoundsRef = useRef<MaskBound[]>([]);
   const releaseTimerRef = useRef<number | null>(null);
   const lastMaskPointRef = useRef({ x: -1000, y: -1000 });
+  const scheduleRef = useRef<((point: PointerPoint) => void) | null>(null);
+
+  const handlePointerPoint = useCallback((nextPoint: PointerPoint) => {
+    scheduleRef.current?.(nextPoint);
+  }, []);
+
+  usePointerPosition(mode === 'full' ? handlePointerPoint : null);
 
   useEffect(() => {
     const cursor = cursorRef.current;
@@ -357,8 +365,8 @@ export default function CoordinateCursor({ mode }: CoordinateCursorProps) {
       });
     };
 
-    const schedule = (event: PointerEvent) => {
-      pointRef.current = { x: event.clientX, y: event.clientY };
+    scheduleRef.current = (nextPoint: PointerPoint) => {
+      pointRef.current = nextPoint;
       if (frameRef.current === null) frameRef.current = window.requestAnimationFrame(update);
     };
 
@@ -379,7 +387,6 @@ export default function CoordinateCursor({ mode }: CoordinateCursorProps) {
 
     refreshMaskBounds();
     document.documentElement.classList.add('custom-cursor-ready');
-    window.addEventListener('pointermove', schedule, { passive: true });
     window.addEventListener('scroll', refreshLayout, { passive: true });
     window.addEventListener('resize', refreshLayout);
     document.addEventListener('mouseleave', hide);
@@ -387,9 +394,9 @@ export default function CoordinateCursor({ mode }: CoordinateCursorProps) {
 
     return () => {
       if (frameRef.current !== null) window.cancelAnimationFrame(frameRef.current);
+      scheduleRef.current = null;
       cancelReleaseTimer();
       cancelMaskAnimation();
-      window.removeEventListener('pointermove', schedule);
       window.removeEventListener('scroll', refreshLayout);
       window.removeEventListener('resize', refreshLayout);
       document.removeEventListener('mouseleave', hide);

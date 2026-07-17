@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from 'react';
 import { motionThemes, type MotionMode, type MotionTheme } from '@/lib/gridAnomaly';
+import { getFieldBend } from '@/lib/fieldResponse';
 
 type FluidGridProps = {
   mode: MotionMode;
@@ -84,9 +85,10 @@ export default function FluidGrid({ mode }: FluidGridProps) {
         context.beginPath();
         for (let row = 0; row <= window.innerHeight + 20; row += 28) {
           const distance = active ? Math.hypot(column - x, row - y) : 9999;
-          const falloff = Math.max(0, 1 - distance / localRadius);
-          const bend = falloff * maxShift;
-          const px = column + (column < x ? -bend : bend);
+          const bend = active
+            ? getFieldBend({ point: x, origin: column, radius: localRadius, maxShift })
+            : 0;
+          const px = column + (distance < localRadius ? bend : 0);
           const py = row;
           if (row === 0) {
             context.moveTo(px, py);
@@ -101,10 +103,11 @@ export default function FluidGrid({ mode }: FluidGridProps) {
         context.beginPath();
         for (let column = 0; column <= window.innerWidth + 20; column += 28) {
           const distance = active ? Math.hypot(column - x, row - y) : 9999;
-          const falloff = Math.max(0, 1 - distance / localRadius);
-          const bend = falloff * maxShift;
+          const bend = active
+            ? getFieldBend({ point: y, origin: row, radius: localRadius, maxShift })
+            : 0;
           const px = column;
-          const py = row + (row < y ? -bend : bend);
+          const py = row + (distance < localRadius ? bend : 0);
           if (column === 0) {
             context.moveTo(px, py);
           } else {
