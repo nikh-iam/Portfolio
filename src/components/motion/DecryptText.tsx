@@ -8,6 +8,8 @@ type DecryptTextProps = {
   className?: string;
   delay?: number;
   duration?: number;
+  trigger?: boolean;
+  triggerOnce?: boolean;
 };
 
 const characters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789/_-+[]';
@@ -28,13 +30,27 @@ export default function DecryptText({
   className,
   delay = 0,
   duration = 420,
+  trigger = true,
+  triggerOnce = false,
 }: DecryptTextProps) {
   const reducedMotion = useReducedMotion();
   const [displayText, setDisplayText] = useState(text);
+  const [hasTriggered, setHasTriggered] = useState(false);
 
   useEffect(() => {
+    if (!trigger) {
+      setDisplayText(text);
+      return undefined;
+    }
+
+    if (triggerOnce && hasTriggered) {
+      setDisplayText(text);
+      return undefined;
+    }
+
     if (reducedMotion) {
       setDisplayText(text);
+      setHasTriggered(true);
       return undefined;
     }
 
@@ -47,6 +63,7 @@ export default function DecryptText({
         step += 1;
         if (step >= steps) {
           setDisplayText(text);
+          setHasTriggered(true);
           if (interval) window.clearInterval(interval);
           return;
         }
@@ -58,7 +75,7 @@ export default function DecryptText({
       window.clearTimeout(timeout);
       if (interval) window.clearInterval(interval);
     };
-  }, [delay, duration, reducedMotion, text]);
+  }, [delay, duration, hasTriggered, reducedMotion, text, trigger, triggerOnce]);
 
   return (
     <span className={className} aria-label={text}>

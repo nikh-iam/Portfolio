@@ -1,0 +1,37 @@
+{
+  "timestamp": "2026-07-17T10:21:58.543Z",
+  "progressCheck": {
+    "mode": "full",
+    "progress": true,
+    "activeNav": "Profile",
+    "progressText": "Section04 / 07"
+  },
+  "belowCheck": {
+    "mode": "reduced",
+    "progress": false
+  },
+  "mobileCheck": {
+    "mode": "reduced",
+    "progress": false,
+    "cursor": false
+  },
+  "reducedCheck": {
+    "mode": "reduced",
+    "progress": false,
+    "cursor": false
+  },
+  "consoleErrors": [],
+  "bundle": {
+    "baselineHome": "180 kB",
+    "afterHome": "181 kB"
+  },
+  "dependencyResolution": {
+    "lenis": "removed",
+    "framerMotion": "not a direct dependency; no source imports; remains transitive through motion if present in lock resolution"
+  },
+  "lockedRecapture": {
+    "locked": "Healthcare Information Technology",
+    "activeNav": "Profile",
+    "progressText": "Section04 / 07"
+  }
+}

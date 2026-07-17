@@ -1,9 +1,13 @@
 'use client';
 
 import Link from 'next/link';
+import { motion } from 'motion/react';
 import { useEffect, useMemo, useState } from 'react';
+import DecryptText from '@/components/motion/DecryptText';
 import { skillGroups, skills, type PortfolioSkill } from '@/data/skills';
 import { projects } from '@/data/projects';
+import { useMotionMode } from '@/hooks/useMotionMode';
+import { STAGGER_ITEM_DELAY, STAGGER_ITEM_DURATION, motionEase } from '@/lib/motion';
 import { cn } from '@/lib/utils';
 
 function getProject(slug: string) {
@@ -21,14 +25,20 @@ function projectCode(slug: string) {
 }
 
 export default function EngineeringSkillsArchiveClient() {
+  const { mode } = useMotionMode();
   const [hoveredId, setHoveredId] = useState(skills[0]?.id ?? '');
   const [lockedId, setLockedId] = useState('');
+  const [decryptingId, setDecryptingId] = useState('');
+  const [revealedIds, setRevealedIds] = useState<Set<string>>(() => new Set());
+  const [mounted, setMounted] = useState(false);
   const selectedSkill = useMemo(
     () => skills.find((item) => item.id === (lockedId || hoveredId)) ?? skills[0],
     [hoveredId, lockedId]
   );
 
   useEffect(() => {
+    setMounted(true);
+
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') setLockedId('');
     };
@@ -36,8 +46,16 @@ export default function EngineeringSkillsArchiveClient() {
     return () => window.removeEventListener('keydown', onKeyDown);
   }, []);
 
-  const selectSkill = (skill: PortfolioSkill) => {
+  const engageSkill = (skill: PortfolioSkill) => {
     setHoveredId(skill.id);
+    if (!revealedIds.has(skill.id)) {
+      setDecryptingId(skill.id);
+      setRevealedIds((current) => new Set(current).add(skill.id));
+    }
+  };
+
+  const selectSkill = (skill: PortfolioSkill) => {
+    engageSkill(skill);
     setLockedId((current) => (current === skill.id ? '' : skill.id));
   };
 
@@ -59,17 +77,29 @@ export default function EngineeringSkillsArchiveClient() {
             <div className="skills-archive__list">
               {group.skills.map((skill) => {
                 const active = selectedSkill?.id === skill.id;
+                const locked = lockedId === skill.id;
                 return (
                   <button
                     key={skill.id}
                     type="button"
-                    className={cn('skills-archive__skill', active && 'is-active')}
-                    aria-pressed={lockedId === skill.id}
-                    onMouseEnter={() => setHoveredId(skill.id)}
-                    onFocus={() => setHoveredId(skill.id)}
+                    className={cn(
+                      'skills-archive__skill',
+                      active && 'is-active',
+                      locked && 'is-locked'
+                    )}
+                    aria-pressed={locked}
+                    onMouseEnter={() => engageSkill(skill)}
+                    onFocus={() => engageSkill(skill)}
                     onClick={() => selectSkill(skill)}
                   >
-                    <span>{skill.name}</span>
+                    <span>
+                      <DecryptText
+                        text={skill.name}
+                        trigger={decryptingId === skill.id}
+                        triggerOnce
+                        duration={320}
+                      />
+                    </span>
                     <em>{skill.summary}</em>
                     <small>{skill.projectSlugs.length} systems</small>
                   </button>
@@ -79,7 +109,13 @@ export default function EngineeringSkillsArchiveClient() {
             <div className="skills-archive__inline">
               {group.skills.map((skill) =>
                 selectedSkill?.id === skill.id ? (
-                  <SkillEvidence key={skill.id} skill={skill} compact />
+                  <SkillEvidence
+                    key={skill.id}
+                    skill={skill}
+                    compact
+                    mode={mode}
+                    mounted={mounted}
+                  />
                 ) : null
               )}
             </div>
@@ -88,37 +124,85 @@ export default function EngineeringSkillsArchiveClient() {
       </div>
 
       <aside className="skills-archive__readout" aria-live="polite">
-        {selectedSkill ? <SkillEvidence skill={selectedSkill} /> : null}
+        {selectedSkill ? (
+          <SkillEvidence
+            key={selectedSkill.id}
+            skill={selectedSkill}
+            mode={mode}
+            mounted={mounted}
+          />
+        ) : null}
       </aside>
     </div>
   );
 }
 
-function SkillEvidence({ skill, compact = false }: { skill: PortfolioSkill; compact?: boolean }) {
+function SkillEvidence({
+  skill,
+  compact = false,
+  mode,
+  mounted,
+}: {
+  skill: PortfolioSkill;
+  compact?: boolean;
+  mode: ReturnType<typeof useMotionMode>['mode'];
+  mounted: boolean;
+}) {
+  const animated = mounted && mode === 'full';
+  const container = {
+    hidden: {},
+    show: {
+      transition: {
+        staggerChildren: STAGGER_ITEM_DELAY,
+      },
+    },
+  };
+  const item = {
+    hidden: { opacity: 0, y: 16 },
+    show: {
+      opacity: 1,
+      y: 0,
+      transition: { duration: STAGGER_ITEM_DURATION, ease: motionEase },
+    },
+  };
+
   return (
-    <div className={compact ? 'skills-archive__evidence is-compact' : 'skills-archive__evidence'}>
-      <p className="metadata text-signal">{skill.name}</p>
-      <p className="body mt-3 text-muted">{skill.summary}</p>
-      <div className="mt-5">
-        <p className="metadata text-muted">Used in</p>
-        <div className="mt-3 flex flex-col gap-2">
+    <motion.div
+      className={compact ? 'skills-archive__evidence is-compact' : 'skills-archive__evidence'}
+      variants={container}
+      initial={animated ? 'hidden' : false}
+      animate="show"
+    >
+      <motion.p variants={item} className="metadata text-signal">
+        {skill.name}
+      </motion.p>
+      <motion.p variants={item} className="metadata mt-4 text-muted">
+        Used for
+      </motion.p>
+      <motion.p variants={item} className="body mt-3 text-muted">
+        {skill.summary}
+      </motion.p>
+      <motion.div variants={item} className="mt-5">
+        <p className="metadata text-muted">Systems</p>
+        <div className="skills-archive__project-list mt-3 flex flex-col gap-2">
           {skill.projectSlugs.map((slug) => {
             const project = getProject(slug);
             if (!project) return null;
             return (
-              <Link
-                key={slug}
-                href={`/work/${slug}`}
-                className="skills-archive__project"
-                data-cursor="project"
-              >
-                <span>{projectCode(slug)}</span>
-                <strong>{project.shortTitle}</strong>
-              </Link>
+              <motion.div variants={item} key={slug}>
+                <Link
+                  href={`/work/${slug}`}
+                  className="skills-archive__project"
+                  data-cursor="project"
+                >
+                  <span>{projectCode(slug)}</span>
+                  <strong>{project.shortTitle}</strong>
+                </Link>
+              </motion.div>
             );
           })}
         </div>
-      </div>
-    </div>
+      </motion.div>
+    </motion.div>
   );
 }

@@ -11,3 +11,7 @@ export const viewportOnce = {
 } as const;
 
 export const staggerInterval = 0.14;
+
+export const STAGGER_ITEM_DELAY = 0.06;
+
+export const STAGGER_ITEM_DURATION = 0.22;
