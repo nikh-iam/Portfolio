@@ -1,3 +1,4 @@
+import HeadlineMask from '@/components/experience/HeadlineMask';
 import GridShell from '@/components/layout/GridShell';
 import Reveal from '@/components/motion/Reveal';
 import SectionLabel from '@/components/ui/SectionLabel';
@@ -11,13 +12,16 @@ export default function ContactSection() {
     <GridShell id="contact" gridClassName="gap-y-10">
       <div className="col-span-4 md:col-span-8 lg:col-span-6">
         <Reveal>
-          <SectionLabel index="08">Contact</SectionLabel>
-          <h2 className="display-lg mt-6">
-            Let&apos;s build
-            <br />a system
-            <br />
-            that lasts.
-          </h2>
+          <SectionLabel index="07">Contact</SectionLabel>
+          <div className="mt-6">
+            <HeadlineMask
+              id="contact"
+              visible={"Let's build\na system\nthat lasts."}
+              alternate={'Or at least\none with\nuseful logs.'}
+              className="display-lg"
+              cursorRadius={210}
+            />
+          </div>
           <div className="mt-8 space-y-3">
             {profile.email ? (
               <a

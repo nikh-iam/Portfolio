@@ -46,37 +46,27 @@
   transition-duration: 0.01ms !important;
 }
 
-.masked-reveal-zone {
+.headline-mask {
   --mask-x: 50%;
   --mask-y: 50%;
-  --mask-radius: 210px;
+  --mask-radius: 220px;
   position: relative;
+  display: block;
 }
 
-.masked-reveal-visible {
+.headline-mask__text {
   position: relative;
   z-index: 1;
 }
 
-.masked-reveal-hidden {
+.headline-mask__alternate {
   pointer-events: none;
   position: absolute;
   inset: 0;
   z-index: 2;
-  display: grid;
-  place-items: center;
   background: var(--signal);
   color: var(--background);
-  font-family: var(--font-sans);
-  font-size: clamp(2.1rem, 3vw, 3.5rem);
-  font-weight: 800;
-  letter-spacing: -0.05em;
-  line-height: 0.95;
   opacity: 0;
-  padding: clamp(1.5rem, 5vw, 4rem);
-  text-transform: uppercase;
-  white-space: pre-line;
-  text-align: center;
   transition: opacity var(--duration-fast) var(--ease-out-expo);
   mask-image: radial-gradient(
     circle var(--mask-radius) at var(--mask-x) var(--mask-y),
@@ -90,29 +80,28 @@
   );
 }
 
-.masked-reveal-mobile {
+.headline-mask__mobile {
   display: none;
   margin-top: 2rem;
   color: var(--signal);
-  font-family: var(--font-sans);
-  font-size: clamp(2.6rem, 12vw, 4.5rem);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
   font-weight: 800;
-  letter-spacing: -0.05em;
-  line-height: 0.9;
+  letter-spacing: 0.04em;
+  line-height: 1.35;
   text-transform: uppercase;
-  white-space: pre-line;
 }
 
-[data-motion-mode='full'] .masked-reveal-zone[data-mask-active='true'] .masked-reveal-hidden {
+[data-motion-mode='full'] .headline-mask[data-mask-active='true'] .headline-mask__alternate {
   opacity: 1;
 }
 
 @media (max-width: 899px), (pointer: coarse) {
-  .masked-reveal-hidden {
+  .headline-mask__alternate {
     display: none;
   }
 
-  .masked-reveal-mobile {
+  .headline-mask__mobile {
     display: block;
   }
 }
@@ -121,7 +110,7 @@
   pointer-events: none;
   position: fixed;
   inset: 0;
-  z-index: 90;
+  z-index: 130;
   display: grid;
   place-items: center;
   overflow: hidden;
@@ -270,7 +259,7 @@
   pointer-events: none;
   position: fixed;
   inset: 0;
-  z-index: 95;
+  z-index: 110;
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
   opacity: 0;

@@ -4,7 +4,6 @@ import Hero from '@/components/home/Hero';
 import SelectedWork from '@/components/home/SelectedWork';
 import EngineeringProfile from '@/components/home/EngineeringProfile';
 import CapabilityMatrix from '@/components/home/CapabilityMatrix';
-import SystemMap from '@/components/home/SystemMap';
 import ExperienceTimeline from '@/components/home/ExperienceTimeline';
 import Principles from '@/components/home/Principles';
 import ContactSection from '@/components/home/ContactSection';
@@ -77,7 +76,6 @@ export default function HomePage() {
       <SelectedWork />
       <EngineeringProfile />
       <CapabilityMatrix />
-      <SystemMap />
       <ExperienceTimeline />
       <Principles />
       <ContactSection />

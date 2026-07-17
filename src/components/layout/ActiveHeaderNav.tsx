@@ -33,7 +33,7 @@ export default function ActiveHeaderNav() {
       { active: 'work', ids: ['work'] },
       {
         active: 'profile',
-        ids: ['profile', 'capabilities', 'system-map', 'experience', 'principles'],
+        ids: ['profile', 'capabilities', 'experience', 'principles'],
       },
       { active: 'contact', ids: ['contact'] },
     ];
@@ -47,32 +47,28 @@ export default function ActiveHeaderNav() {
       )
       .filter((section): section is { element: HTMLElement; active: string } => Boolean(section));
 
-    const activeByElement = new Map(sections.map((section) => [section.element, section.active]));
-    const elements = sections
-      .map((section) => section.element)
-      .filter((section): section is HTMLElement => Boolean(section));
+    const resolveActive = () => {
+      const headerHeight = parseFloat(
+        getComputedStyle(document.documentElement).getPropertyValue('--header-height')
+      );
+      const probe = window.scrollY + (Number.isFinite(headerHeight) ? headerHeight : 56) + 96;
+      const current = sections.filter((section) => section.element.offsetTop <= probe).at(-1);
 
-    if (!elements.length) return undefined;
+      setActiveId(current?.active ?? 'hero');
+    };
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+    const handleHash = () => {
+      window.setTimeout(resolveActive, 80);
+      window.setTimeout(resolveActive, 360);
+    };
 
-        if (visible?.target instanceof HTMLElement) {
-          setActiveId(activeByElement.get(visible.target) ?? 'hero');
-        }
-      },
-      {
-        rootMargin: '-20% 0px -58% 0px',
-        threshold: [0.12, 0.28, 0.5],
-      }
-    );
-
-    elements.forEach((section) => observer.observe(section));
-
-    return () => observer.disconnect();
+    resolveActive();
+    window.addEventListener('scroll', resolveActive, { passive: true });
+    window.addEventListener('hashchange', handleHash);
+    return () => {
+      window.removeEventListener('scroll', resolveActive);
+      window.removeEventListener('hashchange', handleHash);
+    };
   }, [pathname]);
 
   return (
@@ -87,10 +83,10 @@ export default function ActiveHeaderNav() {
                 href={link.href}
                 aria-current={active ? 'page' : undefined}
                 className={cn(
-                  'metadata border-b pb-1 no-underline transition-colors duration-200 focus-visible:text-signal',
+                  'metadata no-underline transition-colors duration-200 focus-visible:text-signal',
                   active
-                    ? "border-signal text-foreground before:mr-2 before:inline-block before:size-1.5 before:bg-signal before:align-middle before:content-['']"
-                    : 'border-transparent text-muted hover:border-line-strong hover:text-foreground'
+                    ? "text-foreground before:mr-2 before:inline-block before:size-1.5 before:bg-signal before:align-middle before:content-['']"
+                    : 'text-muted hover:text-foreground'
                 )}
               >
                 {link.label}

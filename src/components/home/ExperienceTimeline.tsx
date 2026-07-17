@@ -1,3 +1,4 @@
+import HeadlineMask from '@/components/experience/HeadlineMask';
 import GridShell from '@/components/layout/GridShell';
 import Reveal from '@/components/motion/Reveal';
 import SectionLabel from '@/components/ui/SectionLabel';
@@ -18,14 +19,16 @@ export default function ExperienceTimeline() {
     <GridShell id="experience" gridClassName="gap-y-12">
       <div className="col-span-4 md:col-span-8 lg:col-span-4">
         <Reveal>
-          <SectionLabel index="06">Experience</SectionLabel>
-          <h2 className="heading-section mt-6">
-            Work shaped by
-            <br />
-            production
-            <br />
-            systems.
-          </h2>
+          <SectionLabel index="05">Experience</SectionLabel>
+          <div className="mt-6">
+            <HeadlineMask
+              id="experience"
+              visible={'Work shaped by\nproduction\nsystems.'}
+              alternate={'And production\nsystems shaped\nby incidents.'}
+              className="heading-section"
+              cursorRadius={210}
+            />
+          </div>
         </Reveal>
       </div>
       <div className="col-span-4 md:col-span-8 lg:col-span-8">

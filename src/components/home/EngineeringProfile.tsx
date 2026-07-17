@@ -1,3 +1,4 @@
+import HeadlineMask from '@/components/experience/HeadlineMask';
 import GridShell from '@/components/layout/GridShell';
 import SectionLabel from '@/components/ui/SectionLabel';
 import { capabilities } from '@/data/capabilities';
@@ -21,10 +22,17 @@ export default function EngineeringProfile() {
     <GridShell id="profile" gridClassName="gap-y-12">
       <div className="col-span-4 md:col-span-8 lg:col-span-8">
         <SectionLabel index="03">Engineering profile</SectionLabel>
-        <h2 className="heading-section mt-6">
-          I design the infrastructure behind clinical workflows, secure data movement and
-          intelligent systems.
-        </h2>
+        <div className="mt-6">
+          <HeadlineMask
+            id="profile"
+            visible={
+              'I design the infrastructure\nbehind clinical workflows,\nsecure data movement\nand intelligent systems.'
+            }
+            alternate={'Because\n"it works on my machine"\nis not\nan architecture.'}
+            className="heading-section"
+            cursorRadius={220}
+          />
+        </div>
       </div>
 
       <div className="col-span-4 md:col-span-8 lg:col-span-3 lg:col-start-10">

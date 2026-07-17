@@ -1,4 +1,5 @@
 import Image from 'next/image';
+import HeadlineMask from '@/components/experience/HeadlineMask';
 import GridShell from '@/components/layout/GridShell';
 import ParallaxMedia from '@/components/motion/ParallaxMedia';
 import { profile } from '@/data/profile';
@@ -60,15 +61,14 @@ export default function Hero() {
 
       <div className="col-span-4 md:col-span-8 lg:col-span-9">
         <HeroReveal delay={0.12}>
-          <p className="hero-statement">
-            Engineering
-            <br />
-            secure systems
-            <br />
-            for the
-            <br />
-            real world.
-          </p>
+          <HeadlineMask
+            id="hero"
+            as="p"
+            visible={'Engineering\nsecure systems\nfor the\nreal world.'}
+            alternate={'Mostly by\nreading logs\nuntil they\nconfess.'}
+            className="hero-statement"
+            cursorRadius={220}
+          />
         </HeroReveal>
       </div>
 

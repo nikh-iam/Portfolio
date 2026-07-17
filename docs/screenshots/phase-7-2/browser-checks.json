@@ -1,0 +1,602 @@
+{
+  "workClick": {
+    "href": "/#work",
+    "active": [
+      "Work"
+    ],
+    "overflow": 0,
+    "systemMapCount": 0,
+    "headerPosition": "fixed",
+    "headerHeight": "3.5rem",
+    "routeTransition": "idle"
+  },
+  "project": {
+    "href": "/work/medical-imaging-infrastructure-blueprint",
+    "active": [
+      "Work"
+    ],
+    "overflow": 0,
+    "systemMapCount": 0,
+    "headerPosition": "fixed",
+    "headerHeight": "3.5rem",
+    "routeTransition": "idle"
+  },
+  "reduced": {
+    "href": "/",
+    "active": [
+      "Index"
+    ],
+    "overflow": 0,
+    "systemMapCount": 0,
+    "headerPosition": "fixed",
+    "headerHeight": "3.5rem",
+    "grids": {
+      "motion": "reduced",
+      "fluidReady": "false",
+      "canvasCount": 0,
+      "structuralOpacity": "0.52"
+    },
+    "masks": [
+      {
+        "id": "hero",
+        "visible": {
+          "x": 43,
+          "y": 323,
+          "w": 999,
+          "h": 355
+        },
+        "alternate": {
+          "x": 43,
+          "y": 323,
+          "w": 999,
+          "h": 355
+        }
+      },
+      {
+        "id": "profile",
+        "visible": {
+          "x": 43,
+          "y": 3645,
+          "w": 886,
+          "h": 636
+        },
+        "alternate": {
+          "x": 43,
+          "y": 3645,
+          "w": 886,
+          "h": 636
+        }
+      },
+      {
+        "id": "experience",
+        "visible": {
+          "x": 43,
+          "y": 5690,
+          "w": 433,
+          "h": 318
+        },
+        "alternate": {
+          "x": 43,
+          "y": 5690,
+          "w": 433,
+          "h": 318
+        }
+      },
+      {
+        "id": "principles",
+        "visible": {
+          "x": 383,
+          "y": 6641,
+          "w": 878,
+          "h": 415
+        },
+        "alternate": {
+          "x": 383,
+          "y": 6641,
+          "w": 878,
+          "h": 415
+        }
+      },
+      {
+        "id": "contact",
+        "visible": {
+          "x": 43,
+          "y": 7609,
+          "w": 659,
+          "h": 311
+        },
+        "alternate": {
+          "x": 43,
+          "y": 7609,
+          "w": 659,
+          "h": 311
+        }
+      }
+    ],
+    "raf": 0
+  },
+  "staticMode": {
+    "href": "/",
+    "active": [
+      "Index"
+    ],
+    "overflow": 0,
+    "systemMapCount": 0,
+    "headerPosition": "fixed",
+    "headerHeight": "3.5rem",
+    "grids": {
+      "motion": "static",
+      "fluidReady": "false",
+      "canvasCount": 0,
+      "structuralOpacity": "0.52"
+    },
+    "masks": [
+      {
+        "id": "hero",
+        "visible": {
+          "x": 43,
+          "y": 499,
+          "w": 999,
+          "h": 355
+        },
+        "alternate": {
+          "x": 43,
+          "y": 499,
+          "w": 999,
+          "h": 355
+        }
+      },
+      {
+        "id": "profile",
+        "visible": {
+          "x": 43,
+          "y": 3821,
+          "w": 886,
+          "h": 636
+        },
+        "alternate": {
+          "x": 43,
+          "y": 3821,
+          "w": 886,
+          "h": 636
+        }
+      },
+      {
+        "id": "experience",
+        "visible": {
+          "x": 43,
+          "y": 5866,
+          "w": 433,
+          "h": 318
+        },
+        "alternate": {
+          "x": 43,
+          "y": 5866,
+          "w": 433,
+          "h": 318
+        }
+      },
+      {
+        "id": "principles",
+        "visible": {
+          "x": 383,
+          "y": 6817,
+          "w": 878,
+          "h": 415
+        },
+        "alternate": {
+          "x": 383,
+          "y": 6817,
+          "w": 878,
+          "h": 415
+        }
+      },
+      {
+        "id": "contact",
+        "visible": {
+          "x": 43,
+          "y": 7785,
+          "w": 659,
+          "h": 311
+        },
+        "alternate": {
+          "x": 43,
+          "y": 7785,
+          "w": 659,
+          "h": 311
+        }
+      }
+    ],
+    "raf": 0
+  },
+  "mobile": {
+    "href": "/",
+    "active": [
+      "Index"
+    ],
+    "overflow": 0,
+    "systemMapCount": 0,
+    "headerPosition": "fixed",
+    "headerHeight": "3.5rem",
+    "grids": {
+      "motion": "reduced",
+      "fluidReady": "false",
+      "canvasCount": 0,
+      "structuralOpacity": "0.52"
+    },
+    "masks": [
+      {
+        "id": "hero",
+        "visible": {
+          "x": 16,
+          "y": 324,
+          "w": 358,
+          "h": 152
+        },
+        "alternate": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0
+        }
+      },
+      {
+        "id": "profile",
+        "visible": {
+          "x": 16,
+          "y": 3527,
+          "w": 358,
+          "h": 294
+        },
+        "alternate": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0
+        }
+      },
+      {
+        "id": "experience",
+        "visible": {
+          "x": 16,
+          "y": 6374,
+          "w": 358,
+          "h": 110
+        },
+        "alternate": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0
+        }
+      },
+      {
+        "id": "principles",
+        "visible": {
+          "x": 16,
+          "y": 7658,
+          "w": 358,
+          "h": 173
+        },
+        "alternate": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0
+        }
+      },
+      {
+        "id": "contact",
+        "visible": {
+          "x": 16,
+          "y": 8262,
+          "w": 358,
+          "h": 130
+        },
+        "alternate": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0
+        }
+      }
+    ],
+    "raf": 0
+  },
+  "wide": {
+    "href": "/",
+    "active": [
+      "Index"
+    ],
+    "overflow": 0,
+    "systemMapCount": 0,
+    "headerPosition": "fixed",
+    "headerHeight": "3.5rem",
+    "grids": {
+      "motion": "full",
+      "fluidReady": "true",
+      "canvasCount": 1,
+      "structuralOpacity": "0"
+    },
+    "masks": [
+      {
+        "id": "hero",
+        "visible": {
+          "x": 58,
+          "y": 533,
+          "w": 1337,
+          "h": 422
+        },
+        "alternate": {
+          "x": 58,
+          "y": 533,
+          "w": 1337,
+          "h": 422
+        }
+      },
+      {
+        "id": "profile",
+        "visible": {
+          "x": 58,
+          "y": 3822,
+          "w": 1187,
+          "h": 353
+        },
+        "alternate": {
+          "x": 58,
+          "y": 3822,
+          "w": 1187,
+          "h": 353
+        }
+      },
+      {
+        "id": "experience",
+        "visible": {
+          "x": 58,
+          "y": 5694,
+          "w": 583,
+          "h": 353
+        },
+        "alternate": {
+          "x": 58,
+          "y": 5694,
+          "w": 583,
+          "h": 353
+        }
+      },
+      {
+        "id": "principles",
+        "visible": {
+          "x": 510,
+          "y": 6631,
+          "w": 976,
+          "h": 461
+        },
+        "alternate": {
+          "x": 510,
+          "y": 6631,
+          "w": 976,
+          "h": 461
+        }
+      },
+      {
+        "id": "contact",
+        "visible": {
+          "x": 58,
+          "y": 7683,
+          "w": 885,
+          "h": 346
+        },
+        "alternate": {
+          "x": 58,
+          "y": 7683,
+          "w": 885,
+          "h": 346
+        }
+      }
+    ],
+    "raf": 0
+  },
+  "tabletDesktop": {
+    "href": "/",
+    "active": [
+      "Index"
+    ],
+    "overflow": 0,
+    "systemMapCount": 0,
+    "headerPosition": "fixed",
+    "headerHeight": "3.5rem",
+    "grids": {
+      "motion": "full",
+      "fluidReady": "true",
+      "canvasCount": 1,
+      "structuralOpacity": "0.52"
+    },
+    "masks": [
+      {
+        "id": "hero",
+        "visible": {
+          "x": 31,
+          "y": 445,
+          "w": 900,
+          "h": 252
+        },
+        "alternate": {
+          "x": 31,
+          "y": 445,
+          "w": 900,
+          "h": 252
+        }
+      },
+      {
+        "id": "profile",
+        "visible": {
+          "x": 31,
+          "y": 3296,
+          "w": 403,
+          "h": 452
+        },
+        "alternate": {
+          "x": 31,
+          "y": 3296,
+          "w": 403,
+          "h": 452
+        }
+      },
+      {
+        "id": "experience",
+        "visible": {
+          "x": 31,
+          "y": 4980,
+          "w": 466,
+          "h": 170
+        },
+        "alternate": {
+          "x": 31,
+          "y": 4980,
+          "w": 466,
+          "h": 170
+        }
+      },
+      {
+        "id": "principles",
+        "visible": {
+          "x": 31,
+          "y": 6145,
+          "w": 624,
+          "h": 295
+        },
+        "alternate": {
+          "x": 31,
+          "y": 6145,
+          "w": 624,
+          "h": 295
+        }
+      },
+      {
+        "id": "contact",
+        "visible": {
+          "x": 31,
+          "y": 6883,
+          "w": 659,
+          "h": 221
+        },
+        "alternate": {
+          "x": 31,
+          "y": 6883,
+          "w": 659,
+          "h": 221
+        }
+      }
+    ],
+    "raf": 0
+  },
+  "tabletTouch": {
+    "href": "/",
+    "active": [
+      "Index"
+    ],
+    "overflow": 0,
+    "systemMapCount": 0,
+    "headerPosition": "fixed",
+    "headerHeight": "3.5rem",
+    "grids": {
+      "motion": "reduced",
+      "fluidReady": "false",
+      "canvasCount": 0,
+      "structuralOpacity": "0.52"
+    },
+    "masks": [
+      {
+        "id": "hero",
+        "visible": {
+          "x": 23,
+          "y": 876,
+          "w": 722,
+          "h": 189
+        },
+        "alternate": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0
+        }
+      },
+      {
+        "id": "profile",
+        "visible": {
+          "x": 23,
+          "y": 3483,
+          "w": 722,
+          "h": 170
+        },
+        "alternate": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0
+        }
+      },
+      {
+        "id": "experience",
+        "visible": {
+          "x": 23,
+          "y": 5675,
+          "w": 722,
+          "h": 127
+        },
+        "alternate": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0
+        }
+      },
+      {
+        "id": "principles",
+        "visible": {
+          "x": 23,
+          "y": 6939,
+          "w": 468,
+          "h": 221
+        },
+        "alternate": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0
+        }
+      },
+      {
+        "id": "contact",
+        "visible": {
+          "x": 23,
+          "y": 7608,
+          "w": 722,
+          "h": 166
+        },
+        "alternate": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0
+        }
+      }
+    ],
+    "raf": 0
+  },
+  "idleRafProbe": 0,
+  "consoleEntries": [],
+  "extensionHydrationNote": "Clean headless Chrome produced no console hydration warnings. bis_skin_checked / bis_register / __processed_* attributes seen manually are extension DOM mutations before hydration.",
+  "header": {
+    "href": "/",
+    "active": [
+      "Work"
+    ],
+    "overflow": 0,
+    "systemMapCount": 0,
+    "headerBg": "rgb(8, 8, 8)",
+    "headerPosition": "fixed",
+    "headerHeight": "3.5rem"
+  }
+}
