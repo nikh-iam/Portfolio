@@ -1,0 +1,63 @@
+{
+  "checks1100": {
+    "mode": "full",
+    "ready": true,
+    "maskState": "active",
+    "overflowX": 0
+  },
+  "checks1440": {
+    "mode": "full",
+    "ready": true,
+    "navCursor": "default",
+    "cursorKind": "default",
+    "cursorSize": "8px",
+    "maskState": "inactive",
+    "mobileAlternateCount": 0,
+    "domainCount": 0,
+    "motionControls": 0,
+    "debugCount": 0,
+    "skillButtons": 20,
+    "overflowX": 0,
+    "rafDeltaAfterSettle": 0
+  },
+  "checks1920": {
+    "mode": "full",
+    "ready": true,
+    "maskState": "active",
+    "overflowX": 0
+  },
+  "checks1024": {
+    "mode": "reduced",
+    "ready": false,
+    "cursorCount": 0,
+    "alternateVisible": false,
+    "mobileAlternateCount": 0,
+    "skillsVisible": 20,
+    "overflowX": 0
+  },
+  "checks768": {
+    "mode": "reduced",
+    "ready": false,
+    "alternateVisible": false,
+    "mobileAlternateCount": 0,
+    "overflowX": 0
+  },
+  "checks390": {
+    "mode": "reduced",
+    "ready": false,
+    "cursorCount": 0,
+    "alternateVisible": false,
+    "mobileAlternateCount": 0,
+    "skillSummaries": 20,
+    "overflowX": 0
+  },
+  "checksReduced": {
+    "mode": "reduced",
+    "ready": false,
+    "cursorCount": 0,
+    "alternateVisible": false,
+    "overflowX": 0
+  },
+  "consoleMessages": [],
+  "pageErrors": []
+}

@@ -7,7 +7,7 @@ function canUseFullMotion() {
   if (typeof window === 'undefined') return false;
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-  const wideEnough = window.matchMedia('(min-width: 900px)').matches;
+  const wideEnough = window.matchMedia('(min-width: 1100px)').matches;
   return !reduced && finePointer && wideEnough && document.visibilityState === 'visible';
 }
 
@@ -30,7 +30,7 @@ export function useMotionMode() {
     const mediaQueries = [
       window.matchMedia('(prefers-reduced-motion: reduce)'),
       window.matchMedia('(hover: hover) and (pointer: fine)'),
-      window.matchMedia('(min-width: 900px)'),
+      window.matchMedia('(min-width: 1100px)'),
     ];
 
     mediaQueries.forEach((query) => query.addEventListener('change', sync));

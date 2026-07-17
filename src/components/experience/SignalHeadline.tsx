@@ -9,9 +9,7 @@ type SignalHeadlineProps = {
   className?: string;
   lineClassName?: string;
   alternateClassName?: string;
-  mobileAlternate?: string;
   radius?: number;
-  alternateScale?: number;
 };
 
 function renderLines(lines: string[], lineClassName?: string, interactive = false) {
@@ -34,9 +32,7 @@ export default function SignalHeadline({
   className,
   lineClassName,
   alternateClassName,
-  mobileAlternate,
   radius = 220,
-  alternateScale = 1,
 }: SignalHeadlineProps) {
   return (
     <div
@@ -51,7 +47,6 @@ export default function SignalHeadline({
           '--mask-radius': '0px',
           '--mask-target-radius': `${radius}px`,
           '--mask-overscan': '260px',
-          '--alternate-scale': alternateScale,
         } as CSSProperties
       }
     >
@@ -69,9 +64,6 @@ export default function SignalHeadline({
           {renderLines(alternateLines, lineClassName)}
         </div>
       </div>
-      <p className="signal-headline__mobile" aria-hidden="true">
-        {renderLines(mobileAlternate ? mobileAlternate.split('\n') : alternateLines)}
-      </p>
     </div>
   );
 }

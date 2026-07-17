@@ -65,10 +65,9 @@ export default function Hero() {
             id="hero"
             as="p"
             visibleLines={['Engineering', 'secure systems', 'for the', 'real world.']}
-            alternateLines={['Built for', 'when the', 'happy path', 'disappears.']}
+            alternateLines={['Built for', 'when the', 'happy path', 'breaks.']}
             className="hero-statement"
             radius={220}
-            alternateScale={0.92}
           />
         </HeroReveal>
       </div>

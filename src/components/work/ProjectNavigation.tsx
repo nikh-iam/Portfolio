@@ -50,7 +50,6 @@ export default function ProjectNavigation({ previous, next }: ProjectNavigationP
         <Link
           href="/#work"
           className="metadata mt-8 text-foreground hover:text-signal md:col-span-2"
-          data-cursor="project"
         >
           Back to selected work -&gt;
         </Link>

@@ -17,10 +17,9 @@ export default function ContactSection() {
             <SignalHeadline
               id="contact"
               visibleLines={["Let's build", 'a system', 'that lasts.']}
-              alternateLines={['Something', 'future us', "won't curse."]}
+              alternateLines={['Future us', 'should not', 'hate it.']}
               className="display-lg"
               radius={210}
-              alternateScale={0.9}
             />
           </div>
           <div className="mt-8 space-y-3">

@@ -3,7 +3,7 @@ import type { Metadata } from 'next';
 import Hero from '@/components/home/Hero';
 import SelectedWork from '@/components/home/SelectedWork';
 import EngineeringProfile from '@/components/home/EngineeringProfile';
-import DomainOperatingMap from '@/components/home/DomainOperatingMap';
+import EngineeringSkillsArchive from '@/components/home/EngineeringSkillsArchive';
 import ExperienceTimeline from '@/components/home/ExperienceTimeline';
 import Principles from '@/components/home/Principles';
 import ContactSection from '@/components/home/ContactSection';
@@ -75,7 +75,7 @@ export default function HomePage() {
       <Hero />
       <SelectedWork />
       <EngineeringProfile />
-      <DomainOperatingMap />
+      <EngineeringSkillsArchive />
       <ExperienceTimeline />
       <Principles />
       <ContactSection />

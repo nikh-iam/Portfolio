@@ -17,10 +17,9 @@ export default function Principles() {
               <SignalHeadline
                 id="principles"
                 visibleLines={['Systems should', 'fail predictably.']}
-                alternateLines={['Chaos belongs', 'in weekends,', 'not releases.']}
+                alternateLines={['Chaos belongs', 'outside', 'production.']}
                 className="display-lg max-w-[13ch] uppercase"
                 radius={230}
-                alternateScale={0.84}
               />
             </div>
             <p className="body-large mt-8 max-w-[36ch] text-muted">

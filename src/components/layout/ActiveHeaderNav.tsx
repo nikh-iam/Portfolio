@@ -81,7 +81,7 @@ export default function ActiveHeaderNav() {
             <li key={link.href}>
               <Link
                 href={link.href}
-                data-cursor="link"
+                data-cursor="default"
                 aria-current={active ? 'page' : undefined}
                 className={cn(
                   'metadata no-underline transition-colors duration-200 focus-visible:text-signal',

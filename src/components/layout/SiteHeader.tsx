@@ -10,7 +10,7 @@ export default function SiteHeader() {
         <Link
           href="/#hero"
           className="metadata text-foreground no-underline hover:text-signal"
-          data-cursor="link"
+          data-cursor="default"
         >
           Nikhil / Software Engineer
         </Link>

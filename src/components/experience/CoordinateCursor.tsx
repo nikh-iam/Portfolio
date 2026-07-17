@@ -20,7 +20,6 @@ type MaskBound = {
 const DEFAULT_RADIUS = 4;
 const MASK_OVERSCAN = 260;
 const hiddenSelector = 'input, textarea, select, [contenteditable="true"]';
-const textSelector = 'p, h1, h2, h3, h4, h5, h6, li, blockquote';
 
 type CursorKind = 'default' | 'text' | 'link' | 'project' | 'next' | 'submit' | 'input' | 'mask';
 
@@ -108,8 +107,10 @@ function resolveCursorKind(targetElement: Element | null): CursorKind {
   if (explicit) return explicit;
   if (targetElement.closest(hiddenSelector)) return 'input';
   if (targetElement.closest('button[type="submit"]')) return 'submit';
-  if (targetElement.closest('a')) return 'link';
-  if (targetElement.closest(textSelector)) return 'text';
+  if (targetElement.closest('[data-cursor="link"]')) return 'link';
+  if (targetElement.closest('[data-cursor="project"]')) return 'project';
+  if (targetElement.closest('[data-cursor="next"]')) return 'next';
+  if (targetElement.closest('[data-cursor="submit"]')) return 'submit';
   return 'default';
 }
 
@@ -132,7 +133,7 @@ export default function CoordinateCursor({ mode }: CoordinateCursorProps) {
     if (!cursor || !labelNode || mode !== 'full') return undefined;
 
     const finePointer = window.matchMedia(
-      '(hover: hover) and (pointer: fine) and (min-width: 900px)'
+      '(hover: hover) and (pointer: fine) and (min-width: 1100px)'
     );
     if (!finePointer.matches) return undefined;
 
