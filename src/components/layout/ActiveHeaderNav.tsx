@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { cn } from '@/lib/utils';
 
@@ -12,14 +13,46 @@ const links = [
 ];
 
 export default function ActiveHeaderNav() {
+  const pathname = usePathname();
   const [activeId, setActiveId] = useState('hero');
 
   useEffect(() => {
-    const sections = links
-      .map((link) => document.getElementById(link.id))
+    if (pathname !== '/') {
+      if (pathname === '/archive' || pathname.startsWith('/work/')) {
+        setActiveId('work');
+      } else if (pathname === '/contact') {
+        setActiveId('contact');
+      } else {
+        setActiveId('hero');
+      }
+      return undefined;
+    }
+
+    const sectionGroups = [
+      { active: 'hero', ids: ['hero'] },
+      { active: 'work', ids: ['work'] },
+      {
+        active: 'profile',
+        ids: ['profile', 'capabilities', 'system-map', 'experience', 'principles'],
+      },
+      { active: 'contact', ids: ['contact'] },
+    ];
+
+    const sections = sectionGroups
+      .flatMap((group) =>
+        group.ids.map((id) => {
+          const element = document.getElementById(id);
+          return element ? { element, active: group.active } : null;
+        })
+      )
+      .filter((section): section is { element: HTMLElement; active: string } => Boolean(section));
+
+    const activeByElement = new Map(sections.map((section) => [section.element, section.active]));
+    const elements = sections
+      .map((section) => section.element)
       .filter((section): section is HTMLElement => Boolean(section));
 
-    if (!sections.length) return undefined;
+    if (!elements.length) return undefined;
 
     const observer = new IntersectionObserver(
       (entries) => {
@@ -27,8 +60,8 @@ export default function ActiveHeaderNav() {
           .filter((entry) => entry.isIntersecting)
           .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
 
-        if (visible?.target.id) {
-          setActiveId(visible.target.id);
+        if (visible?.target instanceof HTMLElement) {
+          setActiveId(activeByElement.get(visible.target) ?? 'hero');
         }
       },
       {
@@ -37,10 +70,10 @@ export default function ActiveHeaderNav() {
       }
     );
 
-    sections.forEach((section) => observer.observe(section));
+    elements.forEach((section) => observer.observe(section));
 
     return () => observer.disconnect();
-  }, []);
+  }, [pathname]);
 
   return (
     <nav className="hidden md:block" aria-label="Primary navigation">
@@ -56,8 +89,8 @@ export default function ActiveHeaderNav() {
                 className={cn(
                   'metadata border-b pb-1 no-underline transition-colors duration-200 focus-visible:text-signal',
                   active
-                    ? 'border-signal text-signal'
-                    : 'border-transparent text-muted hover:border-line-strong hover:text-signal'
+                    ? "border-signal text-foreground before:mr-2 before:inline-block before:size-1.5 before:bg-signal before:align-middle before:content-['']"
+                    : 'border-transparent text-muted hover:border-line-strong hover:text-foreground'
                 )}
               >
                 {link.label}

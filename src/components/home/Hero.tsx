@@ -3,8 +3,6 @@ import GridShell from '@/components/layout/GridShell';
 import ParallaxMedia from '@/components/motion/ParallaxMedia';
 import { profile } from '@/data/profile';
 import { experience } from '@/data/experience';
-import MaskedReveal from '@/components/experience/MaskedReveal';
-import { hiddenMessages } from '@/lib/gridAnomaly';
 import HeroReveal from './HeroReveal';
 
 export default function Hero() {
@@ -61,19 +59,17 @@ export default function Hero() {
       </div>
 
       <div className="col-span-4 md:col-span-8 lg:col-span-9">
-        <MaskedReveal message={hiddenMessages.hero}>
-          <HeroReveal delay={0.12}>
-            <p className="hero-statement">
-              Engineering
-              <br />
-              secure systems
-              <br />
-              for the
-              <br />
-              real world.
-            </p>
-          </HeroReveal>
-        </MaskedReveal>
+        <HeroReveal delay={0.12}>
+          <p className="hero-statement">
+            Engineering
+            <br />
+            secure systems
+            <br />
+            for the
+            <br />
+            real world.
+          </p>
+        </HeroReveal>
       </div>
 
       <div className="col-span-4 md:col-span-5 lg:col-span-5 lg:col-start-7">
@@ -82,7 +78,7 @@ export default function Hero() {
           <a
             className="metadata mt-8 inline-block text-foreground hover:text-signal"
             href="#work"
-            data-cursor="EXPLORE"
+            data-cursor="VIEW"
           >
             View selected work -&gt;
           </a>

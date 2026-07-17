@@ -34,6 +34,10 @@ export default function FluidGrid({ mode }: FluidGridProps) {
         : 'system';
     };
 
+    const setReady = (ready: boolean) => {
+      document.documentElement.dataset.fluidGridReady = ready ? 'true' : 'false';
+    };
+
     const resize = () => {
       const dpr = Math.min(1.5, window.devicePixelRatio || 1);
       canvas.width = Math.ceil(window.innerWidth * dpr);
@@ -46,26 +50,44 @@ export default function FluidGrid({ mode }: FluidGridProps) {
 
     const draw = () => {
       frameRef.current = null;
-      if (document.visibilityState !== 'visible') return;
+      if (
+        document.visibilityState !== 'visible' ||
+        document.documentElement.dataset.routeTransition === 'active'
+      ) {
+        return;
+      }
 
       const theme = motionThemes[getTheme()];
-      const gap = window.innerWidth >= 1200 ? 96 : 72;
-      const maxShift = 12 * theme.gridResponse;
+      const pagePadding =
+        parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--page-padding')) ||
+        24;
+      const columns = window.innerWidth >= 1200 ? 12 : window.innerWidth >= 768 ? 8 : 4;
+      const columnGap = (window.innerWidth - pagePadding * 2) / columns;
+      const rowGap = 128;
+      const localRadius = Math.min(220, Math.max(160, columnGap * 1.85));
+      const maxShift = Math.min(7, 6 * theme.gridResponse);
       const { x, y, active } = pointerRef.current;
-      const scrollStretch = Math.max(-8, Math.min(8, scrollRef.current.velocity * 0.08));
+      const scrollOpacity = Math.max(
+        0.28,
+        Math.min(0.5, 0.38 + Math.abs(scrollRef.current.velocity) * 0.18)
+      );
 
       context.clearRect(0, 0, window.innerWidth, window.innerHeight);
-      context.strokeStyle = 'rgba(241, 240, 236, 0.18)';
+      context.strokeStyle = `rgba(241, 240, 236, ${scrollOpacity})`;
       context.lineWidth = 1;
 
-      for (let column = 0; column <= window.innerWidth + gap; column += gap) {
+      for (
+        let column = pagePadding;
+        column <= window.innerWidth - pagePadding + 1;
+        column += columnGap
+      ) {
         context.beginPath();
         for (let row = 0; row <= window.innerHeight + 20; row += 28) {
           const distance = active ? Math.hypot(column - x, row - y) : 9999;
-          const falloff = Math.max(0, 1 - distance / 260);
+          const falloff = Math.max(0, 1 - distance / localRadius);
           const bend = falloff * maxShift;
           const px = column + (column < x ? -bend : bend);
-          const py = row + scrollStretch * falloff;
+          const py = row;
           if (row === 0) {
             context.moveTo(px, py);
           } else {
@@ -75,14 +97,14 @@ export default function FluidGrid({ mode }: FluidGridProps) {
         context.stroke();
       }
 
-      for (let row = 0; row <= window.innerHeight + gap; row += gap) {
+      for (let row = 0; row <= window.innerHeight + rowGap; row += rowGap) {
         context.beginPath();
         for (let column = 0; column <= window.innerWidth + 20; column += 28) {
           const distance = active ? Math.hypot(column - x, row - y) : 9999;
-          const falloff = Math.max(0, 1 - distance / 260);
+          const falloff = Math.max(0, 1 - distance / localRadius);
           const bend = falloff * maxShift;
           const px = column;
-          const py = row + (row < y ? -bend : bend) + scrollStretch * falloff;
+          const py = row + (row < y ? -bend : bend);
           if (column === 0) {
             context.moveTo(px, py);
           } else {
@@ -97,7 +119,7 @@ export default function FluidGrid({ mode }: FluidGridProps) {
 
       if (
         pointerRef.current.active &&
-        (Math.abs(scrollRef.current.velocity) > 0.5 || settleRef.current < 18)
+        (Math.abs(scrollRef.current.velocity) > 0.35 || settleRef.current < 12)
       ) {
         frameRef.current = window.requestAnimationFrame(draw);
       }
@@ -135,6 +157,7 @@ export default function FluidGrid({ mode }: FluidGridProps) {
       }
     };
 
+    setReady(true);
     resize();
     window.addEventListener('resize', resize);
     window.addEventListener('pointermove', handlePointerMove, { passive: true });
@@ -143,6 +166,7 @@ export default function FluidGrid({ mode }: FluidGridProps) {
     document.addEventListener('visibilitychange', handleVisibility);
 
     return () => {
+      setReady(false);
       if (frameRef.current !== null) window.cancelAnimationFrame(frameRef.current);
       window.removeEventListener('resize', resize);
       window.removeEventListener('pointermove', handlePointerMove);

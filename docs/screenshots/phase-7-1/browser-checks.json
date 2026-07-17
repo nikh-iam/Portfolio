@@ -1,0 +1,87 @@
+{
+  "fullCheck": {
+    "grids": {
+      "structuralOpacity": "0",
+      "canvasCount": 1,
+      "fluidReady": "true",
+      "motion": "full",
+      "routeTransition": "idle"
+    },
+    "overflow": 0,
+    "active": [
+      "Index"
+    ],
+    "href": "/",
+    "raf": 0
+  },
+  "idleAfter": 0,
+  "reducedCheck": {
+    "grids": {
+      "structuralOpacity": "0.52",
+      "canvasCount": 0,
+      "fluidReady": "false",
+      "motion": "reduced",
+      "routeTransition": "idle"
+    },
+    "overflow": 0,
+    "active": [
+      "Index"
+    ],
+    "href": "/",
+    "raf": 0
+  },
+  "staticCheck": {
+    "grids": {
+      "structuralOpacity": "0.52",
+      "canvasCount": 0,
+      "fluidReady": "false",
+      "motion": "static",
+      "routeTransition": "idle"
+    },
+    "overflow": 0,
+    "active": [
+      "Index"
+    ],
+    "href": "/",
+    "raf": 0
+  },
+  "projectCheck": {
+    "grids": {
+      "structuralOpacity": "0",
+      "canvasCount": 1,
+      "fluidReady": "true",
+      "motion": "full",
+      "routeTransition": "idle"
+    },
+    "overflow": 0,
+    "active": [
+      "Work"
+    ],
+    "href": "/work/medical-imaging-infrastructure-blueprint",
+    "raf": 0
+  },
+  "mobileCheck": {
+    "grids": {
+      "structuralOpacity": "0.52",
+      "canvasCount": 0,
+      "fluidReady": "false",
+      "motion": "reduced",
+      "routeTransition": "idle"
+    },
+    "overflow": 0,
+    "active": [
+      "Profile"
+    ],
+    "href": "/",
+    "raf": 0
+  },
+  "consoleEntries": [],
+  "extensionHydrationNote": "Clean headless Chrome reported no application hydration warnings. The manual bis_skin_checked / bis_register / __processed_* attributes are consistent with extension DOM mutation before React hydration.",
+  "maskStyle": {
+    "text": "rgb(8, 8, 8)",
+    "bg": "rgb(255, 59, 31)",
+    "active": "true",
+    "cursorBg": "rgba(0, 0, 0, 0)",
+    "console": []
+  }
+}

@@ -36,6 +36,11 @@
     calc((100vw - (var(--page-padding) * 2)) / var(--grid-columns)) 100%,
     100% 8rem;
   opacity: 0.52;
+  transition: opacity var(--duration-fast) var(--ease-out-expo);
+}
+
+[data-motion-mode='full'][data-fluid-grid-ready='true'] .structural-grid {
+  opacity: 0;
 }
 
 .page-container {

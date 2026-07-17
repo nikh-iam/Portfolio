@@ -26,8 +26,8 @@ export default function GridPreloader({ mode }: GridPreloaderProps) {
 
     let cancelled = false;
     const startedAt = performance.now();
-    const minimumDuration = 1550;
-    const maximumDuration = 2200;
+    const minimumDuration = 1300;
+    const maximumDuration = 1900;
 
     const heroReady = new Promise<void>((resolve) => {
       const image = document.querySelector<HTMLImageElement>('#hero img');
@@ -52,7 +52,7 @@ export default function GridPreloader({ mode }: GridPreloaderProps) {
           // Session storage is an optimization only.
         }
         setExiting(true);
-        window.setTimeout(() => setVisible(false), 320);
+        window.setTimeout(() => setVisible(false), 280);
       }, remaining);
     };
 
@@ -70,14 +70,18 @@ export default function GridPreloader({ mode }: GridPreloaderProps) {
 
   return (
     <div className={`grid-preloader ${exiting ? 'is-exiting' : ''}`} aria-hidden="true">
-      <div className="grid-preloader__frame">
-        <p className="metadata text-signal">System calibration</p>
-        <div className="grid-preloader__matrix">
-          {Array.from({ length: 24 }).map((_, index) => (
-            <span key={index} style={{ transitionDelay: `${index * 34}ms` }} />
-          ))}
-        </div>
-        <p className="metadata text-muted">Aligning coordinates / resolving hero plane</p>
+      <div className="grid-preloader__line" />
+      <div className="grid-preloader__matrix">
+        {Array.from({ length: 36 }).map((_, index) => (
+          <span key={index} style={{ transitionDelay: `${index * 18}ms` }} />
+        ))}
+      </div>
+      <div className="grid-preloader__copy">
+        <p className="metadata text-signal">GRID / 00</p>
+        <p className="metadata mt-2 text-foreground">CALIBRATING SYSTEM</p>
+      </div>
+      <div className="grid-preloader__circle">
+        <p className="metadata">SYSTEM READY</p>
       </div>
     </div>
   );

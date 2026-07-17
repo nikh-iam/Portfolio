@@ -3,8 +3,6 @@ import Reveal from '@/components/motion/Reveal';
 import SectionLabel from '@/components/ui/SectionLabel';
 import { profile } from '@/data/profile';
 import ContactForm from '@/app/contact/components/ContactForm';
-import MaskedReveal from '@/components/experience/MaskedReveal';
-import { hiddenMessages } from '@/lib/gridAnomaly';
 
 export default function ContactSection() {
   const linkedSocials = profile.socialLinks.filter((link) => link.href);
@@ -14,14 +12,12 @@ export default function ContactSection() {
       <div className="col-span-4 md:col-span-8 lg:col-span-6">
         <Reveal>
           <SectionLabel index="08">Contact</SectionLabel>
-          <MaskedReveal message={hiddenMessages.contact} className="mt-6">
-            <h2 className="display-lg">
-              Let&apos;s build
-              <br />a system
-              <br />
-              that lasts.
-            </h2>
-          </MaskedReveal>
+          <h2 className="display-lg mt-6">
+            Let&apos;s build
+            <br />a system
+            <br />
+            that lasts.
+          </h2>
           <div className="mt-8 space-y-3">
             {profile.email ? (
               <a

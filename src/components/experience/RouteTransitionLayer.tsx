@@ -29,7 +29,13 @@ export default function RouteTransitionLayer({ mode }: RouteTransitionLayerProps
 
   useEffect(() => {
     if (timeoutRef.current) window.clearTimeout(timeoutRef.current);
-    timeoutRef.current = window.setTimeout(() => setActive(false), mode === 'full' ? 520 : 120);
+    timeoutRef.current = window.setTimeout(
+      () => {
+        setActive(false);
+        document.documentElement.dataset.routeTransition = 'idle';
+      },
+      mode === 'full' ? 560 : 140
+    );
     return () => {
       if (timeoutRef.current) window.clearTimeout(timeoutRef.current);
     };
@@ -45,11 +51,13 @@ export default function RouteTransitionLayer({ mode }: RouteTransitionLayerProps
       const url = new URL(target.href, window.location.href);
       if (url.origin !== window.location.origin) return;
       if (url.pathname === window.location.pathname && url.hash) return;
+      if (url.pathname === window.location.pathname) return;
 
       event.preventDefault();
       setTheme(getCurrentTheme());
       setActive(true);
-      const delay = mode === 'full' ? 120 : 40;
+      document.documentElement.dataset.routeTransition = 'active';
+      const delay = mode === 'full' ? 100 : 20;
       window.setTimeout(() => {
         router.push(`${url.pathname}${url.search}${url.hash}`);
       }, delay);
@@ -59,6 +67,7 @@ export default function RouteTransitionLayer({ mode }: RouteTransitionLayerProps
       if (mode === 'static') return;
       setTheme(getCurrentTheme());
       setActive(true);
+      document.documentElement.dataset.routeTransition = 'active';
     };
 
     document.addEventListener('click', handleClick);
@@ -74,6 +83,7 @@ export default function RouteTransitionLayer({ mode }: RouteTransitionLayerProps
   return (
     <div
       className={`route-grid-transition ${active ? 'is-active' : ''}`}
+      data-route-mode={mode}
       style={
         {
           '--route-duration': `${mode === 'full' ? motionThemes[theme].transitionDuration : 180}ms`,
