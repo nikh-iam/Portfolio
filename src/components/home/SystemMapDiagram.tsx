@@ -42,8 +42,8 @@ export default function SystemMapDiagram() {
           stroke="var(--line-strong)"
           strokeWidth="0.55"
           vectorEffect="non-scaling-stroke"
-          initial={reducedMotion ? false : { pathLength: 0, opacity: 0.35 }}
-          animate={active ? { pathLength: 1, opacity: 1 } : undefined}
+          initial={false}
+          animate={{ pathLength: 1, opacity: active ? 1 : 0.82 }}
           transition={{ duration: 1.6, ease: motionEase }}
         />
         <motion.circle
@@ -64,8 +64,8 @@ export default function SystemMapDiagram() {
         {nodes.map((node, index) => (
           <motion.g
             key={node.id}
-            initial={reducedMotion ? false : { opacity: 0, scale: 0.92 }}
-            animate={active ? { opacity: 1, scale: 1 } : undefined}
+            initial={false}
+            animate={{ opacity: active ? 1 : 0.88, scale: active ? 1 : 0.98 }}
             transition={{ duration: 0.35, delay: 0.18 + index * 0.14, ease: motionEase }}
           >
             <line
@@ -104,8 +104,8 @@ export default function SystemMapDiagram() {
           <motion.li
             key={node.id}
             className="grid grid-cols-[2.5rem_1fr] border-t border-line pt-3"
-            initial={reducedMotion ? false : { opacity: 0, y: 10 }}
-            animate={active ? { opacity: 1, y: 0 } : undefined}
+            initial={false}
+            animate={{ opacity: active ? 1 : 0.92, y: active ? 0 : 2 }}
             transition={{ duration: 0.35, delay: 0.38 + index * 0.12, ease: motionEase }}
           >
             <span className="numeric-index">{node.id}</span>

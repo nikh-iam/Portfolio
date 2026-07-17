@@ -16,6 +16,8 @@ import ProjectSecurity from '@/components/work/ProjectSecurity';
 import ProjectTechnologyIndex from '@/components/work/ProjectTechnologyIndex';
 import ProjectWorkflow from '@/components/work/ProjectWorkflow';
 import { getAdjacentProjects, getProjectBySlug, projects } from '@/data/projects';
+import StructuredData from '@/components/seo/StructuredData';
+import { absoluteUrl } from '@/lib/env';
 
 type WorkPageProps = {
   params: Promise<{
@@ -57,6 +59,12 @@ export async function generateMetadata({ params }: WorkPageProps): Promise<Metad
           ]
         : undefined,
     },
+    twitter: {
+      card: 'summary_large_image',
+      title: `${project.title} - Nikhil A Mathew`,
+      description: project.summary,
+      images: project.cover?.src ? [project.cover.src] : undefined,
+    },
   };
 }
 
@@ -68,7 +76,23 @@ export default async function WorkPage({ params }: WorkPageProps) {
   const { previous, next } = getAdjacentProjects(project);
 
   return (
-    <main>
+    <main id="main-content">
+      <StructuredData
+        data={{
+          '@context': 'https://schema.org',
+          '@type': 'CreativeWork',
+          name: project.title,
+          headline: project.editorialTitle ?? project.title,
+          description: project.summary,
+          url: absoluteUrl(`/work/${project.slug}`),
+          author: {
+            '@type': 'Person',
+            name: 'Nikhil A Mathew',
+          },
+          keywords: project.technologies.join(', '),
+          image: project.cover?.src ? absoluteUrl(project.cover.src) : undefined,
+        }}
+      />
       <ProjectHero project={project} />
       <ProjectOverview project={project} />
       <ProjectNarrative project={project} />

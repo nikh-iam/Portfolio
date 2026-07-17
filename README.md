@@ -1,91 +1,104 @@
-# Next.js
+# Nikhil A Mathew Portfolio
 
-A modern Next.js 15 application built with TypeScript and Tailwind CSS.
+Systems in Motion is a Next.js portfolio for Nikhil A Mathew, focused on systems engineering, secure data movement, backend workflows, and technical case studies.
 
-## 🚀 Features
+## Stack
 
-- **Next.js 15** - Latest version with improved performance and features
-- **React 19** - Latest React version with enhanced capabilities
-- **Tailwind CSS** - Utility-first CSS framework for rapid UI development
+- Next.js 15 App Router
+- React 19
+- TypeScript
+- Tailwind CSS
+- Motion for restrained route and section interaction
+- Resend for the contact API
 
-## 🛠️ Installation
+## Prerequisites
 
-1. Install dependencies:
-  ```bash
-  npm install
-  # or
-  yarn install
-  ```
+- Node.js 22 recommended
+- npm
+- A Resend API key for contact form delivery
 
-2. Start the development server:
-  ```bash
-  npm run dev
-  # or
-  yarn dev
-  ```
-3. Open [http://localhost:4028](http://localhost:4028) with your browser to see the result.
+## Environment
 
-## 📁 Project Structure
+Create `.env.local` from `.env.example`.
 
-```
-nextjs/
-├── public/             # Static assets
-├── src/
-│   ├── app/            # App router components
-│   │   ├── layout.tsx  # Root layout component
-│   │   └── page.tsx    # Main page component
-│   ├── components/     # Reusable UI components
-│   ├── styles/         # Global styles and Tailwind configuration
-├── next.config.mjs     # Next.js configuration
-├── package.json        # Project dependencies and scripts
-├── postcss.config.js   # PostCSS configuration
-└── tailwind.config.js  # Tailwind CSS configuration
-
+```bash
+RESEND_API_KEY=your_resend_api_key_here
+RECIPIENT_EMAIL=you@example.com
+NEXT_PUBLIC_SITE_URL=http://localhost:4028
 ```
 
-## 🧩 Page Editing
+For production, set `NEXT_PUBLIC_SITE_URL` to the deployed origin, for example:
 
-You can start editing the page by modifying `src/app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+NEXT_PUBLIC_SITE_URL=https://your-domain.example
+```
 
-## 🎨 Styling
+Do not commit real secrets.
 
-This project uses Tailwind CSS for styling with the following features:
-- Utility-first approach for rapid development
-- Custom theme configuration
-- Responsive design utilities
-- PostCSS and Autoprefixer integration
+## Development
 
-## 📦 Available Scripts
+```bash
+npm install
+npm run dev
+```
 
-- `npm run dev` - Start development server on port 4028
-- `npm run build` - Build the application for production
-- `npm run start` - Start the development server
-- `npm run serve` - Start the production server
-- `npm run lint` - Run ESLint to check code quality
-- `npm run lint:fix` - Fix ESLint issues automatically
-- `npm run format` - Format code with Prettier
+The development server runs on:
 
-## 📱 Deployment
+```text
+http://localhost:4028
+```
 
-Build the application for production:
+## Validation
 
-  ```bash
-  npm run build
-  ```
+```bash
+npm run type-check
+npm run lint
+npm run build
+```
 
-## 📚 Learn More
+## Production Start
 
-To learn more about Next.js, take a look at the following resources:
+Build first, then start the production server:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial
+```bash
+npm run build
+npm run start
+```
 
-You can check out the [Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Routes
 
-## 🙏 Acknowledgments
+- `/`
+- `/archive`
+- `/work/[slug]`
+- `/api/contact`
+- `/sitemap.xml`
+- `/robots.txt`
 
-- Built with [Rocket.new](https://rocket.new)
-- Powered by Next.js and React
-- Styled with Tailwind CSS
+Legacy redirect routes:
 
-Built with ❤️ on Rocket.new
+- `/works` -> `/#work`
+- `/skills` -> `/#capabilities`
+- `/contact` -> `/#contact`
+
+## Deployment
+
+Vercel is the simplest target for this app. Standard Node hosting is also supported with `npm run build` and `npm run start`.
+
+Required production variables:
+
+- `RESEND_API_KEY`
+- `RECIPIENT_EMAIL`
+- `NEXT_PUBLIC_SITE_URL`
+
+After deployment, verify:
+
+- Homepage renders without console errors.
+- `/archive` lists all systems.
+- Every `/work/[slug]` route loads.
+- Invalid project routes return the designed 404 page.
+- `/sitemap.xml` uses the production domain.
+- `/robots.txt` points to the production sitemap.
+- Contact form rejects invalid input and sends with valid Resend configuration.
+- Canonical metadata uses the production domain.
+
+More detail lives in `docs/deployment.md`.

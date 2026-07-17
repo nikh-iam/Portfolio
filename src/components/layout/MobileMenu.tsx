@@ -72,6 +72,13 @@ export default function MobileMenu() {
           }
         }}
       >
+        <button
+          type="button"
+          className="metadata absolute right-4 top-4 min-h-11 border border-line px-3 py-2 text-foreground"
+          onClick={closeMenu}
+        >
+          Close
+        </button>
         <nav aria-label="Mobile navigation">
           <ul className="flex flex-col gap-4">
             {links.map((link, index) => (

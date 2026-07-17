@@ -1,10 +1,17 @@
 import { MetadataRoute } from 'next';
+import { projects } from '@/data/projects';
+import { absoluteUrl } from '@/lib/env';
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000';
+  const lastModified = new Date();
+
   return [
-    { url: `${baseUrl}/`, lastModified: new Date(), priority: 1.0 },
-    { url: `${baseUrl}/works`, lastModified: new Date(), priority: 0.8 },
-    { url: `${baseUrl}/contact`, lastModified: new Date(), priority: 0.8 },
+    { url: absoluteUrl('/'), lastModified, priority: 1.0 },
+    { url: absoluteUrl('/archive'), lastModified, priority: 0.75 },
+    ...projects.map((project) => ({
+      url: absoluteUrl(`/work/${project.slug}`),
+      lastModified,
+      priority: project.featured ? 0.85 : 0.65,
+    })),
   ];
 }

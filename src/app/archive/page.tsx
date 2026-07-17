@@ -7,11 +7,23 @@ import { projects } from '@/data/projects';
 export const metadata: Metadata = {
   title: 'Archive - Nikhil A Mathew',
   description: 'All projects and system studies from Nikhil A Mathew.',
+  alternates: {
+    canonical: '/archive',
+  },
+  openGraph: {
+    title: 'Archive - Nikhil A Mathew',
+    description: 'All projects and system studies from Nikhil A Mathew.',
+  },
+  twitter: {
+    card: 'summary',
+    title: 'Archive - Nikhil A Mathew',
+    description: 'All projects and system studies from Nikhil A Mathew.',
+  },
 };
 
 export default function ArchivePage() {
   return (
-    <main>
+    <main id="main-content">
       <GridShell id="archive" className="min-h-[70vh] border-t-0">
         <div className="col-span-4 md:col-span-8 lg:col-span-4">
           <SectionLabel index="A">Archive</SectionLabel>

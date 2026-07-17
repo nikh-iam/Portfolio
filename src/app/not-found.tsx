@@ -1,42 +1,31 @@
-'use client';
-
-import { useRouter } from 'next/navigation';
+import Link from 'next/link';
 
 export default function NotFound() {
-  const router = useRouter();
-
-  const handleGoHome = () => {
-    router.push('/');
-  };
-
-  const handleGoBack = () => {
-    window.history.back();
-  };
-
   return (
-    <main className="page-container flex min-h-[70vh] items-center">
+    <main id="main-content" className="page-container flex min-h-[70vh] items-center">
       <div className="max-w-xl">
         <p className="numeric-index">404</p>
-        <h1 className="heading-section mt-6">Page not found.</h1>
+        <h1 className="heading-section mt-6">
+          System
+          <br />
+          not found.
+        </h1>
         <p className="body-large mt-6 text-muted">
-          The page you are looking for does not exist. Let&apos;s get you back.
+          The route does not map to a public system, archive entry, or contact surface.
         </p>
         <div className="mt-8 flex flex-col gap-4 sm:flex-row">
-          <button
-            type="button"
-            onClick={handleGoBack}
-            className="metadata border border-line px-5 py-3 text-foreground hover:border-signal"
+          <Link
+            href="/#work"
+            className="metadata border border-line px-5 py-3 text-foreground no-underline hover:border-signal"
           >
-            Go Back
-          </button>
-
-          <button
-            type="button"
-            onClick={handleGoHome}
-            className="metadata border border-signal bg-signal px-5 py-3 text-background"
+            Return to index
+          </Link>
+          <Link
+            href="/archive"
+            className="metadata border border-signal bg-signal px-5 py-3 text-background no-underline hover:bg-foreground"
           >
-            Back to Home
-          </button>
+            View archive
+          </Link>
         </div>
       </div>
     </main>
