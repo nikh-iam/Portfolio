@@ -17,7 +17,7 @@ export default function ProjectHero({ project }: ProjectHeroProps) {
       gridClassName="items-end gap-y-10"
     >
       <div className="col-span-4 md:col-span-8 lg:col-span-12">
-        <Link href="/#work" className="metadata text-muted hover:text-signal">
+        <Link href="/#work" className="metadata text-muted hover:text-signal" data-cursor="VIEW">
           Back to selected work
         </Link>
       </div>

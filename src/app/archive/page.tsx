@@ -23,7 +23,7 @@ export const metadata: Metadata = {
 
 export default function ArchivePage() {
   return (
-    <main id="main-content">
+    <main id="main-content" data-motion-theme="archive">
       <GridShell id="archive" className="min-h-[70vh] border-t-0">
         <div className="col-span-4 md:col-span-8 lg:col-span-4">
           <SectionLabel index="A">Archive</SectionLabel>

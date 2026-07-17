@@ -3,6 +3,8 @@ import SectionLabel from '@/components/ui/SectionLabel';
 import { capabilities } from '@/data/capabilities';
 import { experience } from '@/data/experience';
 import { featuredProjects } from '@/data/projects';
+import MaskedReveal from '@/components/experience/MaskedReveal';
+import { hiddenMessages } from '@/lib/gridAnomaly';
 
 export default function EngineeringProfile() {
   const current = experience.find((item) => item.isPresent);
@@ -21,10 +23,12 @@ export default function EngineeringProfile() {
     <GridShell id="profile" gridClassName="gap-y-12">
       <div className="col-span-4 md:col-span-8 lg:col-span-8">
         <SectionLabel index="03">Engineering profile</SectionLabel>
-        <h2 className="heading-section mt-6">
-          I design the infrastructure behind clinical workflows, secure data movement and
-          intelligent systems.
-        </h2>
+        <MaskedReveal message={hiddenMessages.profile} className="mt-6">
+          <h2 className="heading-section">
+            I design the infrastructure behind clinical workflows, secure data movement and
+            intelligent systems.
+          </h2>
+        </MaskedReveal>
       </div>
 
       <div className="col-span-4 md:col-span-8 lg:col-span-3 lg:col-start-10">

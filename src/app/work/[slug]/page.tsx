@@ -76,7 +76,7 @@ export default async function WorkPage({ params }: WorkPageProps) {
   const { previous, next } = getAdjacentProjects(project);
 
   return (
-    <main id="main-content">
+    <main id="main-content" data-motion-theme={project.motionTheme ?? 'system'}>
       <StructuredData
         data={{
           '@context': 'https://schema.org',

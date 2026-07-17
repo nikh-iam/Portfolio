@@ -38,7 +38,7 @@ export default function HomePage() {
   const sameAs = profile.socialLinks.map((link) => link.href).filter(Boolean);
 
   return (
-    <main id="main-content">
+    <main id="main-content" data-motion-theme="system">
       <StructuredData
         data={{
           '@context': 'https://schema.org',

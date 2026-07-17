@@ -19,6 +19,7 @@ export default function ProjectNavigation({ previous, next }: ProjectNavigationP
           <Link
             href={`/work/${previous.slug}`}
             className="group border-t border-line pt-5 no-underline"
+            data-cursor="NEXT"
           >
             <p className="metadata text-muted">Previous system</p>
             <h2 className="heading-card mt-8 group-hover:text-signal">{previous.title}</h2>
@@ -34,6 +35,7 @@ export default function ProjectNavigation({ previous, next }: ProjectNavigationP
           <Link
             href={`/work/${next.slug}`}
             className="group border-t border-line pt-5 no-underline"
+            data-cursor="NEXT"
           >
             <p className="metadata text-muted">Next system</p>
             <h2 className="heading-card mt-8 group-hover:text-signal">{next.title}</h2>
@@ -48,6 +50,7 @@ export default function ProjectNavigation({ previous, next }: ProjectNavigationP
         <Link
           href="/#work"
           className="metadata mt-8 text-foreground hover:text-signal md:col-span-2"
+          data-cursor="VIEW"
         >
           Back to selected work -&gt;
         </Link>

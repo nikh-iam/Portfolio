@@ -4,7 +4,7 @@ export const profile: Profile = {
   name: 'Nikhil A Mathew',
   shortName: 'Nikhil',
   role: 'Systems Software Engineer',
-  location: 'Trivandrum, India',
+  location: 'Kerala, India',
   timezoneLabel: 'IST',
   email: 'mathewnikhil432@gmail.com',
   avatar: '/assets/images/nikhil_2.jpeg',

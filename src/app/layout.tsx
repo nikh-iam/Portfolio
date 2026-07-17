@@ -4,6 +4,7 @@ import { Geist, Geist_Mono } from 'next/font/google';
 import '../styles/tailwind.css';
 import SiteHeader from '@/components/layout/SiteHeader';
 import SiteFooter from '@/components/layout/SiteFooter';
+import ExperienceLayer from '@/components/experience/ExperienceLayer';
 import { getSiteUrl } from '@/lib/env';
 
 const geistSans = Geist({
@@ -45,6 +46,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           <SiteHeader />
           {children}
           <SiteFooter />
+          <ExperienceLayer />
         </div>
       </body>
     </html>

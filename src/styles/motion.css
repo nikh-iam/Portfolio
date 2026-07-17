@@ -36,3 +36,194 @@
     animation: none !important;
   }
 }
+
+[data-motion-mode='static'] *,
+[data-motion-mode='static'] *::before,
+[data-motion-mode='static'] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  scroll-behavior: auto !important;
+  transition-duration: 0.01ms !important;
+}
+
+.masked-reveal-zone {
+  --mask-x: 50%;
+  --mask-y: 50%;
+  --mask-radius: 120px;
+  position: relative;
+}
+
+.masked-reveal-underlayer {
+  pointer-events: none;
+  position: absolute;
+  left: var(--mask-x);
+  top: var(--mask-y);
+  z-index: 2;
+  width: min(24rem, 72vw);
+  transform: translate(-50%, -50%);
+  border: 1px solid var(--line);
+  background: rgba(8, 8, 8, 0.78);
+  color: var(--signal);
+  opacity: 0;
+  padding: 0.85rem;
+  text-align: center;
+  transition: opacity var(--duration-fast) var(--ease-out-expo);
+  clip-path: circle(var(--mask-radius) at 50% 50%);
+}
+
+[data-motion-mode='full'] .masked-reveal-zone[data-mask-active='true'] .masked-reveal-underlayer {
+  opacity: 1;
+}
+
+[data-motion-mode='full'] .masked-reveal-zone:hover .masked-reveal-underlayer {
+  opacity: 1;
+}
+
+.grid-preloader {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  display: grid;
+  place-items: center;
+  background: rgba(8, 8, 8, 0.92);
+  opacity: 1;
+  transition: opacity 320ms var(--ease-out-expo);
+}
+
+.grid-preloader.is-exiting {
+  opacity: 0;
+}
+
+.grid-preloader__frame {
+  width: min(34rem, calc(100vw - 2rem));
+  border: 1px solid var(--line-strong);
+  padding: 1rem;
+}
+
+.grid-preloader__matrix {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 1px;
+  margin-block: 1rem;
+  background: var(--line);
+}
+
+.grid-preloader__matrix span {
+  aspect-ratio: 1;
+  background: var(--surface);
+  transform: scaleY(0.2);
+  transform-origin: bottom;
+  transition:
+    background-color 520ms var(--ease-out-expo),
+    transform 520ms var(--ease-out-expo);
+}
+
+.grid-preloader:not(.is-exiting) .grid-preloader__matrix span {
+  background: var(--foreground);
+  transform: scaleY(1);
+}
+
+.coordinate-cursor {
+  pointer-events: none;
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 120;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  opacity: 1;
+  transition: opacity var(--duration-fast) var(--ease-out-expo);
+}
+
+.coordinate-cursor span {
+  position: relative;
+  width: 1.1rem;
+  height: 1.1rem;
+  border: 1px solid var(--line-strong);
+  transform: translate(-50%, -50%);
+}
+
+.coordinate-cursor span::before,
+.coordinate-cursor span::after {
+  content: '';
+  position: absolute;
+  background: var(--signal);
+}
+
+.coordinate-cursor span::before {
+  left: 50%;
+  top: -0.35rem;
+  width: 1px;
+  height: calc(100% + 0.7rem);
+}
+
+.coordinate-cursor span::after {
+  left: -0.35rem;
+  top: 50%;
+  width: calc(100% + 0.7rem);
+  height: 1px;
+}
+
+.coordinate-cursor em {
+  margin-left: -0.25rem;
+  transform: translateY(-50%);
+  color: var(--signal);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-style: normal;
+  letter-spacing: 0.08em;
+}
+
+.coordinate-cursor.is-hidden {
+  opacity: 0;
+}
+
+.coordinate-cursor.is-active span {
+  border-color: var(--signal);
+}
+
+.fluid-grid-canvas {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  opacity: 0.46;
+}
+
+.route-grid-transition {
+  --route-duration: 620ms;
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 95;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  opacity: 0;
+  transition: opacity calc(var(--route-duration) * 0.35) var(--ease-out-expo);
+}
+
+.route-grid-transition span {
+  background: var(--foreground);
+  transform: scaleY(0);
+  transform-origin: top;
+  transition: transform var(--route-duration) var(--ease-out-expo);
+}
+
+.route-grid-transition.is-active {
+  opacity: 0.14;
+}
+
+.route-grid-transition.is-active span {
+  transform: scaleY(1);
+}
+
+[data-motion-mode='reduced'] .coordinate-cursor,
+[data-motion-mode='static'] .coordinate-cursor,
+[data-motion-mode='reduced'] .fluid-grid-canvas,
+[data-motion-mode='static'] .fluid-grid-canvas,
+[data-motion-mode='reduced'] .grid-preloader,
+[data-motion-mode='static'] .grid-preloader {
+  display: none;
+}

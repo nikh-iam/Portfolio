@@ -39,6 +39,7 @@ export default function SelectedWork() {
                   href={`/work/${project.slug}`}
                   className="grid gap-5 text-foreground no-underline md:grid-cols-8 lg:grid-cols-12"
                   aria-label={`View system: ${project.title}`}
+                  data-cursor="VIEW"
                 >
                   <div
                     className={[

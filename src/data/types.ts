@@ -97,6 +97,7 @@ export interface Project {
   gallery: ProjectMedia[];
   repository?: string;
   liveUrl?: string;
+  motionTheme?: 'system' | 'clinical' | 'signal' | 'inference' | 'archive';
   featured: boolean;
 }
 

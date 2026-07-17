@@ -152,6 +152,7 @@ export const projects: Project[] = [
     },
     gallery: [],
     repository: 'https://github.com/nikh-iam',
+    motionTheme: 'clinical',
     featured: true,
   },
   {
@@ -291,6 +292,7 @@ export const projects: Project[] = [
     },
     gallery: [],
     repository: 'https://github.com/nikh-iam',
+    motionTheme: 'system',
     featured: true,
   },
   {
@@ -422,6 +424,7 @@ export const projects: Project[] = [
     },
     gallery: [],
     repository: 'https://github.com/nikh-iam',
+    motionTheme: 'signal',
     featured: true,
   },
   {
@@ -522,6 +525,7 @@ export const projects: Project[] = [
     },
     gallery: [],
     repository: 'https://github.com/nikh-iam',
+    motionTheme: 'inference',
     featured: false,
   },
   {
@@ -636,6 +640,7 @@ export const projects: Project[] = [
     },
     gallery: [],
     repository: 'https://github.com/nikh-iam',
+    motionTheme: 'archive',
     featured: false,
   },
   {
@@ -760,6 +765,7 @@ export const projects: Project[] = [
     },
     gallery: [],
     repository: 'https://github.com/nikh-iam',
+    motionTheme: 'clinical',
     featured: false,
   },
 ];
