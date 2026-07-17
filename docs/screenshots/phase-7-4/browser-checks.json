@@ -1,0 +1,71 @@
+{
+  "emptyState": {
+    "state": "inactive",
+    "radius": "0px",
+    "x": "-1000px",
+    "y": "-1000px"
+  },
+  "lineState": {
+    "state": "active",
+    "radius": "220px",
+    "x": "478.6171875px",
+    "y": "296.7421875px"
+  },
+  "exitState": {
+    "state": "inactive",
+    "radius": "4px",
+    "x": "478.6171875px",
+    "y": "296.7421875px"
+  },
+  "fullChecks": {
+    "mode": "full",
+    "overflowX": 0,
+    "systemMapCount": 0,
+    "signalHeadlineCount": 5,
+    "maskLineCount": 16,
+    "capabilityTableCount": 0,
+    "desktopFieldDisplay": "grid",
+    "rafDeltaAfterSettle": 0,
+    "rafBefore": 88,
+    "rafAfter": 88
+  },
+  "reducedChecks": {
+    "mode": "reduced",
+    "cursorCount": 0,
+    "mobileAlternateVisible": "block"
+  },
+  "staticChecks": {
+    "mode": "static",
+    "cursorCount": 0,
+    "mobileAlternateVisible": "block"
+  },
+  "tablet1024": {
+    "width": 1024,
+    "mode": "full",
+    "overflowX": 0,
+    "desktopField": "none",
+    "tabletField": "block"
+  },
+  "tablet768": {
+    "width": 768,
+    "mode": "reduced",
+    "overflowX": 0,
+    "cursorCount": 0,
+    "tabletField": "block"
+  },
+  "mobileChecks": {
+    "width": 390,
+    "mode": "static",
+    "overflowX": 0,
+    "mobileField": "block",
+    "expanded": 1
+  },
+  "wideChecks": {
+    "width": 1920,
+    "mode": "full",
+    "overflowX": 0,
+    "cursorCount": 1
+  },
+  "consoleMessages": [],
+  "pageErrors": []
+}

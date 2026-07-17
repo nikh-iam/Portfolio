@@ -1,4 +1,4 @@
-import HeadlineMask from '@/components/experience/HeadlineMask';
+import SignalHeadline from '@/components/experience/SignalHeadline';
 import GridShell from '@/components/layout/GridShell';
 import SectionLabel from '@/components/ui/SectionLabel';
 import { capabilities } from '@/data/capabilities';
@@ -23,14 +23,18 @@ export default function EngineeringProfile() {
       <div className="col-span-4 md:col-span-8 lg:col-span-8">
         <SectionLabel index="03">Engineering profile</SectionLabel>
         <div className="mt-6">
-          <HeadlineMask
+          <SignalHeadline
             id="profile"
-            visible={
-              'I design the infrastructure\nbehind clinical workflows,\nsecure data movement\nand intelligent systems.'
-            }
-            alternate={'Because\n"it works on my machine"\nis not\nan architecture.'}
-            className="heading-section"
-            cursorRadius={220}
+            visibleLines={[
+              'I design the infrastructure',
+              'behind clinical workflows,',
+              'secure data movement',
+              'and intelligent systems.',
+            ]}
+            alternateLines={['Because', '"it works locally"', 'is not a', 'deployment strategy.']}
+            className="heading-section profile-signal"
+            lineClassName="profile-signal__line"
+            radius={220}
           />
         </div>
       </div>

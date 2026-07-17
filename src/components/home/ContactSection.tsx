@@ -1,4 +1,4 @@
-import HeadlineMask from '@/components/experience/HeadlineMask';
+import SignalHeadline from '@/components/experience/SignalHeadline';
 import GridShell from '@/components/layout/GridShell';
 import Reveal from '@/components/motion/Reveal';
 import SectionLabel from '@/components/ui/SectionLabel';
@@ -14,12 +14,12 @@ export default function ContactSection() {
         <Reveal>
           <SectionLabel index="07">Contact</SectionLabel>
           <div className="mt-6">
-            <HeadlineMask
+            <SignalHeadline
               id="contact"
-              visible={"Let's build\na system\nthat lasts."}
-              alternate={'Or at least\none with\nuseful logs.'}
+              visibleLines={["Let's build", 'a system', 'that lasts.']}
+              alternateLines={['With logs', 'good enough', 'to explain why.']}
               className="display-lg"
-              cursorRadius={210}
+              radius={210}
             />
           </div>
           <div className="mt-8 space-y-3">

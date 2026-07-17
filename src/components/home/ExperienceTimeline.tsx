@@ -1,4 +1,4 @@
-import HeadlineMask from '@/components/experience/HeadlineMask';
+import SignalHeadline from '@/components/experience/SignalHeadline';
 import GridShell from '@/components/layout/GridShell';
 import Reveal from '@/components/motion/Reveal';
 import SectionLabel from '@/components/ui/SectionLabel';
@@ -21,12 +21,12 @@ export default function ExperienceTimeline() {
         <Reveal>
           <SectionLabel index="05">Experience</SectionLabel>
           <div className="mt-6">
-            <HeadlineMask
+            <SignalHeadline
               id="experience"
-              visible={'Work shaped by\nproduction\nsystems.'}
-              alternate={'And production\nsystems shaped\nby incidents.'}
-              className="heading-section"
-              cursorRadius={210}
+              visibleLines={['Work shaped by', 'production', 'systems.']}
+              alternateLines={['Production', 'also shaped', 'the engineer.']}
+              className="heading-section experience-signal"
+              radius={210}
             />
           </div>
         </Reveal>

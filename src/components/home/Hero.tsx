@@ -1,5 +1,5 @@
 import Image from 'next/image';
-import HeadlineMask from '@/components/experience/HeadlineMask';
+import SignalHeadline from '@/components/experience/SignalHeadline';
 import GridShell from '@/components/layout/GridShell';
 import ParallaxMedia from '@/components/motion/ParallaxMedia';
 import { profile } from '@/data/profile';
@@ -27,8 +27,8 @@ export default function Hero() {
       <div className="col-span-4 md:col-span-8 lg:col-span-8">
         <HeroReveal>
           <h1 className="hero-name max-w-[10ch]">
-            Nikhil
-            <br />A Mathew
+            <span className="block">Nikhil</span>
+            <span className="hero-name-outline block">A Mathew</span>
           </h1>
         </HeroReveal>
       </div>
@@ -59,20 +59,20 @@ export default function Hero() {
         </HeroReveal>
       </div>
 
-      <div className="col-span-4 md:col-span-8 lg:col-span-9">
+      <div className="col-span-4 mt-8 md:col-span-6 md:col-start-2 lg:col-span-7 lg:col-start-2">
         <HeroReveal delay={0.12}>
-          <HeadlineMask
+          <SignalHeadline
             id="hero"
             as="p"
-            visible={'Engineering\nsecure systems\nfor the\nreal world.'}
-            alternate={'Mostly by\nreading logs\nuntil they\nconfess.'}
+            visibleLines={['Engineering', 'secure systems', 'for the', 'real world.']}
+            alternateLines={['Built for', 'when the', 'happy path', 'ends.']}
             className="hero-statement"
-            cursorRadius={220}
+            radius={220}
           />
         </HeroReveal>
       </div>
 
-      <div className="col-span-4 md:col-span-5 lg:col-span-5 lg:col-start-7">
+      {/* <div className="col-span-4 md:col-span-5 lg:col-span-5 lg:col-start-7">
         <HeroReveal delay={0.18}>
           <p className="body-large max-w-[48ch] text-muted">{profile.bio}</p>
           <a
@@ -83,7 +83,7 @@ export default function Hero() {
             View selected work -&gt;
           </a>
         </HeroReveal>
-      </div>
+      </div> */}
     </GridShell>
   );
 }

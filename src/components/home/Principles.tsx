@@ -1,4 +1,4 @@
-import HeadlineMask from '@/components/experience/HeadlineMask';
+import SignalHeadline from '@/components/experience/SignalHeadline';
 import GridShell from '@/components/layout/GridShell';
 import Reveal from '@/components/motion/Reveal';
 import SectionLabel from '@/components/ui/SectionLabel';
@@ -14,12 +14,12 @@ export default function Principles() {
           <div className="border-y border-line py-8 md:py-12 lg:py-16">
             <p className="numeric-index text-signal">01</p>
             <div className="mt-10">
-              <HeadlineMask
+              <SignalHeadline
                 id="principles"
-                visible={'Systems should\nfail predictably.'}
-                alternate={'Surprises belong\nin birthdays,\nnot error handling.'}
-                className="display-lg max-w-[11ch] uppercase"
-                cursorRadius={220}
+                visibleLines={['Systems should', 'fail predictably.']}
+                alternateLines={['Surprises belong', 'in birthdays,', 'not incidents.']}
+                className="display-lg max-w-[13ch] uppercase"
+                radius={230}
               />
             </div>
             <p className="body-large mt-8 max-w-[36ch] text-muted">

@@ -13,14 +13,20 @@
 }
 
 .hero-name {
-  font-size: clamp(4rem, 13vw, 13rem);
+  font-size: clamp(4.8rem, 15vw, 15rem);
   font-weight: 700;
   letter-spacing: -0.065em;
-  line-height: 0.82;
+  line-height: 0.76;
+}
+
+.hero-name-outline {
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--foreground);
+  text-stroke: 1.5px var(--foreground);
 }
 
 .hero-statement {
-  font-size: clamp(2.7rem, 7vw, 7.5rem);
+  font-size: clamp(2.4rem, 5.8vw, 6.25rem);
   font-weight: 700;
   letter-spacing: -0.055em;
   line-height: 0.88;
@@ -69,4 +75,12 @@
 
 .numeric-index {
   color: var(--signal);
+}
+
+@media (max-width: 767px) {
+  .hero-name-outline {
+    color: var(--foreground);
+    -webkit-text-stroke: 0;
+    text-stroke: 0;
+  }
 }
