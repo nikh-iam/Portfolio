@@ -38,18 +38,26 @@ export default function HeadlineMask({
       className="headline-mask"
       data-headline-mask={id}
       data-mask-radius={cursorRadius}
-      style={{ '--mask-radius': `${cursorRadius}px` } as CSSProperties}
+      data-mask-state="inactive"
+      style={
+        {
+          '--mask-radius': '4px',
+          '--mask-target-radius': `${cursorRadius}px`,
+          '--mask-overscan': '260px',
+        } as CSSProperties
+      }
     >
       <Component className={cn('headline-mask__text', className)}>{renderLines(visible)}</Component>
-      <div
-        className={cn(
-          'headline-mask__text headline-mask__alternate',
-          className,
-          alternateClassName
-        )}
-        aria-hidden="true"
-      >
-        {renderLines(alternate)}
+      <div className="headline-mask__alternate" aria-hidden="true">
+        <div
+          className={cn(
+            'headline-mask__text headline-mask__alternate-text',
+            className,
+            alternateClassName
+          )}
+        >
+          {renderLines(alternate)}
+        </div>
       </div>
       <p className="headline-mask__mobile" aria-hidden="true">
         {renderLines(mobileAlternate ?? alternate)}

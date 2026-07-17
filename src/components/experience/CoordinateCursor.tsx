@@ -7,6 +7,19 @@ type CoordinateCursorProps = {
   mode: MotionMode;
 };
 
+type MaskLifecycle = 'inactive' | 'entering' | 'active' | 'leaving';
+type MaskBound = {
+  element: HTMLElement;
+  left: number;
+  right: number;
+  top: number;
+  bottom: number;
+};
+
+const DEFAULT_RADIUS = 4;
+const ACTION_RADIUS = 32;
+const MASK_OVERSCAN = 260;
+const MASK_HIT_AREA = 52;
 const hiddenSelector = 'input, textarea, select, [contenteditable="true"]';
 
 function selectionActive() {
@@ -14,13 +27,41 @@ function selectionActive() {
   return Boolean(selection && selection.type === 'Range' && selection.toString().length > 0);
 }
 
-function getMaskZone(x: number, y: number) {
-  return document
+function getMaskZone(x: number, y: number, bounds: MaskBound[]) {
+  const directHit = document
     .elementsFromPoint(x, y)
     .map((element) =>
       element instanceof HTMLElement ? element.closest<HTMLElement>('[data-headline-mask]') : null
     )
     .find((element): element is HTMLElement => Boolean(element));
+  if (directHit) return directHit;
+
+  return bounds.find((bound) => {
+    return x >= bound.left && x <= bound.right && y >= bound.top && y <= bound.bottom;
+  })?.element;
+}
+
+function readMaskRadius(mask: HTMLElement) {
+  const value = window.getComputedStyle(mask).getPropertyValue('--mask-radius');
+  const radius = Number.parseFloat(value);
+  return Number.isFinite(radius) ? radius : DEFAULT_RADIUS;
+}
+
+function maskTargetRadius(mask: HTMLElement) {
+  const radius = Number(mask.dataset.maskRadius || motionThemes.system.maskRadius);
+  return Number.isFinite(radius) ? radius : motionThemes.system.maskRadius;
+}
+
+function setMaskPoint(mask: HTMLElement, x: number, y: number) {
+  const rect = mask.getBoundingClientRect();
+  mask.style.setProperty('--mask-x', `${x - rect.left + MASK_OVERSCAN}px`);
+  mask.style.setProperty('--mask-y', `${y - rect.top + MASK_OVERSCAN}px`);
+}
+
+function resetMask(mask: HTMLElement) {
+  mask.getAnimations().forEach((animation) => animation.cancel());
+  mask.dataset.maskState = 'inactive';
+  mask.style.setProperty('--mask-radius', `${DEFAULT_RADIUS}px`);
 }
 
 export default function CoordinateCursor({ mode }: CoordinateCursorProps) {
@@ -29,6 +70,10 @@ export default function CoordinateCursor({ mode }: CoordinateCursorProps) {
   const frameRef = useRef<number | null>(null);
   const pointRef = useRef({ x: -100, y: -100 });
   const activeMaskRef = useRef<HTMLElement | null>(null);
+  const lifecycleRef = useRef<MaskLifecycle>('inactive');
+  const radiusRef = useRef(DEFAULT_RADIUS);
+  const maskAnimationRef = useRef<Animation | null>(null);
+  const maskBoundsRef = useRef<MaskBound[]>([]);
 
   useEffect(() => {
     const cursor = cursorRef.current;
@@ -40,9 +85,178 @@ export default function CoordinateCursor({ mode }: CoordinateCursorProps) {
     );
     if (!finePointer.matches) return undefined;
 
-    const clearMask = () => {
-      if (activeMaskRef.current) activeMaskRef.current.dataset.maskActive = 'false';
-      activeMaskRef.current = null;
+    const setCursor = (
+      x: number,
+      y: number,
+      radius: number,
+      options: {
+        active?: boolean;
+        hidden?: boolean;
+        label?: string;
+        mask?: boolean;
+        duration?: number;
+        ease?: string;
+      } = {}
+    ) => {
+      cursor.style.setProperty('--cursor-x', `${x}px`);
+      cursor.style.setProperty('--cursor-y', `${y}px`);
+      cursor.style.setProperty('--cursor-size', `${radius * 2}px`);
+      cursor.style.setProperty('--cursor-duration', `${options.duration ?? 180}ms`);
+      cursor.style.setProperty('--cursor-ease', options.ease ?? 'var(--ease-out-expo)');
+      cursor.dataset.cursorActive = options.active ? 'true' : 'false';
+      cursor.dataset.cursorHidden = options.hidden ? 'true' : 'false';
+      cursor.dataset.cursorMask = options.mask ? 'true' : 'false';
+      labelNode.textContent = options.mask ? '' : (options.label ?? '');
+    };
+
+    const cancelMaskAnimation = () => {
+      maskAnimationRef.current?.cancel();
+      maskAnimationRef.current = null;
+    };
+
+    const refreshMaskBounds = () => {
+      maskBoundsRef.current = Array.from(
+        document.querySelectorAll<HTMLElement>('[data-headline-mask]')
+      ).map((element) => {
+        const rect = element.getBoundingClientRect();
+        return {
+          element,
+          left: rect.left - MASK_HIT_AREA,
+          right: rect.right + MASK_HIT_AREA,
+          top: rect.top - MASK_HIT_AREA,
+          bottom: rect.bottom + MASK_HIT_AREA,
+        };
+      });
+    };
+
+    const animateMaskRadius = (
+      mask: HTMLElement,
+      from: number,
+      to: number,
+      duration: number,
+      easing: string,
+      state: MaskLifecycle,
+      onComplete?: () => void
+    ) => {
+      cancelMaskAnimation();
+      lifecycleRef.current = state;
+      radiusRef.current = from;
+      mask.dataset.maskState = state;
+      mask.style.setProperty('--mask-radius', `${from}px`);
+
+      const animation = mask.animate(
+        [{ '--mask-radius': `${from}px` }, { '--mask-radius': `${to}px` }] as Keyframe[],
+        { duration, easing, fill: 'forwards' }
+      );
+      maskAnimationRef.current = animation;
+
+      animation.finished
+        .then(() => {
+          if (maskAnimationRef.current !== animation) return;
+          maskAnimationRef.current = null;
+          radiusRef.current = to;
+          mask.style.setProperty('--mask-radius', `${to}px`);
+          onComplete?.();
+        })
+        .catch(() => undefined);
+    };
+
+    const activateMask = (mask: HTMLElement, x: number, y: number) => {
+      const targetRadius = maskTargetRadius(mask);
+      const activeMask = activeMaskRef.current;
+      setMaskPoint(mask, x, y);
+
+      if (activeMask && activeMask !== mask) {
+        const currentRadius = readMaskRadius(activeMask);
+        cancelMaskAnimation();
+        resetMask(activeMask);
+        activeMaskRef.current = mask;
+        lifecycleRef.current = 'active';
+        radiusRef.current = currentRadius;
+        mask.dataset.maskState = 'active';
+        mask.style.setProperty('--mask-radius', `${currentRadius}px`);
+        if (Math.abs(currentRadius - targetRadius) > 1) {
+          animateMaskRadius(
+            mask,
+            currentRadius,
+            targetRadius,
+            180,
+            'cubic-bezier(0.16, 1, 0.3, 1)',
+            'active'
+          );
+        }
+        return targetRadius;
+      }
+
+      if (!activeMask) {
+        activeMaskRef.current = mask;
+        animateMaskRadius(
+          mask,
+          DEFAULT_RADIUS,
+          targetRadius,
+          360,
+          'cubic-bezier(0.16, 1, 0.3, 1)',
+          'entering',
+          () => {
+            if (activeMaskRef.current !== mask) return;
+            lifecycleRef.current = 'active';
+            mask.dataset.maskState = 'active';
+          }
+        );
+        return targetRadius;
+      }
+
+      if (lifecycleRef.current === 'leaving') {
+        const currentRadius = readMaskRadius(mask);
+        animateMaskRadius(
+          mask,
+          currentRadius,
+          targetRadius,
+          360,
+          'cubic-bezier(0.16, 1, 0.3, 1)',
+          'entering',
+          () => {
+            if (activeMaskRef.current !== mask) return;
+            lifecycleRef.current = 'active';
+            mask.dataset.maskState = 'active';
+          }
+        );
+      }
+
+      return targetRadius;
+    };
+
+    const releaseMask = (hiddenAfterRelease = false) => {
+      const activeMask = activeMaskRef.current;
+      if (!activeMask || lifecycleRef.current === 'leaving') return;
+
+      const { x, y } = pointRef.current;
+      const from = readMaskRadius(activeMask);
+      setCursor(x, y, from, {
+        hidden: hiddenAfterRelease,
+        mask: true,
+        duration: 480,
+        ease: 'cubic-bezier(0.22, 1, 0.36, 1)',
+      });
+      animateMaskRadius(
+        activeMask,
+        from,
+        DEFAULT_RADIUS,
+        480,
+        'cubic-bezier(0.22, 1, 0.36, 1)',
+        'leaving',
+        () => {
+          if (activeMaskRef.current !== activeMask) return;
+          resetMask(activeMask);
+          activeMaskRef.current = null;
+          lifecycleRef.current = 'inactive';
+          radiusRef.current = DEFAULT_RADIUS;
+          setCursor(pointRef.current.x, pointRef.current.y, DEFAULT_RADIUS, {
+            hidden: hiddenAfterRelease,
+            duration: 180,
+          });
+        }
+      );
     };
 
     const update = () => {
@@ -50,44 +264,36 @@ export default function CoordinateCursor({ mode }: CoordinateCursorProps) {
       const { x, y } = pointRef.current;
       const target = document.elementFromPoint(x, y);
       const targetElement = target instanceof Element ? target : null;
-      const interactive = targetElement?.closest<HTMLElement>('[data-cursor]');
-      const maskZone = getMaskZone(x, y);
       const hide =
         !targetElement ||
         Boolean(targetElement.closest(hiddenSelector)) ||
         selectionActive() ||
         document.documentElement.dataset.routeTransition === 'active';
+      const maskZone = hide ? null : getMaskZone(x, y, maskBoundsRef.current);
 
+      if (maskZone) {
+        const radius = activateMask(maskZone, x, y);
+        setCursor(x, y, radius, {
+          mask: true,
+          duration: lifecycleRef.current === 'leaving' ? 480 : 360,
+          ease: 'cubic-bezier(0.16, 1, 0.3, 1)',
+        });
+        return;
+      }
+
+      if (activeMaskRef.current) {
+        releaseMask(hide);
+        return;
+      }
+
+      const interactive = targetElement?.closest<HTMLElement>('[data-cursor]');
       const label = interactive?.dataset.cursor ?? '';
-      const radius = maskZone
-        ? Number(maskZone.dataset.maskRadius || motionThemes.system.maskRadius)
-        : label
-          ? 32
-          : 3.5;
-      const size = radius * 2;
-
-      cursor.style.setProperty('--cursor-x', `${x}px`);
-      cursor.style.setProperty('--cursor-y', `${y}px`);
-      cursor.style.setProperty('--cursor-size', `${size}px`);
-      cursor.dataset.cursorActive = label ? 'true' : 'false';
-      cursor.dataset.cursorMask = maskZone ? 'true' : 'false';
-      cursor.dataset.cursorHidden = hide ? 'true' : 'false';
-      labelNode.textContent = maskZone ? '' : label;
-
-      if (activeMaskRef.current && activeMaskRef.current !== maskZone) {
-        activeMaskRef.current.dataset.maskActive = 'false';
-      }
-
-      if (maskZone && !hide) {
-        const rect = maskZone.getBoundingClientRect();
-        maskZone.style.setProperty('--mask-x', `${x - rect.left}px`);
-        maskZone.style.setProperty('--mask-y', `${y - rect.top}px`);
-        maskZone.style.setProperty('--mask-radius', `${radius}px`);
-        maskZone.dataset.maskActive = 'true';
-        activeMaskRef.current = maskZone;
-      } else {
-        clearMask();
-      }
+      setCursor(x, y, label ? ACTION_RADIUS : 3.5, {
+        active: Boolean(label),
+        hidden: hide,
+        label,
+        duration: label ? 220 : 180,
+      });
     };
 
     const schedule = (event: PointerEvent) => {
@@ -95,21 +301,35 @@ export default function CoordinateCursor({ mode }: CoordinateCursorProps) {
       if (frameRef.current === null) frameRef.current = window.requestAnimationFrame(update);
     };
 
-    const hide = () => {
-      cursor.dataset.cursorHidden = 'true';
-      clearMask();
+    const refreshLayout = () => {
+      refreshMaskBounds();
+      if (!activeMaskRef.current) return;
+      const { x, y } = pointRef.current;
+      setMaskPoint(activeMaskRef.current, x, y);
     };
 
+    const hide = () => {
+      cursor.dataset.cursorHidden = 'true';
+      releaseMask(true);
+    };
+
+    refreshMaskBounds();
     window.addEventListener('pointermove', schedule, { passive: true });
+    window.addEventListener('scroll', refreshLayout, { passive: true });
+    window.addEventListener('resize', refreshLayout);
     document.addEventListener('mouseleave', hide);
     document.addEventListener('selectionchange', hide);
 
     return () => {
       if (frameRef.current !== null) window.cancelAnimationFrame(frameRef.current);
+      cancelMaskAnimation();
       window.removeEventListener('pointermove', schedule);
+      window.removeEventListener('scroll', refreshLayout);
+      window.removeEventListener('resize', refreshLayout);
       document.removeEventListener('mouseleave', hide);
       document.removeEventListener('selectionchange', hide);
-      clearMask();
+      if (activeMaskRef.current) resetMask(activeMaskRef.current);
+      activeMaskRef.current = null;
     };
   }, [mode]);
 

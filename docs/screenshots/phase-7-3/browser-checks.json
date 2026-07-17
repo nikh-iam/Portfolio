@@ -1,0 +1,56 @@
+{
+  "fullChecks": {
+    "mode": "full",
+    "overflowX": 0,
+    "systemMapCount": 0,
+    "cursorExists": true,
+    "masks": [
+      {
+        "id": "hero",
+        "state": "inactive",
+        "radius": "4px"
+      },
+      {
+        "id": "profile",
+        "state": "inactive",
+        "radius": "4px"
+      },
+      {
+        "id": "experience",
+        "state": "active",
+        "radius": "210px"
+      },
+      {
+        "id": "principles",
+        "state": "inactive",
+        "radius": "4px"
+      },
+      {
+        "id": "contact",
+        "state": "inactive",
+        "radius": "4px"
+      }
+    ],
+    "rafDeltaAfterSettle": 0,
+    "rafBefore": 192,
+    "rafAfter": 192
+  },
+  "reducedChecks": {
+    "mode": "reduced",
+    "cursorCount": 0,
+    "mobileAlternateVisible": "block"
+  },
+  "staticChecks": {
+    "mode": "static",
+    "cursorCount": 0,
+    "mobileAlternateVisible": "block"
+  },
+  "mobileChecks": {
+    "mode": "static",
+    "cursorCount": 0,
+    "mobileAlternateVisible": "block",
+    "overflowX": 0
+  },
+  "consoleMessages": [],
+  "pageErrors": []
+}
