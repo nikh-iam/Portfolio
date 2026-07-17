@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import GridShell from '@/components/layout/GridShell';
+import Reveal from '@/components/motion/Reveal';
 import ArrowLink from '@/components/ui/ArrowLink';
 import SectionLabel from '@/components/ui/SectionLabel';
 import { featuredProjects } from '@/data/projects';
@@ -28,7 +29,12 @@ export default function SelectedWork() {
             const flipped = index % 2 === 1;
 
             return (
-              <article key={project.slug} className="group border-t border-line-strong pt-5">
+              <Reveal
+                as="article"
+                key={project.slug}
+                delay={index * 0.08}
+                className="group border-t border-line-strong pt-5"
+              >
                 <Link
                   href={`/work/${project.slug}`}
                   className="grid gap-5 text-foreground no-underline md:grid-cols-8 lg:grid-cols-12"
@@ -85,7 +91,7 @@ export default function SelectedWork() {
                     </div>
                   </div>
                 </Link>
-              </article>
+              </Reveal>
             );
           })}
         </div>

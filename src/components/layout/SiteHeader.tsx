@@ -1,13 +1,7 @@
 import Link from 'next/link';
 import { profile } from '@/data/profile';
+import ActiveHeaderNav from './ActiveHeaderNav';
 import MobileMenu from './MobileMenu';
-
-const links = [
-  { label: 'Index', href: '/#hero' },
-  { label: 'Work', href: '/#work' },
-  { label: 'Profile', href: '/#profile' },
-  { label: 'Contact', href: '/#contact' },
-];
 
 export default function SiteHeader() {
   return (
@@ -17,20 +11,7 @@ export default function SiteHeader() {
           Nikhil / Systems Engineer
         </Link>
 
-        <nav className="hidden md:block" aria-label="Primary navigation">
-          <ul className="flex items-center gap-6">
-            {links.map((link) => (
-              <li key={link.href}>
-                <Link
-                  href={link.href}
-                  className="metadata text-muted no-underline transition-colors duration-200 hover:text-signal focus-visible:text-signal"
-                >
-                  {link.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </nav>
+        <ActiveHeaderNav />
 
         <div className="hidden justify-self-end text-right md:block">
           <p className="metadata text-foreground">Trivandrum / {profile.timezoneLabel}</p>

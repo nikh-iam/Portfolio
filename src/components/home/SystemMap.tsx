@@ -1,33 +1,31 @@
 import GridShell from '@/components/layout/GridShell';
+import Reveal from '@/components/motion/Reveal';
 import SectionLabel from '@/components/ui/SectionLabel';
-
-const steps = [
-  'Client',
-  'Secure ingestion',
-  'Validation',
-  'Processing',
-  'Storage',
-  'PACS / API / Viewer',
-];
+import SystemMapDiagram from './SystemMapDiagram';
 
 export default function SystemMap() {
   return (
-    <GridShell id="system-map">
+    <GridShell id="system-map" gridClassName="gap-y-10">
       <div className="col-span-4 md:col-span-8 lg:col-span-5">
-        <SectionLabel index="05">Architecture interlude</SectionLabel>
-        <h2 className="heading-section mt-6">
-          Systems are relationships, not isolated components.
-        </h2>
+        <Reveal>
+          <SectionLabel index="05">System map</SectionLabel>
+          <h2 className="heading-section mt-6">
+            Systems are
+            <br />
+            relationships,
+            <br />
+            not isolated
+            <br />
+            components.
+          </h2>
+          <p className="body mt-8 text-muted">
+            A generalized architecture flow for secure ingestion, validation, processing, and
+            delivery without disclosing private infrastructure.
+          </p>
+        </Reveal>
       </div>
       <div className="col-span-4 md:col-span-8 lg:col-span-6 lg:col-start-7">
-        <ol className="space-y-0 border-t border-line">
-          {steps.map((step, index) => (
-            <li key={step} className="grid grid-cols-[4rem_1fr] border-b border-line py-5">
-              <span className="numeric-index">0{index + 1}</span>
-              <span className="body-large">{step}</span>
-            </li>
-          ))}
-        </ol>
+        <SystemMapDiagram />
       </div>
     </GridShell>
   );

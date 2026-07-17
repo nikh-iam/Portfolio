@@ -1,5 +1,6 @@
 import Image from 'next/image';
 import GridShell from '@/components/layout/GridShell';
+import ParallaxMedia from '@/components/motion/ParallaxMedia';
 import { profile } from '@/data/profile';
 import { experience } from '@/data/experience';
 import HeroReveal from './HeroReveal';
@@ -33,21 +34,27 @@ export default function Hero() {
 
       <div className="col-span-4 md:col-span-4 md:col-start-5 lg:col-span-3 lg:col-start-10 lg:row-span-2">
         <HeroReveal delay={0.08}>
-          <figure className="relative aspect-[4/5] overflow-hidden bg-surface">
-            {profile.avatar ? (
-              <Image
-                src={profile.avatar}
-                alt={`Portrait of ${profile.name}`}
-                fill
-                priority
-                sizes="(max-width: 767px) 100vw, (max-width: 1199px) 50vw, 26vw"
-                className="object-cover object-[50%_20%] grayscale"
-              />
-            ) : null}
-            <div className="absolute inset-x-0 bottom-0 bg-background/82 p-3">
-              <p className="metadata text-foreground">{profile.availability}</p>
-            </div>
-          </figure>
+          <ParallaxMedia distance={18}>
+            <figure className="relative aspect-[4/5] max-h-[34rem] overflow-hidden bg-surface md:aspect-[5/6] lg:aspect-[4/5]">
+              {profile.avatar ? (
+                <Image
+                  src={profile.avatar}
+                  alt={`Portrait of ${profile.name}`}
+                  fill
+                  priority
+                  sizes="(max-width: 767px) 100vw, (max-width: 1199px) 45vw, 25vw"
+                  className="object-cover object-[52%_22%] grayscale"
+                />
+              ) : null}
+              <div className="absolute left-0 top-0 h-px w-16 bg-signal" aria-hidden="true" />
+              <div className="absolute right-3 top-3 text-right">
+                <p className="metadata text-background mix-blend-difference">03.21 / IST</p>
+              </div>
+              <div className="absolute inset-x-0 bottom-0 bg-background/82 p-3">
+                <p className="metadata text-foreground">{profile.availability}</p>
+              </div>
+            </figure>
+          </ParallaxMedia>
         </HeroReveal>
       </div>
 
@@ -67,7 +74,7 @@ export default function Hero() {
 
       <div className="col-span-4 md:col-span-5 lg:col-span-5 lg:col-start-7">
         <HeroReveal delay={0.18}>
-          <p className="body-large text-muted">{profile.bio}</p>
+          <p className="body-large max-w-[48ch] text-muted">{profile.bio}</p>
           <a className="metadata mt-8 inline-block text-foreground hover:text-signal" href="#work">
             View selected work -&gt;
           </a>

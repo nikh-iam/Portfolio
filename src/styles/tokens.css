@@ -95,3 +95,7 @@ svg {
   outline: 2px solid var(--signal);
   outline-offset: 4px;
 }
+
+section[id] {
+  scroll-margin-top: 4.75rem;
+}

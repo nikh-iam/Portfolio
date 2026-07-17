@@ -40,7 +40,7 @@ export default function ContactForm() {
   };
 
   return (
-    <form onSubmit={handleSubmit} className="flex flex-col gap-4">
+    <form onSubmit={handleSubmit} className="flex flex-col gap-5">
       <div>
         <label className="metadata mb-2 block text-muted" htmlFor="name">
           Name
@@ -53,7 +53,7 @@ export default function ContactForm() {
           onChange={handleChange}
           onFocus={() => setFocused('name')}
           onBlur={() => setFocused(null)}
-          className="w-full border border-line bg-background px-4 py-3 text-foreground outline-none transition-colors focus:border-signal"
+          className="min-h-12 w-full border border-line bg-background px-4 py-3 text-foreground outline-none transition-colors focus:border-signal"
           required
           autoComplete="name"
           data-focused={focused === 'name'}
@@ -72,7 +72,7 @@ export default function ContactForm() {
           onChange={handleChange}
           onFocus={() => setFocused('email')}
           onBlur={() => setFocused(null)}
-          className="w-full border border-line bg-background px-4 py-3 text-foreground outline-none transition-colors focus:border-signal"
+          className="min-h-12 w-full border border-line bg-background px-4 py-3 text-foreground outline-none transition-colors focus:border-signal"
           required
           autoComplete="email"
           data-focused={focused === 'email'}
@@ -93,6 +93,7 @@ export default function ContactForm() {
           className="w-full resize-none border border-line bg-background px-4 py-3 text-foreground outline-none transition-colors focus:border-signal"
           rows={5}
           required
+          autoComplete="off"
           data-focused={focused === 'message'}
         />
       </div>
@@ -102,14 +103,18 @@ export default function ContactForm() {
         className="metadata border border-signal bg-signal px-4 py-3 text-background transition-colors hover:bg-foreground disabled:cursor-not-allowed disabled:opacity-70"
         disabled={loading || submitted}
       >
-        {loading ? 'Sending...' : submitted ? "Thanks! I'll get back to you soon." : 'Send Message'}
+        {loading ? 'Sending' : submitted ? 'Message sent' : 'Send message'}
       </button>
 
-      {error && (
-        <p className="metadata text-signal" role="alert">
-          Error: {error}
-        </p>
-      )}
+      <div className="min-h-5" aria-live="polite">
+        {error ? (
+          <p className="metadata text-signal" role="alert">
+            Could not send - try again
+          </p>
+        ) : submitted ? (
+          <p className="metadata text-signal">Message sent</p>
+        ) : null}
+      </div>
     </form>
   );
 }

@@ -1,25 +1,67 @@
 import GridShell from '@/components/layout/GridShell';
+import Reveal from '@/components/motion/Reveal';
 import SectionLabel from '@/components/ui/SectionLabel';
 import { experience } from '@/data/experience';
 
+const systemAreasByRole: Record<string, string[]> = {
+  'Software Engineer': [
+    'Healthcare platform infrastructure',
+    'Medical imaging workflows',
+    'Backend APIs',
+    'Secure cloud services',
+  ],
+  'Engineer Trainee': ['React', 'Angular', 'Java', 'SQL'],
+};
+
 export default function ExperienceTimeline() {
   return (
-    <GridShell id="experience">
+    <GridShell id="experience" gridClassName="gap-y-12">
       <div className="col-span-4 md:col-span-8 lg:col-span-4">
-        <SectionLabel index="06">Experience</SectionLabel>
-        <h2 className="heading-section mt-6">Work shaped by production systems.</h2>
+        <Reveal>
+          <SectionLabel index="06">Experience</SectionLabel>
+          <h2 className="heading-section mt-6">
+            Work shaped by
+            <br />
+            production
+            <br />
+            systems.
+          </h2>
+        </Reveal>
       </div>
       <div className="col-span-4 md:col-span-8 lg:col-span-8">
-        <div className="space-y-8">
-          {experience.map((entry) => (
-            <article key={`${entry.company}-${entry.role}`} className="border-t border-line pt-5">
-              <p className="numeric-index">{entry.period}</p>
-              <h3 className="heading-card mt-4">{entry.company}</h3>
-              <p className="metadata mt-2 text-muted">
-                {entry.role} / {entry.location}
-              </p>
-              <p className="body mt-4 text-muted">{entry.summary}</p>
-            </article>
+        <div className="border-t border-line">
+          {experience.map((entry, index) => (
+            <Reveal
+              as="article"
+              key={`${entry.company}-${entry.role}`}
+              delay={index * 0.08}
+              className="group grid gap-5 border-b border-line py-6 transition-colors duration-300 hover:border-line-strong md:grid-cols-8"
+            >
+              <div className="md:col-span-2">
+                <p className={entry.isPresent ? 'numeric-index' : 'metadata text-muted'}>
+                  {entry.period.replace(' - ', '—')}
+                </p>
+              </div>
+              <div className="md:col-span-3">
+                <h3 className="heading-card">{entry.company}</h3>
+                <p className="metadata mt-2 text-muted">
+                  {entry.role} / {entry.location}
+                </p>
+              </div>
+              <div className="md:col-span-3">
+                <p className="body text-muted">{entry.summary}</p>
+                <div className="mt-5 flex flex-wrap gap-2">
+                  {(systemAreasByRole[entry.role] ?? []).map((area) => (
+                    <span
+                      key={area}
+                      className="metadata border border-line px-2 py-1 text-muted group-hover:border-line-strong"
+                    >
+                      {area}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            </Reveal>
           ))}
         </div>
       </div>
