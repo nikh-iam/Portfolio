@@ -21,7 +21,7 @@ export default function FluidGrid({ mode }: FluidGridProps) {
     const context = canvas.getContext('2d', { alpha: true });
     if (!context) return undefined;
 
-    const media = window.matchMedia('(hover: hover) and (pointer: fine) and (min-width: 900px)');
+    const media = window.matchMedia('(hover: hover) and (pointer: fine) and (min-width: 1100px)');
     if (!media.matches) return undefined;
 
     const getTheme = (): MotionTheme => {

@@ -62,9 +62,10 @@ export default function MobileMenu() {
         id="mobile-menu"
         tabIndex={-1}
         className={cn(
-          'fixed inset-0 z-40 bg-background px-4 pb-8 pt-20 transition-opacity duration-200',
+          'mobile-menu fixed inset-0 z-40 bg-background px-4 pb-8 pt-20 transition-opacity duration-200',
           open ? 'pointer-events-auto opacity-100' : 'pointer-events-none opacity-0'
         )}
+        data-open={open ? 'true' : 'false'}
         aria-hidden={!open}
         onKeyDown={(event) => {
           if (event.key === 'Escape') {
@@ -82,7 +83,7 @@ export default function MobileMenu() {
         <nav aria-label="Mobile navigation">
           <ul className="flex flex-col gap-4">
             {links.map((link, index) => (
-              <li key={link.href}>
+              <li key={link.href} style={{ transitionDelay: open ? `${index * 60}ms` : '0ms' }}>
                 <Link
                   href={link.href}
                   className="display-lg block min-h-20 border-t border-line pt-4 text-foreground no-underline"

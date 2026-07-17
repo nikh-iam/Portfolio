@@ -17,7 +17,7 @@ export default function Principles() {
               <SignalHeadline
                 id="principles"
                 visibleLines={['Systems should', 'fail predictably.']}
-                alternateLines={['Chaos belongs', 'outside', 'production.']}
+                alternateLines={['Chaos should', 'stay off-call.']}
                 className="display-lg max-w-[13ch] uppercase"
                 radius={230}
               />

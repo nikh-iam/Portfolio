@@ -31,7 +31,12 @@ export default function EngineeringProfile() {
               'secure data movement',
               'and intelligent systems.',
             ]}
-            alternateLines={['Local success', 'does not mean', 'production', 'ready.']}
+            alternateLines={[
+              'Local success is',
+              'only one test.',
+              'Production has',
+              'different questions.',
+            ]}
             className="heading-section profile-signal"
             lineClassName="profile-signal__line"
             radius={220}

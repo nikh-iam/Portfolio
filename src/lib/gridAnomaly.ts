@@ -1,7 +1,7 @@
 export type MotionMode = 'full' | 'reduced' | 'static';
 export type MotionTheme = 'system' | 'clinical' | 'signal' | 'inference' | 'archive';
 
-export const PRELOADER_SESSION_KEY = 'grid-anomaly-calibrated';
+export const PRELOADER_SESSION_KEY = 'portfolio_intro_complete';
 
 export const motionThemes: Record<
   MotionTheme,

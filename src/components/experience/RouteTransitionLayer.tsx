@@ -43,7 +43,7 @@ export default function RouteTransitionLayer({ mode }: RouteTransitionLayerProps
 
   useEffect(() => {
     const handleClick = (event: MouseEvent) => {
-      if (mode === 'static' || isModifiedClick(event)) return;
+      if (mode !== 'full' || isModifiedClick(event)) return;
       const target = event.target instanceof Element ? event.target.closest('a[href]') : null;
       if (!(target instanceof HTMLAnchorElement)) return;
       if (target.target || target.download || target.dataset.noTransition === 'true') return;
@@ -57,14 +57,14 @@ export default function RouteTransitionLayer({ mode }: RouteTransitionLayerProps
       setTheme(getCurrentTheme());
       setActive(true);
       document.documentElement.dataset.routeTransition = 'active';
-      const delay = mode === 'full' ? 100 : 20;
+      const delay = 80;
       window.setTimeout(() => {
         router.push(`${url.pathname}${url.search}${url.hash}`);
       }, delay);
     };
 
     const handlePop = () => {
-      if (mode === 'static') return;
+      if (mode !== 'full') return;
       setTheme(getCurrentTheme());
       setActive(true);
       document.documentElement.dataset.routeTransition = 'active';
@@ -78,7 +78,7 @@ export default function RouteTransitionLayer({ mode }: RouteTransitionLayerProps
     };
   }, [mode, router]);
 
-  if (mode === 'static') return null;
+  if (mode !== 'full') return null;
 
   return (
     <div

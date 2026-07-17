@@ -1,3 +1,8 @@
+'use client';
+
+import { useEffect, useRef, useState } from 'react';
+import { useReducedMotion } from 'motion/react';
+import DecryptText from '@/components/motion/DecryptText';
 import type { Project } from '@/data/types';
 import { cn } from '@/lib/utils';
 
@@ -70,6 +75,9 @@ function getVariant(project: Project): keyof typeof variantMap {
 }
 
 export default function ProjectSystemCover({ project }: ProjectSystemCoverProps) {
+  const coverRef = useRef<HTMLDivElement | null>(null);
+  const [active, setActive] = useState(false);
+  const reducedMotion = useReducedMotion();
   const acronym = project.shortTitle
     .split(/\s+/)
     .map((part) => part[0])
@@ -79,10 +87,33 @@ export default function ProjectSystemCover({ project }: ProjectSystemCoverProps)
   const variant = getVariant(project);
   const config = variantMap[variant];
 
+  useEffect(() => {
+    const node = coverRef.current;
+    if (!node || reducedMotion) {
+      setActive(true);
+      return undefined;
+    }
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setActive(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.46, rootMargin: '0px 0px -12% 0px' }
+    );
+
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, [reducedMotion]);
+
   return (
     <div
+      ref={coverRef}
       className={cn(
-        'relative flex aspect-[16/10] flex-col justify-between overflow-hidden bg-surface p-5',
+        'project-system-cover relative flex aspect-[16/10] flex-col justify-between overflow-hidden bg-surface p-5',
+        active && 'is-active',
         variant === 'workflow' && 'items-end text-right',
         variant === 'intelligence' && 'justify-end',
         variant === 'distributed' && 'justify-between'
@@ -95,9 +126,20 @@ export default function ProjectSystemCover({ project }: ProjectSystemCoverProps)
         viewBox="0 0 100 100"
         preserveAspectRatio="none"
       >
-        <path d={config.path} fill="none" stroke="var(--line-strong)" strokeWidth="0.35" />
+        <path
+          className="project-system-cover__path"
+          d={config.path}
+          fill="none"
+          stroke="var(--line-strong)"
+          strokeWidth="0.35"
+          pathLength="1"
+        />
         {config.nodes.map(([cx, cy], index) => (
-          <g key={`${cx}-${cy}`}>
+          <g
+            key={`${cx}-${cy}`}
+            className="project-system-cover__node"
+            style={{ transitionDelay: `${260 + index * 110}ms` }}
+          >
             <circle
               cx={cx}
               cy={cy}
@@ -124,7 +166,11 @@ export default function ProjectSystemCover({ project }: ProjectSystemCoverProps)
             variant === 'distributed' && 'lg:-translate-y-4'
           )}
         >
-          {acronym}
+          {active && !reducedMotion ? (
+            <DecryptText text={acronym} delay={620} duration={420} />
+          ) : (
+            acronym
+          )}
         </p>
         <div className="mt-5 flex flex-wrap gap-2">
           {config.labels.map((label) => (

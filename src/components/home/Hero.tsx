@@ -65,7 +65,7 @@ export default function Hero() {
             id="hero"
             as="p"
             visibleLines={['Engineering', 'secure systems', 'for the', 'real world.']}
-            alternateLines={['Built for', 'when the', 'happy path', 'breaks.']}
+            alternateLines={['Designed for', 'when systems', 'leave the', 'happy path.']}
             className="hero-statement"
             radius={220}
           />

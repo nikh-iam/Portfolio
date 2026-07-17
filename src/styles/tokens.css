@@ -3,7 +3,8 @@
   --surface: #111111;
   --surface-raised: #171717;
   --foreground: #f1f0ec;
-  --muted: #8d8d88;
+  --muted: #9a9994;
+  --muted-subtle: #6f6e69;
 
   --line: rgba(241, 240, 236, 0.14);
   --line-strong: rgba(241, 240, 236, 0.32);

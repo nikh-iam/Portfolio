@@ -14,6 +14,7 @@ module.exports = {
         surface: 'var(--surface)',
         raised: 'var(--surface-raised)',
         muted: 'var(--muted)',
+        'muted-subtle': 'var(--muted-subtle)',
         line: 'var(--line)',
         'line-strong': 'var(--line-strong)',
         signal: 'var(--signal)',

@@ -12,18 +12,6 @@ type SignalHeadlineProps = {
   radius?: number;
 };
 
-function renderLines(lines: string[], lineClassName?: string, interactive = false) {
-  return lines.map((line, index) => (
-    <span
-      key={`${line}-${index}`}
-      className={cn('signal-headline__line', lineClassName)}
-      data-mask-line={interactive ? 'true' : undefined}
-    >
-      {line}
-    </span>
-  ));
-}
-
 export default function SignalHeadline({
   id,
   visibleLines,
@@ -34,6 +22,8 @@ export default function SignalHeadline({
   alternateClassName,
   radius = 220,
 }: SignalHeadlineProps) {
+  const lineCount = Math.max(visibleLines.length, alternateLines.length);
+
   return (
     <div
       className="signal-headline"
@@ -51,17 +41,29 @@ export default function SignalHeadline({
       }
     >
       <Component className={cn('signal-headline__text', className)}>
-        {renderLines(visibleLines, lineClassName, true)}
+        {Array.from({ length: lineCount }).map((_, index) => (
+          <span
+            key={`${visibleLines[index] ?? ''}-${index}`}
+            className={cn('signal-headline__line', lineClassName)}
+            data-mask-line="true"
+          >
+            <span className="signal-headline__visible-line">{visibleLines[index] ?? ''}</span>
+            <span className="signal-headline__alternate-line" aria-hidden="true">
+              {alternateLines[index] ?? ''}
+            </span>
+          </span>
+        ))}
       </Component>
-      <div className="signal-headline__alternate" aria-hidden="true">
-        <div
-          className={cn(
-            'signal-headline__text signal-headline__alternate-text',
-            className,
-            alternateClassName
-          )}
-        >
-          {renderLines(alternateLines, lineClassName)}
+      <div className={cn('signal-headline__paint', alternateClassName)} aria-hidden="true">
+        <div className={cn('signal-headline__text', className)}>
+          {Array.from({ length: lineCount }).map((_, index) => (
+            <span
+              key={`${alternateLines[index] ?? ''}-${index}`}
+              className={cn('signal-headline__line', lineClassName)}
+            >
+              <span className="signal-headline__paint-line">{alternateLines[index] ?? ''}</span>
+            </span>
+          ))}
         </div>
       </div>
     </div>

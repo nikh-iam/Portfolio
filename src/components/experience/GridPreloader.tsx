@@ -26,8 +26,8 @@ export default function GridPreloader({ mode }: GridPreloaderProps) {
 
     let cancelled = false;
     const startedAt = performance.now();
-    const minimumDuration = 1300;
-    const maximumDuration = 1900;
+    const minimumDuration = 1250;
+    const maximumDuration = 2000;
 
     const heroReady = new Promise<void>((resolve) => {
       const image = document.querySelector<HTMLImageElement>('#hero img');
@@ -47,7 +47,7 @@ export default function GridPreloader({ mode }: GridPreloaderProps) {
       window.setTimeout(() => {
         if (cancelled) return;
         try {
-          window.sessionStorage.setItem(PRELOADER_SESSION_KEY, 'true');
+          window.sessionStorage.setItem(PRELOADER_SESSION_KEY, '1');
         } catch {
           // Session storage is an optimization only.
         }
@@ -78,10 +78,11 @@ export default function GridPreloader({ mode }: GridPreloaderProps) {
       </div>
       <div className="grid-preloader__copy">
         <p className="metadata text-signal">GRID / 00</p>
-        <p className="metadata mt-2 text-foreground">CALIBRATING SYSTEM</p>
+        <p className="metadata mt-2 text-foreground">CHECKING BOUNDARIES</p>
+        <p className="metadata mt-2 text-muted">MAPPING SYSTEMS</p>
       </div>
       <div className="grid-preloader__circle">
-        <p className="metadata">SYSTEM READY</p>
+        <p className="metadata">INTERFACE READY</p>
       </div>
     </div>
   );
