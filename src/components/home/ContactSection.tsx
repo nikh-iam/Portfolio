@@ -52,7 +52,7 @@ export default function ContactSection() {
       </div>
       <div className="col-span-4 md:col-span-8 lg:col-span-5 lg:col-start-8">
         <Reveal delay={0.1}>
-          <div className="border-t border-line pt-5">
+          <div className="pt-5">
             <ContactForm />
           </div>
         </Reveal>

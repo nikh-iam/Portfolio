@@ -1,0 +1,28 @@
+{
+  "logoLoopRafWhileVisible": 54,
+  "logoLoopRafWhileOffscreen": 0,
+  "lenisInstanceCount": 1,
+  "lenisState": "active",
+  "motionMode": "full",
+  "idleCursorRaf": 0,
+  "idleMaskRaf": 0,
+  "cursorMaskVisibleRepresentationCount": 1,
+  "finalHandoffDistancePx": 0,
+  "finalMaskPhase": "cursor",
+  "finalCursorHidden": "false",
+  "sectionHorizontalBorderCount": 0,
+  "horizontalOverflow": false,
+  "skillCount": 20,
+  "hasUsedFor": false,
+  "hasSystemsReadout": false,
+  "bundle": {
+    "homepage": "138 kB",
+    "archive": "109 kB",
+    "project": "166 kB",
+    "shared": "105 kB"
+  },
+  "consoleErrors": [],
+  "hydrationErrors": [],
+  "browserEvidenceRuntime": "local headless Chrome via CDP; in-app node_repl browser tool unavailable",
+  "videoEvidence": "PNG frame sequences; no external video encoder used"
+}

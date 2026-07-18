@@ -29,12 +29,7 @@ export default function SelectedWork() {
             const flipped = index % 2 === 1;
 
             return (
-              <Reveal
-                as="article"
-                key={project.slug}
-                delay={index * 0.08}
-                className="group border-t border-line-strong pt-5"
-              >
+              <Reveal as="article" key={project.slug} delay={index * 0.08} className="group pt-5">
                 <Link
                   href={`/work/${project.slug}`}
                   className="grid gap-5 text-foreground no-underline md:grid-cols-8 lg:grid-cols-12"
@@ -63,7 +58,7 @@ export default function SelectedWork() {
                       .join(' ')}
                   >
                     <div>
-                      <div className="flex flex-wrap items-baseline justify-between gap-4 border-b border-line pb-4">
+                      <div className="flex flex-wrap items-baseline justify-between gap-4 pb-4">
                         <p className="numeric-index">{project.index}</p>
                         <p className="metadata text-muted">
                           {project.period} / {project.category}

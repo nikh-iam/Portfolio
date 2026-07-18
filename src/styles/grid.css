@@ -24,6 +24,11 @@
   padding-top: var(--header-height);
 }
 
+.preloader-scroll-lock,
+.preloader-scroll-lock body {
+  overflow: hidden;
+}
+
 .structural-grid {
   pointer-events: none;
   position: fixed;
@@ -55,10 +60,6 @@
   gap: var(--grid-gap);
 }
 
-.section-boundary {
-  border-top: 1px solid var(--line);
-}
-
 .section-space {
   padding-block: var(--section-spacing);
 }
@@ -67,6 +68,5 @@
   display: grid;
   grid-template-columns: repeat(var(--grid-columns), minmax(0, 1fr));
   gap: var(--grid-gap);
-  border-top: 1px solid var(--line);
   padding-top: 0.875rem;
 }

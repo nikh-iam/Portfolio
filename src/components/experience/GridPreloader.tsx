@@ -47,22 +47,27 @@ export default function GridPreloader({ mode }: GridPreloaderProps) {
       window.setTimeout(() => setPhase(nextPhase), at)
     );
 
+    window.scrollTo(0, 0);
     setPhase(reduced ? 'ready' : 'grid');
     document.documentElement.dataset.preloaderPhase = reduced ? 'ready' : 'grid';
+    document.documentElement.classList.add('preloader-scroll-lock');
 
     return () => {
       window.clearTimeout(safetyTimeout);
       timers.forEach((timer) => window.clearTimeout(timer));
       delete document.documentElement.dataset.preloaderPhase;
+      document.documentElement.classList.remove('preloader-scroll-lock');
     };
   }, [mode]);
 
   useEffect(() => {
     if (phase === 'complete') {
       delete document.documentElement.dataset.preloaderPhase;
+      document.documentElement.classList.remove('preloader-scroll-lock');
       return;
     }
     document.documentElement.dataset.preloaderPhase = phase;
+    document.documentElement.classList.add('preloader-scroll-lock');
   }, [phase]);
 
   if (phase === 'complete') return null;

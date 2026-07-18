@@ -6,6 +6,7 @@ import SiteHeader from '@/components/layout/SiteHeader';
 import SiteFooter from '@/components/layout/SiteFooter';
 import SiteGrain from '@/components/layout/SiteGrain';
 import ExperienceLayer from '@/components/experience/ExperienceLayer';
+import { SmoothScrollProvider } from '@/components/providers/SmoothScrollProvider';
 import { getSiteUrl } from '@/lib/env';
 
 const geistSans = Geist({
@@ -42,14 +43,16 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <a className="skip-link" href="#main-content">
           Skip to content
         </a>
-        <div className="site-shell">
-          <div className="structural-grid" aria-hidden="true" />
-          <SiteHeader />
-          {children}
-          <SiteFooter />
-          <SiteGrain />
-          <ExperienceLayer />
-        </div>
+        <SmoothScrollProvider>
+          <div className="site-shell">
+            <div className="structural-grid" aria-hidden="true" />
+            <SiteHeader />
+            {children}
+            <SiteFooter />
+            <SiteGrain />
+            <ExperienceLayer />
+          </div>
+        </SmoothScrollProvider>
       </body>
     </html>
   );

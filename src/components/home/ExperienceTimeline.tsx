@@ -32,13 +32,13 @@ export default function ExperienceTimeline() {
         </Reveal>
       </div>
       <div className="col-span-4 md:col-span-8 lg:col-span-8">
-        <div className="border-t border-line">
+        <div>
           {experience.map((entry, index) => (
             <Reveal
               as="article"
               key={`${entry.company}-${entry.role}`}
               delay={index * 0.08}
-              className="group grid gap-5 border-b border-line py-6 transition-colors duration-300 hover:border-line-strong md:grid-cols-8"
+              className="group grid gap-5 py-6 transition-colors duration-300 md:grid-cols-8"
             >
               <div className="md:col-span-2">
                 <p className={entry.isPresent ? 'numeric-index' : 'metadata text-muted'}>

@@ -4,7 +4,7 @@ export default function SiteFooter() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="page-container section-boundary py-10">
+    <footer className="page-container py-10">
       <div className="grid-container gap-y-8">
         <div className="col-span-4 md:col-span-3">
           <p className="metadata text-foreground">{profile.name}</p>

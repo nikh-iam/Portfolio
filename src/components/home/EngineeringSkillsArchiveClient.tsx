@@ -1,176 +1,180 @@
 'use client';
 
-import Link from 'next/link';
-import { motion } from 'motion/react';
-import { useEffect, useMemo, useState } from 'react';
-import { skillGroups, skills, type PortfolioSkill } from '@/data/skills';
-import { projects } from '@/data/projects';
-import { useMotionMode } from '@/hooks/useMotionMode';
-import { STAGGER_ITEM_DELAY, STAGGER_ITEM_DURATION, motionEase } from '@/lib/motion';
-import SkillSignalRow from './SkillSignalRow';
+import LogoLoop, { type LogoNodeItem } from '@/components/ui/LogoLoop';
+import { skillGroups, type PortfolioSkill, type SkillGroup } from '@/data/skills';
 
-function getProject(slug: string) {
-  return projects.find((project) => project.slug === slug);
+const skillDisplayLabels: Record<string, string> = {
+  'backend-engineer': 'BACKEND ENGINEER',
+  python: 'PYTHON',
+  'healthcare-it': 'HEALTHCARE INFORMATION TECHNOLOGY',
+  aws: 'AWS',
+  'medical-imaging': 'MEDICAL IMAGING',
+  'rest-apis': 'REST APIs',
+  microservices: 'MICROSERVICES',
+  'system-design': 'SYSTEM DESIGN',
+  'computer-vision': 'COMPUTER VISION',
+  authentication: 'AUTHENTICATION',
+  'api-design': 'API DESIGN',
+  'docker-compose': 'DOCKER COMPOSE',
+  docker: 'DOCKER',
+  sqlalchemy: 'SQLALCHEMY',
+  mysql: 'MYSQL',
+  sql: 'SQL',
+  git: 'GIT',
+  linux: 'LINUX',
+  react: 'REACT.JS',
+  java: 'JAVA',
+};
+
+type TechnologyItem = {
+  index: string;
+  label: string;
+  group: string;
+  skill: PortfolioSkill;
+};
+
+const loopBands = [
+  [
+    'backend-engineer',
+    'python',
+    'rest-apis',
+    'microservices',
+    'api-design',
+    'sqlalchemy',
+    'system-design',
+  ],
+  [
+    'healthcare-it',
+    'medical-imaging',
+    'authentication',
+    'computer-vision',
+    'aws',
+    'docker',
+    'linux',
+  ],
+  ['docker-compose', 'mysql', 'sql', 'git', 'react', 'java'],
+];
+
+function flattenSkills() {
+  const byId = new Map<string, { skill: PortfolioSkill; group: SkillGroup }>();
+  skillGroups.forEach((group) => {
+    group.skills.forEach((skill) => byId.set(skill.id, { skill, group }));
+  });
+
+  return loopBands.map((band) =>
+    band
+      .map((id) => byId.get(id))
+      .filter((item): item is { skill: PortfolioSkill; group: SkillGroup } => Boolean(item))
+      .map(({ skill, group }, index) => ({
+        index: String(index + 1).padStart(2, '0'),
+        label: skillDisplayLabels[skill.id] ?? skill.name.toUpperCase(),
+        group: group.title,
+        skill,
+      }))
+  );
 }
 
-function projectCode(slug: string) {
-  const project = getProject(slug);
-  const source = project?.shortTitle || project?.title || slug;
-  const words = source
-    .replace(/[^a-zA-Z0-9 ]/g, ' ')
-    .split(/\s+/)
-    .filter((word) => word.length > 2);
-  return `${words[0]?.[0] ?? 'S'}${words[1]?.[0] ?? words[0]?.[1] ?? 'Y'}`.toUpperCase();
+function TechnologyBlock({
+  item,
+  direction,
+}: {
+  item: TechnologyItem;
+  direction?: 'left' | 'right';
+}) {
+  return (
+    <span
+      className="technology-loop-item__inner"
+      data-fill-origin={direction === 'right' ? 'right' : 'left'}
+    >
+      <span className="technology-loop-index">{item.index}</span>
+      <span className="technology-loop-name">{item.label}</span>
+      <span className="technology-loop-group">{item.group}</span>
+    </span>
+  );
+}
+
+function toLogoItems(items: TechnologyItem[], direction: 'left' | 'right'): LogoNodeItem[] {
+  return items.map((item) => ({
+    title: item.label,
+    node: <TechnologyBlock item={item} direction={direction} />,
+  }));
 }
 
 export default function EngineeringSkillsArchiveClient() {
-  const { mode } = useMotionMode();
-  const flatSkills = useMemo(
-    () =>
-      skillGroups.flatMap((group) =>
-        group.skills.map((skill) => ({
-          group,
-          skill,
-        }))
-      ),
-    []
+  const [firstBand, secondBand, thirdBand] = flattenSkills();
+  const allSkills = skillGroups.flatMap((group) =>
+    group.skills.map((skill) => ({
+      group,
+      skill,
+      label: skillDisplayLabels[skill.id] ?? skill.name.toUpperCase(),
+    }))
   );
-  const [hoveredId, setHoveredId] = useState('');
-  const [lockedId, setLockedId] = useState('');
-  const [mounted, setMounted] = useState(false);
-  const selectedSkill = useMemo(
-    () => skills.find((item) => item.id === (lockedId || hoveredId)) ?? null,
-    [hoveredId, lockedId]
-  );
-
-  useEffect(() => {
-    setMounted(true);
-
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') setLockedId('');
-    };
-    window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
-  }, []);
-
-  const engageSkill = (skill: PortfolioSkill) => {
-    setHoveredId(skill.id);
-  };
-
-  const selectSkill = (skill: PortfolioSkill) => {
-    engageSkill(skill);
-    setLockedId((current) => (current === skill.id ? '' : skill.id));
-  };
 
   return (
-    <div className="skills-archive">
-      <div className="skills-archive__list" aria-label="Engineering skills">
-        {flatSkills.map(({ group, skill }) => {
-          const active = selectedSkill?.id === skill.id;
-          const locked = lockedId === skill.id;
-          return (
-            <SkillSignalRow
-              key={skill.id}
-              skill={skill}
-              category={group.title}
-              active={active}
-              locked={locked}
-              mode={mode}
-              projectCodes={skill.projectSlugs.map(projectCode)}
-              onEngage={engageSkill}
-              onSelect={selectSkill}
-            />
-          );
-        })}
+    <div className="technology-archive">
+      <div className="technology-archive__meta metadata">
+        <span>Inventory / 20 technologies</span>
+        <span>Backend / Healthcare / Cloud / AI</span>
       </div>
 
-      <aside className="skills-archive__readout" aria-live="polite">
-        {selectedSkill ? (
-          <SkillEvidence
-            key={selectedSkill.id}
-            skill={selectedSkill}
-            mode={mode}
-            mounted={mounted}
-          />
-        ) : (
-          <div className="skills-archive__evidence">
-            <p className="metadata text-signal">Select a skill</p>
-            <p className="body mt-3 text-muted">
-              Hover, focus, or lock a row to inspect where that capability is used.
+      <div className="technology-loops" aria-label="Engineering skills and technologies">
+        <LogoLoop
+          items={toLogoItems(firstBand, 'left')}
+          ariaLabel="Engineering skills and technologies"
+          direction="left"
+          speed={54}
+          hoverSpeed={10}
+          logoHeight={28}
+          gap={24}
+          fadeOut
+          fadeOutColor="#080808"
+        />
+        <LogoLoop
+          items={toLogoItems(secondBand, 'right')}
+          ariaLabel="Engineering skills and technologies"
+          direction="right"
+          speed={42}
+          hoverSpeed={10}
+          logoHeight={28}
+          gap={24}
+          fadeOut
+          fadeOutColor="#080808"
+        />
+        <LogoLoop
+          items={toLogoItems(thirdBand, 'left')}
+          ariaLabel="Engineering skills and technologies"
+          direction="left"
+          speed={34}
+          hoverSpeed={8}
+          logoHeight={28}
+          gap={24}
+          fadeOut
+          fadeOutColor="#080808"
+        />
+      </div>
+
+      <div className="technology-static" aria-label="Engineering skills and technologies">
+        {skillGroups.map((group) => (
+          <section key={group.index} className="technology-static__group">
+            <p className="metadata text-muted">
+              {group.index} / {group.title}
             </p>
-          </div>
-        )}
-      </aside>
+            <ul>
+              {group.skills.map((skill) => (
+                <li key={skill.id}>
+                  <span>{skillDisplayLabels[skill.id] ?? skill.name.toUpperCase()}</span>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))}
+      </div>
+
+      <div className="technology-archive__index" aria-hidden="true">
+        {allSkills.map(({ skill, label }) => (
+          <span key={skill.id}>{label}</span>
+        ))}
+      </div>
     </div>
-  );
-}
-
-function SkillEvidence({
-  skill,
-  compact = false,
-  mode,
-  mounted,
-}: {
-  skill: PortfolioSkill;
-  compact?: boolean;
-  mode: ReturnType<typeof useMotionMode>['mode'];
-  mounted: boolean;
-}) {
-  const animated = mounted && mode === 'full';
-  const container = {
-    hidden: {},
-    show: {
-      transition: {
-        staggerChildren: STAGGER_ITEM_DELAY,
-      },
-    },
-  };
-  const item = {
-    hidden: { opacity: 0, y: 16 },
-    show: {
-      opacity: 1,
-      y: 0,
-      transition: { duration: STAGGER_ITEM_DURATION, ease: motionEase },
-    },
-  };
-
-  return (
-    <motion.div
-      className={compact ? 'skills-archive__evidence is-compact' : 'skills-archive__evidence'}
-      variants={container}
-      initial={animated ? 'hidden' : false}
-      animate="show"
-    >
-      <motion.p variants={item} className="metadata text-signal">
-        {skill.name}
-      </motion.p>
-      <motion.p variants={item} className="metadata mt-4 text-muted">
-        Used for
-      </motion.p>
-      <motion.p variants={item} className="body mt-3 text-muted">
-        {skill.summary}
-      </motion.p>
-      <motion.div variants={item} className="mt-5">
-        <p className="metadata text-muted">Systems</p>
-        <div className="skills-archive__project-list mt-3 flex flex-col gap-2">
-          {skill.projectSlugs.map((slug) => {
-            const project = getProject(slug);
-            if (!project) return null;
-            return (
-              <motion.div variants={item} key={slug}>
-                <Link
-                  href={`/work/${slug}`}
-                  className="skills-archive__project"
-                  data-cursor="project"
-                >
-                  <span>{projectCode(slug)}</span>
-                  <strong>{project.shortTitle}</strong>
-                </Link>
-              </motion.div>
-            );
-          })}
-        </div>
-      </motion.div>
-    </motion.div>
   );
 }

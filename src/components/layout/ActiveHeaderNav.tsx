@@ -25,14 +25,17 @@ export default function ActiveHeaderNav() {
                 href={link.href}
                 data-cursor="default"
                 aria-current={active ? 'page' : undefined}
-                className={cn(
-                  'metadata no-underline transition-colors duration-200 focus-visible:text-signal',
-                  active
-                    ? "text-foreground before:mr-2 before:inline-block before:size-1.5 before:bg-signal before:align-middle before:content-['']"
-                    : 'text-muted hover:text-foreground'
-                )}
+                className={cn('site-nav-signal metadata', active && 'is-active')}
               >
-                {link.label}
+                <span className="site-nav-signal__grid" aria-hidden="true">
+                  <i />
+                  <i />
+                  <i />
+                  <i />
+                  <i />
+                  <i />
+                </span>
+                <span>{link.label}</span>
               </Link>
             </li>
           );

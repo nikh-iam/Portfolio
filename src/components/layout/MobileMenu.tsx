@@ -66,6 +66,7 @@ export default function MobileMenu() {
           open ? 'pointer-events-auto opacity-100' : 'pointer-events-none opacity-0'
         )}
         data-open={open ? 'true' : 'false'}
+        data-lenis-prevent
         aria-hidden={!open}
         onKeyDown={(event) => {
           if (event.key === 'Escape') {
