@@ -5,11 +5,11 @@ import EngineeringSkillsArchiveClient from './EngineeringSkillsArchiveClient';
 
 export default function EngineeringSkillsArchive() {
   return (
-    <GridShell id="capabilities" className="skills-section" gridClassName="gap-y-8">
+    <GridShell id="capabilities" className="skills-section" gridClassName="gap-y-6 md:gap-y-7">
       <div className="col-span-4 md:col-span-8 lg:col-span-4">
         <Reveal>
           <SectionLabel index="04">Skills archive</SectionLabel>
-          <h2 className="heading-section mt-6 max-w-[10ch]">
+          <h2 className="heading-section mt-5 max-w-[10ch]">
             Tools for
             <br />
             building

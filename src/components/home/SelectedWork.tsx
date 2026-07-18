@@ -8,7 +8,7 @@ import ProjectSystemCover from './ProjectSystemCover';
 
 export default function SelectedWork() {
   return (
-    <GridShell id="work" gridClassName="gap-y-12">
+    <GridShell id="work" gridClassName="gap-y-9 md:gap-y-10">
       <div className="col-span-4 md:col-span-3">
         <SectionLabel index="02">Work</SectionLabel>
       </div>
@@ -18,18 +18,18 @@ export default function SelectedWork() {
           <br />
           systems
         </h2>
-        <ArrowLink href="/archive" className="mt-8">
+        <ArrowLink href="/archive" className="mt-6">
           View full archive
         </ArrowLink>
       </div>
 
       <div className="col-span-4 md:col-span-8 lg:col-span-12">
-        <div className="space-y-14 md:space-y-20">
+        <div className="space-y-12 md:space-y-16">
           {featuredProjects.map((project, index) => {
             const flipped = index % 2 === 1;
 
             return (
-              <Reveal as="article" key={project.slug} delay={index * 0.08} className="group pt-5">
+              <Reveal as="article" key={project.slug} delay={index * 0.08} className="group pt-3">
                 <Link
                   href={`/work/${project.slug}`}
                   className="grid gap-5 text-foreground no-underline md:grid-cols-8 lg:grid-cols-12"
@@ -64,13 +64,13 @@ export default function SelectedWork() {
                           {project.period} / {project.category}
                         </p>
                       </div>
-                      <h3 className="heading-section mt-6 transition-colors duration-300 group-hover:text-signal">
+                      <h3 className="heading-section mt-4 transition-colors duration-300 group-hover:text-signal">
                         {project.title}
                       </h3>
-                      <p className="body-large mt-6 text-muted">{project.summary}</p>
+                      <p className="body-large mt-4 text-muted">{project.summary}</p>
                     </div>
 
-                    <div className="mt-8">
+                    <div className="mt-6">
                       <div className="flex flex-wrap gap-2">
                         {project.technologies.slice(0, 5).map((technology) => (
                           <span
@@ -81,7 +81,7 @@ export default function SelectedWork() {
                           </span>
                         ))}
                       </div>
-                      <p className="metadata mt-6 inline-flex items-center gap-2 text-foreground transition-transform duration-300 group-hover:translate-x-1 group-hover:text-signal">
+                      <p className="metadata mt-4 inline-flex items-center gap-2 text-foreground transition-transform duration-300 group-hover:translate-x-1 group-hover:text-signal">
                         View system -&gt;
                       </p>
                     </div>

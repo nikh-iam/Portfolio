@@ -15,7 +15,7 @@ declare global {
   }
 }
 
-function LenisPreloaderGate() {
+function LenisRuntimeMarker() {
   const lenis = useLenis();
 
   useEffect(() => {
@@ -23,31 +23,9 @@ function LenisPreloaderGate() {
     window.__portfolioChecks = window.__portfolioChecks ?? {};
     window.__portfolioChecks.lenisInstances = 1;
     document.documentElement.dataset.lenisState = 'active';
-
-    const sync = () => {
-      const active = Boolean(document.documentElement.dataset.preloaderPhase);
-      document.documentElement.classList.toggle('preloader-scroll-lock', active);
-
-      if (active) {
-        window.scrollTo(0, 0);
-        lenis.scrollTo(0, { immediate: true, force: true });
-        lenis.stop();
-      } else {
-        lenis.start();
-      }
-    };
-
-    const observer = new MutationObserver(sync);
-    observer.observe(document.documentElement, {
-      attributes: true,
-      attributeFilter: ['data-preloader-phase'],
-    });
-
-    sync();
+    lenis.start();
 
     return () => {
-      observer.disconnect();
-      document.documentElement.classList.remove('preloader-scroll-lock');
       delete document.documentElement.dataset.lenisState;
       lenis.start();
     };
@@ -84,7 +62,7 @@ export function SmoothScrollProvider({ children }: { children: ReactNode }) {
         stopInertiaOnNavigate: true,
       }}
     >
-      <LenisPreloaderGate />
+      <LenisRuntimeMarker />
       {children}
     </ReactLenis>
   );

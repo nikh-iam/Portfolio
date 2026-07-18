@@ -1,0 +1,94 @@
+{
+  "preloaderComponentCount": 0,
+  "preloaderPhaseAttribute": null,
+  "preloaderTimerCount": 0,
+  "lenisInstanceCount": 1,
+  "clockTimerCount": 1,
+  "clockWidth": 218,
+  "horizontalOverflow": false,
+  "motionMode": "reduced",
+  "navTrackCount": 4,
+  "leftSideMarkerSource": "not found in application DOM",
+  "sectionBoundingBoxes": [
+    {
+      "id": "hero",
+      "top": 56,
+      "height": 845
+    },
+    {
+      "id": "work",
+      "top": 901,
+      "height": 2141
+    },
+    {
+      "id": "profile",
+      "top": 3042,
+      "height": 938
+    },
+    {
+      "id": "capabilities",
+      "top": 3980,
+      "height": 794
+    },
+    {
+      "id": "experience",
+      "top": 4774,
+      "height": 740
+    },
+    {
+      "id": "principles",
+      "top": 5513,
+      "height": 706
+    },
+    {
+      "id": "contact",
+      "top": 6220,
+      "height": 668
+    }
+  ],
+  "gaps": [
+    {
+      "from": "hero",
+      "to": "work",
+      "gap": 0
+    },
+    {
+      "from": "work",
+      "to": "profile",
+      "gap": 0
+    },
+    {
+      "from": "profile",
+      "to": "capabilities",
+      "gap": 0
+    },
+    {
+      "from": "capabilities",
+      "to": "experience",
+      "gap": 0
+    },
+    {
+      "from": "experience",
+      "to": "principles",
+      "gap": -1
+    },
+    {
+      "from": "principles",
+      "to": "contact",
+      "gap": 1
+    }
+  ],
+  "bundle": {
+    "homepageFirstLoadJs": "138 kB",
+    "sharedJs": "105 kB"
+  },
+  "clockLayoutWidthBeforeAfterSecond": {
+    "before": 218,
+    "after": 218,
+    "shifted": false
+  },
+  "consoleErrors": [],
+  "hydrationErrors": [],
+  "webpackCacheWarningObserved": false,
+  "evidenceGeneratedAt": "2026-07-18T16:31:53.810Z"
+}

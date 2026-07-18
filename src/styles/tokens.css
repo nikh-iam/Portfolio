@@ -14,9 +14,14 @@
 
   --page-padding: clamp(1rem, 3vw, 4rem);
   --section-spacing: clamp(3.5rem, 8vw, 7rem);
-  --section-space-desktop: clamp(7rem, 11vw, 11rem);
-  --section-space-compact: clamp(4.5rem, 8vw, 7rem);
-  --section-space-mobile: clamp(3.5rem, 12vw, 5.5rem);
+  --space-section-lg: clamp(6rem, 9vw, 9rem);
+  --space-section-md: clamp(4.5rem, 7vw, 7rem);
+  --space-section-sm: clamp(3.5rem, 5vw, 5rem);
+  --space-content-lg: clamp(2.5rem, 4vw, 4.5rem);
+  --space-content-md: clamp(1.75rem, 3vw, 3rem);
+  --section-space-desktop: var(--space-section-lg);
+  --section-space-compact: var(--space-section-md);
+  --section-space-mobile: var(--space-section-sm);
   --header-height: 3.5rem;
 
   --radius-small: 0.25rem;

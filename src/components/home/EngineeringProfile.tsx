@@ -19,10 +19,10 @@ export default function EngineeringProfile() {
   ];
 
   return (
-    <GridShell id="profile" gridClassName="gap-y-12">
+    <GridShell id="profile" gridClassName="gap-y-9 md:gap-y-10">
       <div className="col-span-4 md:col-span-8 lg:col-span-8">
         <SectionLabel index="03">Engineering profile</SectionLabel>
-        <div className="mt-6">
+        <div className="mt-5">
           <SignalHeadline
             id="profile"
             visibleLines={[
@@ -45,7 +45,7 @@ export default function EngineeringProfile() {
       </div>
 
       <div className="col-span-4 md:col-span-8 lg:col-span-3 lg:col-start-10">
-        <div className="space-y-7 pt-1">
+        <div className="space-y-6 pt-1">
           <div>
             <p className="metadata text-muted">Focus</p>
             <ul className="body mt-3 space-y-1 text-foreground">

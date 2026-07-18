@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
 import { cn } from '@/lib/utils';
+import LocalStatus from './LocalStatus';
 
 const links = [
   { label: 'Index', href: '/#hero' },
@@ -97,6 +98,7 @@ export default function MobileMenu() {
             ))}
           </ul>
         </nav>
+        {open ? <LocalStatus compact className="mt-10 text-foreground" enabled={open} /> : null}
       </div>
     </div>
   );

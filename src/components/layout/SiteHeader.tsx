@@ -1,6 +1,6 @@
 import Link from 'next/link';
-import { profile } from '@/data/profile';
 import ActiveHeaderNav from './ActiveHeaderNav';
+import LocalStatus from './LocalStatus';
 import MobileMenu from './MobileMenu';
 
 export default function SiteHeader() {
@@ -12,13 +12,14 @@ export default function SiteHeader() {
           className="metadata text-foreground no-underline hover:text-signal"
           data-cursor="default"
         >
-          Nikhil / Software Engineer
+          <span className="md:hidden">Nikhil</span>
+          <span className="hidden md:inline">Nikhil / Software Engineer</span>
         </Link>
 
         <ActiveHeaderNav />
 
-        <div className="hidden justify-self-end text-right md:block">
-          <p className="metadata text-foreground">Kerala / {profile.timezoneLabel}</p>
+        <div className="hidden justify-self-end md:block">
+          <LocalStatus activeQuery="(min-width: 768px)" />
         </div>
 
         <MobileMenu />

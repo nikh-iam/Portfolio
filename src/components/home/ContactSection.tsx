@@ -9,11 +9,11 @@ export default function ContactSection() {
   const linkedSocials = profile.socialLinks.filter((link) => link.href);
 
   return (
-    <GridShell id="contact" className="contact-section" gridClassName="gap-y-10">
+    <GridShell id="contact" className="contact-section" gridClassName="gap-y-8 md:gap-y-10">
       <div className="col-span-4 md:col-span-8 lg:col-span-6">
         <Reveal>
           <SectionLabel index="07">Contact</SectionLabel>
-          <div className="mt-6">
+          <div className="mt-5">
             <SignalHeadline
               id="contact"
               visibleLines={["Let's build", 'a system', 'that lasts.']}
@@ -22,7 +22,7 @@ export default function ContactSection() {
               radius={210}
             />
           </div>
-          <div className="mt-8 space-y-3">
+          <div className="mt-6 space-y-3">
             {profile.email ? (
               <a
                 className="body-large block text-foreground"
@@ -36,7 +36,7 @@ export default function ContactSection() {
               {profile.availability} / {profile.location}
             </p>
           </div>
-          <div className="mt-8 flex flex-wrap gap-3">
+          <div className="mt-6 flex flex-wrap gap-3">
             {linkedSocials.map((link) => (
               <a
                 key={link.label}

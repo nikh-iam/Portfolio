@@ -1,27 +1,16 @@
 import Image from 'next/image';
 import SignalHeadline from '@/components/experience/SignalHeadline';
 import GridShell from '@/components/layout/GridShell';
-import { availability, profile } from '@/data/profile';
+import { profile } from '@/data/profile';
 import HeroReveal from './HeroReveal';
 
 export default function Hero() {
   return (
     <GridShell
       id="hero"
-      className="hero-section border-t-0 pb-12 pt-8 md:pt-10"
-      gridClassName="items-start gap-y-7 md:gap-y-8"
+      className="hero-section border-t-0"
+      gridClassName="items-start gap-y-6 md:gap-y-7"
     >
-      <div className="metadata-row col-span-4 !pt-0 md:col-span-8 lg:col-span-12">
-        <p className="metadata col-span-4 text-muted md:col-span-3">{profile.role}</p>
-        <p className="metadata col-span-4 text-muted md:col-span-2">{profile.location}</p>
-        {availability.isOpenToWork ? (
-          <p className="metadata col-span-4 inline-flex items-center gap-2 text-signal md:col-span-3 lg:col-start-10">
-            <span className="inline-block size-1.5 bg-signal" aria-hidden="true" />
-            {availability.message}
-          </p>
-        ) : null}
-      </div>
-
       <div className="col-span-4 md:col-span-5 lg:col-span-6">
         <HeroReveal>
           <h1 className="hero-name">
@@ -31,9 +20,9 @@ export default function Hero() {
         </HeroReveal>
       </div>
 
-      <div className="col-span-4 md:col-span-3 md:col-start-6 lg:col-span-3 lg:col-start-10 lg:row-span-2 lg:pt-14">
+      <div className="col-span-4 md:col-span-3 md:col-start-6 lg:col-span-3 lg:col-start-9 lg:row-span-3 lg:pt-10">
         <HeroReveal delay={0.08}>
-          <figure className="relative aspect-[4/5] max-h-[30rem] overflow-hidden bg-surface md:aspect-[5/6] lg:aspect-[4/5]">
+          <figure className="relative aspect-[4/5] max-h-[28rem] overflow-hidden bg-surface md:aspect-[5/6] lg:aspect-[4/5]">
             {profile.avatar ? (
               <Image
                 src={profile.avatar}
@@ -49,7 +38,7 @@ export default function Hero() {
         </HeroReveal>
       </div>
 
-      <div className="col-span-4 mt-3 md:col-span-6 md:col-start-2 lg:col-span-6 lg:col-start-3 lg:mt-2">
+      <div className="col-span-4 md:col-span-6 md:col-start-2 lg:col-span-6 lg:col-start-2">
         <HeroReveal delay={0.12}>
           <SignalHeadline
             id="hero"
@@ -62,12 +51,20 @@ export default function Hero() {
         </HeroReveal>
       </div>
 
-      <div className="col-span-4 md:col-span-5 md:col-start-4 lg:col-span-4 lg:col-start-8">
+      <div className="col-span-4 md:col-span-5 md:col-start-4 lg:col-span-4 lg:col-start-7">
         <HeroReveal delay={0.18}>
-          <p className="body max-w-[44ch] text-muted">{profile.bio}</p>
-          <a className="metadata mt-6 inline-block text-foreground hover:text-signal" href="#work">
-            View selected work -&gt;
-          </a>
+          <p className="body-large max-w-[42ch] text-muted">
+            Software engineer building secure backend platforms, medical-imaging workflows, cloud
+            infrastructure and applied computer-vision systems.
+          </p>
+          <div className="mt-6 flex flex-wrap gap-4">
+            <a className="metadata text-foreground hover:text-signal" href="#work">
+              View selected work -&gt;
+            </a>
+            <a className="metadata text-muted hover:text-foreground" href="/archive">
+              Explore archive
+            </a>
+          </div>
         </HeroReveal>
       </div>
     </GridShell>

@@ -24,11 +24,6 @@
   padding-top: var(--header-height);
 }
 
-.preloader-scroll-lock,
-.preloader-scroll-lock body {
-  overflow: hidden;
-}
-
 .structural-grid {
   pointer-events: none;
   position: fixed;
@@ -84,16 +79,19 @@
 }
 
 .hero-section {
-  min-height: min(calc(100svh - var(--header-height)), 58rem);
+  min-height: min(82svh, 48rem);
+  padding-top: var(--space-content-md);
+  padding-bottom: var(--space-section-sm);
 }
 
 .skills-section {
-  padding-top: var(--section-space-compact);
-  padding-bottom: clamp(5rem, 7vw, 7.5rem);
+  padding-top: var(--space-section-sm);
+  padding-bottom: var(--space-section-sm);
 }
 
 .contact-section {
-  padding-bottom: clamp(4rem, 7vw, 7rem);
+  padding-top: var(--space-section-md);
+  padding-bottom: var(--space-section-sm);
 }
 
 @media (max-width: 767px) {
