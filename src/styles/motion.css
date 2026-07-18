@@ -116,9 +116,9 @@
 }
 
 @media (min-width: 1100px) and (hover: hover) and (pointer: fine) {
-  [data-motion-mode='full'] .signal-headline[data-mask-state='entering'] .signal-headline__paint,
-  [data-motion-mode='full'] .signal-headline[data-mask-state='active'] .signal-headline__paint,
-  [data-motion-mode='full'] .signal-headline[data-mask-state='leaving'] .signal-headline__paint {
+  [data-motion-mode='full'] .signal-headline[data-mask-state='expanding'] .signal-headline__paint,
+  [data-motion-mode='full'] .signal-headline[data-mask-state='masked'] .signal-headline__paint,
+  [data-motion-mode='full'] .signal-headline[data-mask-state='collapsing'] .signal-headline__paint {
     display: block;
     opacity: 1;
   }
@@ -443,6 +443,10 @@
   opacity: 0;
 }
 
+.grid-preloader.is-reduced {
+  transition-duration: 120ms;
+}
+
 .grid-preloader__line {
   position: absolute;
   left: var(--page-padding);
@@ -452,7 +456,7 @@
   background: var(--signal);
   transform: scaleX(0);
   transform-origin: left;
-  animation: calibration-line 420ms var(--ease-out-expo) 80ms both;
+  animation: calibration-line 520ms var(--ease-out-expo) 120ms both;
 }
 
 .grid-preloader__matrix {
@@ -469,7 +473,7 @@
   opacity: 0;
   transform: scaleY(0);
   transform-origin: bottom;
-  animation: calibration-cell 520ms var(--ease-out-expo) both;
+  animation: calibration-cell 760ms var(--ease-out-expo) 420ms both;
 }
 
 .grid-preloader__copy {
@@ -491,7 +495,26 @@
   background: var(--signal);
   color: var(--background);
   transform: translate(-50%, -50%) scale(0);
-  animation: calibration-circle 620ms var(--ease-out-expo) 720ms both;
+  animation: calibration-circle 560ms var(--ease-out-expo) 2050ms both;
+}
+
+.grid-preloader.is-reduced .grid-preloader__line,
+.grid-preloader.is-reduced .grid-preloader__matrix span,
+.grid-preloader.is-reduced .grid-preloader__circle {
+  animation: none;
+}
+
+.grid-preloader.is-reduced .grid-preloader__line {
+  transform: scaleX(1);
+}
+
+.grid-preloader.is-reduced .grid-preloader__matrix span {
+  opacity: 0.4;
+  transform: none;
+}
+
+.grid-preloader.is-reduced .grid-preloader__circle {
+  transform: translate(-50%, -50%) scale(1);
 }
 
 @keyframes calibration-line {
@@ -569,8 +592,7 @@
 
 .coordinate-cursor[data-cursor-kind='default'] span,
 .coordinate-cursor[data-cursor-kind='text'] span,
-.coordinate-cursor[data-cursor-kind='input'] span,
-.coordinate-cursor[data-cursor-kind='mask'] span {
+.coordinate-cursor[data-cursor-kind='input'] span {
   display: none;
 }
 
@@ -582,11 +604,6 @@
 .coordinate-cursor[data-cursor-kind='input'] {
   width: 2px;
   border-radius: 0;
-}
-
-.coordinate-cursor[data-cursor-kind='mask'] {
-  border-color: transparent;
-  background: transparent;
 }
 
 .fluid-grid-canvas {

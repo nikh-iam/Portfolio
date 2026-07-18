@@ -1,0 +1,221 @@
+{
+  "cursorBefore": {
+    "phase": "cursor",
+    "cursorHidden": "false",
+    "cursorKind": "default",
+    "cursorOpacity": "1",
+    "maskState": "inactive",
+    "maskOpacity": "0",
+    "radius": "4px",
+    "liveX": "133.16171264648438px",
+    "liveY": "753.3203125px",
+    "visualX": "133.16171264648438px",
+    "visualY": "753.3203125px",
+    "cursorVisible": true,
+    "maskVisible": false,
+    "visibleRepresentations": 1
+  },
+  "earlyExpansion": {
+    "phase": "expanding",
+    "cursorHidden": "true",
+    "cursorKind": "default",
+    "cursorOpacity": "0",
+    "maskState": "expanding",
+    "maskOpacity": "1",
+    "radius": "214.638px",
+    "liveX": "353.1617126464844px",
+    "liveY": "753.3203125px",
+    "visualX": "353.1617126464844px",
+    "visualY": "753.3203125px",
+    "cursorVisible": false,
+    "maskVisible": true,
+    "visibleRepresentations": 1
+  },
+  "fullMasked": {
+    "phase": "masked",
+    "cursorHidden": "true",
+    "cursorKind": "default",
+    "cursorOpacity": "0",
+    "maskState": "masked",
+    "maskOpacity": "1",
+    "radius": "220px",
+    "liveX": "353.1617126464844px",
+    "liveY": "753.3203125px",
+    "visualX": "353.1617126464844px",
+    "visualY": "753.3203125px",
+    "cursorVisible": false,
+    "maskVisible": true,
+    "visibleRepresentations": 1
+  },
+  "earlyCollapse": {
+    "phase": "collapsing",
+    "cursorHidden": "true",
+    "cursorKind": "default",
+    "cursorOpacity": "0",
+    "maskState": "collapsing",
+    "maskOpacity": "1",
+    "radius": "40.8267px",
+    "liveX": "353.1617126464844px",
+    "liveY": "753.3203125px",
+    "visualX": "353.1617126464844px",
+    "visualY": "753.3203125px",
+    "cursorVisible": false,
+    "maskVisible": true,
+    "visibleRepresentations": 1
+  },
+  "nearDotCollapse": {
+    "phase": "collapsing",
+    "cursorHidden": "true",
+    "cursorKind": "default",
+    "cursorOpacity": "0",
+    "maskState": "collapsing",
+    "maskOpacity": "1",
+    "radius": "4.72769px",
+    "liveX": "353.1617126464844px",
+    "liveY": "753.3203125px",
+    "visualX": "353.1617126464844px",
+    "visualY": "753.3203125px",
+    "cursorVisible": false,
+    "maskVisible": true,
+    "visibleRepresentations": 1
+  },
+  "pointerMovedDuringCollapse": {
+    "phase": "collapsing",
+    "cursorHidden": "true",
+    "cursorKind": "default",
+    "cursorOpacity": "0",
+    "maskState": "collapsing",
+    "maskOpacity": "1",
+    "radius": "4.47841px",
+    "liveX": "353.1617126464844px",
+    "liveY": "753.3203125px",
+    "visualX": "353.1617126464844px",
+    "visualY": "753.3203125px",
+    "cursorVisible": false,
+    "maskVisible": true,
+    "visibleRepresentations": 1
+  },
+  "restored": {
+    "phase": "cursor",
+    "cursorHidden": "false",
+    "cursorKind": "default",
+    "cursorOpacity": "1",
+    "maskState": "inactive",
+    "maskOpacity": "0",
+    "radius": "4px",
+    "liveX": "353.1617126464844px",
+    "liveY": "753.3203125px",
+    "visualX": "353.1617126464844px",
+    "visualY": "753.3203125px",
+    "cursorVisible": true,
+    "maskVisible": false,
+    "visibleRepresentations": 1
+  },
+  "rapidReentry": {
+    "phase": "expanding",
+    "cursorHidden": "true",
+    "cursorKind": "default",
+    "cursorOpacity": "0",
+    "maskState": "expanding",
+    "maskOpacity": "1",
+    "radius": "219.633px",
+    "liveX": "353.1617126464844px",
+    "liveY": "753.3203125px",
+    "visualX": "353.1617126464844px",
+    "visualY": "753.3203125px",
+    "cursorVisible": false,
+    "maskVisible": true,
+    "visibleRepresentations": 1
+  },
+  "idleRafDelta": 0,
+  "internalNavigation": {
+    "url": "/",
+    "preloaderAppeared": false
+  },
+  "consoleEvents": [
+    {
+      "message": {
+        "source": "console-api",
+        "level": "info",
+        "text": "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold",
+        "url": "webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js",
+        "line": 24651,
+        "column": 17
+      }
+    },
+    {
+      "entry": {
+        "source": "javascript",
+        "level": "warning",
+        "text": "The resource http://127.0.0.1:4072/_next/image?url=%2Fassets%2Fimages%2Fnikhil_2.jpeg&w=3840&q=75 was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally.",
+        "timestamp": 1784385175996.062,
+        "url": "http://127.0.0.1:4072/"
+      }
+    },
+    {
+      "message": {
+        "source": "console-api",
+        "level": "log",
+        "text": "[Fast Refresh] rebuilding",
+        "url": "webpack-internal:///(app-pages-browser)/./node_modules/next/dist/client/components/react-dev-overlay/app/hot-reloader-client.js",
+        "line": 241,
+        "column": 25
+      }
+    },
+    {
+      "message": {
+        "source": "console-api",
+        "level": "log",
+        "text": "[Fast Refresh] done in 481ms",
+        "url": "webpack-internal:///(app-pages-browser)/./node_modules/next/dist/client/components/react-dev-overlay/app/hot-reloader-client.js",
+        "line": 68,
+        "column": 13
+      }
+    }
+  ],
+  "reloadOne": {
+    "appearedMs": 707,
+    "totalMs": 3287,
+    "visibleDurationMs": 2580,
+    "finalPhase": "complete"
+  },
+  "reloadTwo": {
+    "appearedMs": 599,
+    "totalMs": 3148,
+    "visibleDurationMs": 2549,
+    "finalPhase": "complete"
+  },
+  "directProject": {
+    "appearedMs": 507,
+    "totalMs": 3136,
+    "visibleDurationMs": 2629,
+    "finalPhase": "complete"
+  },
+  "reducedPreloader": {
+    "appearedMs": 436,
+    "totalMs": 841,
+    "visibleDurationMs": 405,
+    "finalPhase": "complete"
+  },
+  "mobilePreloader": {
+    "appearedMs": 812,
+    "totalMs": 1179,
+    "visibleDurationMs": 367,
+    "finalPhase": "complete"
+  },
+  "consoleErrors": [
+    {
+      "entry": {
+        "source": "javascript",
+        "level": "warning",
+        "text": "The resource http://127.0.0.1:4072/_next/image?url=%2Fassets%2Fimages%2Fnikhil_2.jpeg&w=3840&q=75 was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally.",
+        "timestamp": 1784385175996.062,
+        "url": "http://127.0.0.1:4072/"
+      }
+    }
+  ],
+  "hydrationErrors": [],
+  "homepageFirstLoadJs": "176 kB",
+  "browserEvidenceRuntime": "dev server due local next start stale .next process state; production build passed",
+  "videoEvidence": "PNG frame sequence; ffmpeg not installed in environment"
+}
