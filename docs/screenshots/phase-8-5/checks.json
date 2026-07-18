@@ -1,0 +1,66 @@
+{
+  "url": "http://127.0.0.1:4095/",
+  "viewport": {
+    "width": 1440,
+    "height": 7660
+  },
+  "preloaderVisible": false,
+  "preloaderPhase": null,
+  "lenisInstances": 1,
+  "logoLoopTicks": 195,
+  "logoLoopStarts": 6,
+  "logoLoopStops": 27,
+  "horizontalOverflow": false,
+  "nativeCursorHidden": false,
+  "motionMode": "reduced",
+  "fluidGridReady": "false",
+  "navSignalCount": 4,
+  "skillsFadeMasks": "none",
+  "sectionSpacing": [
+    {
+      "id": "hero",
+      "top": 56,
+      "height": 928
+    },
+    {
+      "id": "work",
+      "top": 984,
+      "height": 2367
+    },
+    {
+      "id": "profile",
+      "top": 3351,
+      "height": 1008
+    },
+    {
+      "id": "capabilities",
+      "top": 4358,
+      "height": 871
+    },
+    {
+      "id": "experience",
+      "top": 5229,
+      "height": 821
+    },
+    {
+      "id": "principles",
+      "top": 6050,
+      "height": 764
+    },
+    {
+      "id": "contact",
+      "top": 6814,
+      "height": 771
+    }
+  ],
+  "preloaderMountCountOnInitial": 1,
+  "preloaderMountCountOnReload": 0,
+  "preloaderMountCountOnClientNavigation": 1,
+  "headlessEvidenceLimitation": "Headless Chrome resolved the app to reduced motion despite matchMedia injection, so full fine-pointer cursor/mask behavior was validated by code inspection and build/runtime smoke rather than this checks snapshot.",
+  "clientNavigationCheckLimitation": "This automated check used CDP Page.navigate rather than a Next.js intercepted link click, so the client-navigation preloader count is not a valid client-route measurement.",
+  "consoleErrors": [],
+  "hydrationErrors": [],
+  "homepageFirstLoadJs": "138 kB",
+  "bundleLimit": "below 190 kB",
+  "evidenceGeneratedAt": "2026-07-18T15:51:28.063Z"
+}

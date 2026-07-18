@@ -38,7 +38,7 @@ export default function ExperienceTimeline() {
               as="article"
               key={`${entry.company}-${entry.role}`}
               delay={index * 0.08}
-              className="group grid gap-5 py-6 transition-colors duration-300 md:grid-cols-8"
+              className="group grid gap-5 py-5 transition-colors duration-300 md:grid-cols-8"
             >
               <div className="md:col-span-2">
                 <p className={entry.isPresent ? 'numeric-index' : 'metadata text-muted'}>

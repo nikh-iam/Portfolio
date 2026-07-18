@@ -5,7 +5,7 @@ import EngineeringSkillsArchiveClient from './EngineeringSkillsArchiveClient';
 
 export default function EngineeringSkillsArchive() {
   return (
-    <GridShell id="capabilities" gridClassName="gap-y-10">
+    <GridShell id="capabilities" className="skills-section" gridClassName="gap-y-8">
       <div className="col-span-4 md:col-span-8 lg:col-span-4">
         <Reveal>
           <SectionLabel index="04">Skills archive</SectionLabel>
@@ -20,7 +20,7 @@ export default function EngineeringSkillsArchive() {
           </h2>
         </Reveal>
       </div>
-      <div className="col-span-4 md:col-span-8 lg:col-span-8">
+      <div className="col-span-4 md:col-span-8 lg:col-span-5 lg:col-start-5">
         <Reveal delay={0.08}>
           <p className="body-large max-w-[52ch] text-muted">
             Technologies used across backend platforms, healthcare workflows, cloud infrastructure,
@@ -28,7 +28,7 @@ export default function EngineeringSkillsArchive() {
           </p>
         </Reveal>
       </div>
-      <div className="col-span-4 md:col-span-8 lg:col-span-12">
+      <div className="col-span-4 md:col-span-8 lg:col-span-12 lg:mt-2">
         <EngineeringSkillsArchiveClient />
       </div>
     </GridShell>

@@ -13,7 +13,10 @@
   --signal-soft: rgba(255, 59, 31, 0.14);
 
   --page-padding: clamp(1rem, 3vw, 4rem);
-  --section-spacing: clamp(6rem, 12vw, 12rem);
+  --section-spacing: clamp(3.5rem, 8vw, 7rem);
+  --section-space-desktop: clamp(7rem, 11vw, 11rem);
+  --section-space-compact: clamp(4.5rem, 8vw, 7rem);
+  --section-space-mobile: clamp(3.5rem, 12vw, 5.5rem);
   --header-height: 3.5rem;
 
   --radius-small: 0.25rem;

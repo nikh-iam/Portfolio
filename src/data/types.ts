@@ -16,6 +16,11 @@ export interface Profile {
   socialLinks: SocialLink[];
 }
 
+export interface AvailabilityConfig {
+  isOpenToWork: boolean;
+  message: string;
+}
+
 export interface ProjectMedia {
   src: string;
   alt: string;

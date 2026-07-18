@@ -10,25 +10,18 @@ type GridPreloaderProps = {
 type PreloaderPhase = 'grid' | 'checking' | 'mapping' | 'ready' | 'exiting' | 'complete';
 
 const fullPhaseSchedule: Array<{ phase: PreloaderPhase; at: number }> = [
-  { phase: 'checking', at: 350 },
-  { phase: 'mapping', at: 900 },
-  { phase: 'ready', at: 1500 },
-  { phase: 'exiting', at: 2050 },
-  { phase: 'complete', at: 2600 },
+  { phase: 'checking', at: 300 },
+  { phase: 'mapping', at: 850 },
+  { phase: 'ready', at: 1450 },
+  { phase: 'exiting', at: 1850 },
+  { phase: 'complete', at: 2250 },
 ];
 
 const reducedPhaseSchedule: Array<{ phase: PreloaderPhase; at: number }> = [
   { phase: 'ready', at: 0 },
-  { phase: 'exiting', at: 320 },
-  { phase: 'complete', at: 420 },
+  { phase: 'exiting', at: 260 },
+  { phase: 'complete', at: 340 },
 ];
-
-function phaseCopy(phase: PreloaderPhase) {
-  if (phase === 'checking') return 'CHECKING BOUNDARIES';
-  if (phase === 'mapping') return 'MAPPING SYSTEMS';
-  if (phase === 'ready' || phase === 'exiting' || phase === 'complete') return 'INTERFACE READY';
-  return 'GRID / 00';
-}
 
 export default function GridPreloader({ mode }: GridPreloaderProps) {
   const [phase, setPhase] = useState<PreloaderPhase>('complete');
@@ -42,7 +35,7 @@ export default function GridPreloader({ mode }: GridPreloaderProps) {
     ).matches;
     const reduced = prefersReduced || (!fullCapable && mode !== 'full');
     const schedule = reduced ? reducedPhaseSchedule : fullPhaseSchedule;
-    const safetyTimeout = window.setTimeout(() => setPhase('complete'), reduced ? 520 : 3200);
+    const safetyTimeout = window.setTimeout(() => setPhase('complete'), reduced ? 480 : 2900);
     const timers = schedule.map(({ phase: nextPhase, at }) =>
       window.setTimeout(() => setPhase(nextPhase), at)
     );
@@ -76,20 +69,32 @@ export default function GridPreloader({ mode }: GridPreloaderProps) {
 
   return (
     <div className={`grid-preloader is-${phase} ${reduced ? 'is-reduced' : ''}`} aria-hidden="true">
-      <div className="grid-preloader__line" />
-      <div className="grid-preloader__matrix">
-        {Array.from({ length: 36 }).map((_, index) => (
-          <span key={index} style={{ transitionDelay: `${index * 18}ms` }} />
-        ))}
+      <div className="grid-preloader__panel">
+        <div className="grid-preloader__head">
+          <p className="metadata text-foreground">Nikhil / Systems Engineer</p>
+          <span aria-hidden="true" />
+        </div>
+        <div>
+          <p className="metadata text-signal">Grid initialization</p>
+          <div className="grid-preloader__line" />
+        </div>
+        <ol className="grid-preloader__steps">
+          <li>
+            <span>01</span>
+            <strong>Structure</strong>
+          </li>
+          <li>
+            <span>02</span>
+            <strong>Systems</strong>
+          </li>
+          <li>
+            <span>03</span>
+            <strong>Interface</strong>
+          </li>
+        </ol>
+        <p className="grid-preloader__ready metadata">System ready</p>
       </div>
-      <div className="grid-preloader__copy">
-        <p className="metadata text-signal">GRID / 00</p>
-        <p className="metadata mt-2 text-foreground">{phaseCopy(phase)}</p>
-        <p className="metadata mt-2 text-muted">SYSTEMS IN MOTION</p>
-      </div>
-      <div className="grid-preloader__circle">
-        <p className="metadata">INTERFACE READY</p>
-      </div>
+      <div className="grid-preloader__block" />
     </div>
   );
 }

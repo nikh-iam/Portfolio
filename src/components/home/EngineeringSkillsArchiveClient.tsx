@@ -126,8 +126,7 @@ export default function EngineeringSkillsArchiveClient() {
           hoverSpeed={10}
           logoHeight={28}
           gap={24}
-          fadeOut
-          fadeOutColor="#080808"
+          fadeOut={false}
         />
         <LogoLoop
           items={toLogoItems(secondBand, 'right')}
@@ -137,8 +136,7 @@ export default function EngineeringSkillsArchiveClient() {
           hoverSpeed={10}
           logoHeight={28}
           gap={24}
-          fadeOut
-          fadeOutColor="#080808"
+          fadeOut={false}
         />
         <LogoLoop
           items={toLogoItems(thirdBand, 'left')}
@@ -148,8 +146,7 @@ export default function EngineeringSkillsArchiveClient() {
           hoverSpeed={8}
           logoHeight={28}
           gap={24}
-          fadeOut
-          fadeOutColor="#080808"
+          fadeOut={false}
         />
       </div>
 

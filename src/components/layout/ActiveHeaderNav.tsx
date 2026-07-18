@@ -25,17 +25,13 @@ export default function ActiveHeaderNav() {
                 href={link.href}
                 data-cursor="default"
                 aria-current={active ? 'page' : undefined}
-                className={cn('site-nav-signal metadata', active && 'is-active')}
+                className={cn('site-nav-trace metadata', active && 'is-active')}
               >
-                <span className="site-nav-signal__grid" aria-hidden="true">
-                  <i />
-                  <i />
-                  <i />
-                  <i />
-                  <i />
-                  <i />
+                <span className="site-nav-trace__signal" aria-hidden="true">
+                  <span className="site-nav-trace__line" />
+                  <span className="site-nav-trace__node" />
                 </span>
-                <span>{link.label}</span>
+                <span className="site-nav-trace__label">{link.label}</span>
               </Link>
             </li>
           );

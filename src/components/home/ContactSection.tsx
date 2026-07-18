@@ -9,7 +9,7 @@ export default function ContactSection() {
   const linkedSocials = profile.socialLinks.filter((link) => link.href);
 
   return (
-    <GridShell id="contact" gridClassName="gap-y-10">
+    <GridShell id="contact" className="contact-section" gridClassName="gap-y-10">
       <div className="col-span-4 md:col-span-8 lg:col-span-6">
         <Reveal>
           <SectionLabel index="07">Contact</SectionLabel>

@@ -24,7 +24,7 @@ export default function SelectedWork() {
       </div>
 
       <div className="col-span-4 md:col-span-8 lg:col-span-12">
-        <div className="space-y-20 md:space-y-28">
+        <div className="space-y-14 md:space-y-20">
           {featuredProjects.map((project, index) => {
             const flipped = index % 2 === 1;
 

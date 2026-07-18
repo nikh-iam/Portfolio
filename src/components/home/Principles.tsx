@@ -11,9 +11,9 @@ export default function Principles() {
       </div>
       <div className="col-span-4 md:col-span-8 lg:col-span-9">
         <Reveal>
-          <div className="border-y border-line py-8 md:py-12 lg:py-16">
+          <div className="border-y border-line py-8 md:py-10 lg:py-12">
             <p className="numeric-index text-signal">01</p>
-            <div className="mt-10">
+            <div className="mt-8">
               <SignalHeadline
                 id="principles"
                 visibleLines={['Systems should', 'fail predictably.']}
@@ -22,7 +22,7 @@ export default function Principles() {
                 radius={230}
               />
             </div>
-            <p className="body-large mt-8 max-w-[36ch] text-muted">
+            <p className="body-large mt-6 max-w-[36ch] text-muted">
               Clear failure paths make detection, recovery and operation safer.
             </p>
           </div>

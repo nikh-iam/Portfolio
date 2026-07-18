@@ -401,8 +401,9 @@ export default function CoordinateCursor({ mode }: CoordinateCursorProps) {
         const x = start.x + (live.x - start.x) * positionProgress;
         const y = start.y + (live.y - start.y) * positionProgress;
         const radius = from + (DEFAULT_RADIUS - from) * radiusProgress;
-        const revealOpacity = Math.max(0, 1 - Math.max(0, (progress - 0.18) / 0.42));
-        const orbOpacity = Math.min(1, Math.max(0, (progress - 0.08) / 0.28));
+        const detachProgress = Math.max(0, Math.min(1, (progress - 0.08) / 0.18));
+        const revealOpacity = 1 - detachProgress;
+        const orbOpacity = detachProgress;
 
         visualPointRef.current = { x, y };
         radiusRef.current = radius;

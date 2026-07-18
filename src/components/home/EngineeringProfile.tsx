@@ -45,7 +45,7 @@ export default function EngineeringProfile() {
       </div>
 
       <div className="col-span-4 md:col-span-8 lg:col-span-3 lg:col-start-10">
-        <div className="space-y-10 pt-1">
+        <div className="space-y-7 pt-1">
           <div>
             <p className="metadata text-muted">Focus</p>
             <ul className="body mt-3 space-y-1 text-foreground">
