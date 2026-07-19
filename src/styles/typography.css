@@ -12,6 +12,44 @@
   line-height: 0.9;
 }
 
+.hero-name {
+  font-size: clamp(5rem, 10vw, 9.5rem);
+  font-weight: 700;
+  letter-spacing: -0.06em;
+  line-height: 0.82;
+}
+
+.hero-name-primary,
+.hero-name-secondary {
+  display: block;
+}
+
+.hero-name-secondary {
+  position: relative;
+  margin-top: 0.1em;
+  color: var(--muted);
+  font-size: 0.64em;
+  font-weight: 650;
+  letter-spacing: -0.045em;
+}
+
+.hero-name-secondary::before {
+  content: '';
+  display: inline-block;
+  width: clamp(1.5rem, 2.6vw, 2.5rem);
+  height: 2px;
+  margin-right: 0.2em;
+  vertical-align: middle;
+  background: var(--signal);
+}
+
+.hero-statement {
+  font-size: clamp(2.9rem, 5.2vw, 5.6rem);
+  font-weight: 700;
+  letter-spacing: -0.055em;
+  line-height: 0.88;
+}
+
 .heading-section {
   font-size: clamp(2.5rem, 6vw, 6rem);
   font-weight: 700;
@@ -55,4 +93,19 @@
 
 .numeric-index {
   color: var(--signal);
+}
+
+@media (max-width: 767px) {
+  .hero-name {
+    font-size: clamp(4rem, 21vw, 6.5rem);
+  }
+
+  .hero-name-secondary {
+    color: var(--foreground);
+    font-size: 0.66em;
+  }
+
+  .hero-name-secondary::before {
+    width: 1.6rem;
+  }
 }

@@ -1,9 +1,23 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import GridShell from '@/components/layout/GridShell';
-import ArrowLink from '@/components/ui/ArrowLink';
-import SectionLabel from '@/components/ui/SectionLabel';
-import { getProjectBySlug, projects } from '@/data/projects';
+import ProjectArchitecture from '@/components/work/ProjectArchitecture';
+import ProjectContext from '@/components/work/ProjectContext';
+import ProjectDecisions from '@/components/work/ProjectDecisions';
+import ProjectGallery from '@/components/work/ProjectGallery';
+import ProjectHero from '@/components/work/ProjectHero';
+import ProjectNavigation from '@/components/work/ProjectNavigation';
+import ProjectNarrative from '@/components/work/ProjectNarrative';
+import ProjectOutcomes from '@/components/work/ProjectOutcomes';
+import ProjectOverview from '@/components/work/ProjectOverview';
+import ProjectProblem from '@/components/work/ProjectProblem';
+import ProjectReliability from '@/components/work/ProjectReliability';
+import ProjectResponsibilities from '@/components/work/ProjectResponsibilities';
+import ProjectSecurity from '@/components/work/ProjectSecurity';
+import ProjectTechnologyIndex from '@/components/work/ProjectTechnologyIndex';
+import ProjectWorkflow from '@/components/work/ProjectWorkflow';
+import { getAdjacentProjects, getProjectBySlug, projects } from '@/data/projects';
+import StructuredData from '@/components/seo/StructuredData';
+import { absoluteUrl } from '@/lib/env';
 
 type WorkPageProps = {
   params: Promise<{
@@ -28,6 +42,29 @@ export async function generateMetadata({ params }: WorkPageProps): Promise<Metad
   return {
     title: `${project.title} - Nikhil A Mathew`,
     description: project.summary,
+    alternates: {
+      canonical: `/work/${project.slug}`,
+    },
+    openGraph: {
+      title: `${project.title} - Nikhil A Mathew`,
+      description: project.summary,
+      images: project.cover?.src
+        ? [
+            {
+              url: project.cover.src,
+              width: project.cover.width,
+              height: project.cover.height,
+              alt: project.cover.alt,
+            },
+          ]
+        : undefined,
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: `${project.title} - Nikhil A Mathew`,
+      description: project.summary,
+      images: project.cover?.src ? [project.cover.src] : undefined,
+    },
   };
 }
 
@@ -36,48 +73,41 @@ export default async function WorkPage({ params }: WorkPageProps) {
   const project = getProjectBySlug(slug);
 
   if (!project) notFound();
+  const { previous, next } = getAdjacentProjects(project);
 
   return (
-    <main>
-      <GridShell id="project" className="min-h-[70vh] border-t-0">
-        <div className="col-span-4 md:col-span-8 lg:col-span-4">
-          <SectionLabel index={project.index}>Case study</SectionLabel>
-          <h1 className="heading-section mt-6">{project.title}</h1>
-          <p className="metadata mt-6 text-muted">
-            {project.period} / {project.category}
-          </p>
-        </div>
-        <div className="col-span-4 md:col-span-8 lg:col-span-7 lg:col-start-6">
-          <p className="body-large">{project.introduction}</p>
-          <section className="mt-12 border-t border-line pt-6">
-            <h2 className="heading-card">Problem</h2>
-            <p className="body mt-4 text-muted">{project.problem}</p>
-          </section>
-          <section className="mt-10 border-t border-line pt-6">
-            <h2 className="heading-card">Architecture</h2>
-            <ul className="body mt-4 list-inside list-disc text-muted">
-              {project.architecture.map((item) => (
-                <li key={item}>{item}</li>
-              ))}
-            </ul>
-          </section>
-          <section className="mt-10 border-t border-line pt-6">
-            <h2 className="heading-card">Security</h2>
-            <ul className="body mt-4 list-inside list-disc text-muted">
-              {project.security.map((item) => (
-                <li key={item}>{item}</li>
-              ))}
-            </ul>
-          </section>
-          <section className="mt-10 border-t border-line pt-6">
-            <h2 className="heading-card">Technologies</h2>
-            <p className="body mt-4 text-muted">{project.technologies.join(' / ')}</p>
-          </section>
-          <ArrowLink href="/archive" className="mt-12">
-            Back to archive
-          </ArrowLink>
-        </div>
-      </GridShell>
+    <main id="main-content" data-motion-theme={project.motionTheme ?? 'system'}>
+      <StructuredData
+        data={{
+          '@context': 'https://schema.org',
+          '@type': 'CreativeWork',
+          name: project.title,
+          headline: project.editorialTitle ?? project.title,
+          description: project.summary,
+          url: absoluteUrl(`/work/${project.slug}`),
+          author: {
+            '@type': 'Person',
+            name: 'Nikhil A Mathew',
+          },
+          keywords: project.technologies.join(', '),
+          image: project.cover?.src ? absoluteUrl(project.cover.src) : undefined,
+        }}
+      />
+      <ProjectHero project={project} />
+      <ProjectOverview project={project} />
+      <ProjectNarrative project={project} />
+      <ProjectContext project={project} />
+      <ProjectProblem project={project} />
+      <ProjectResponsibilities project={project} />
+      <ProjectArchitecture project={project} />
+      <ProjectWorkflow project={project} />
+      <ProjectDecisions project={project} />
+      <ProjectSecurity project={project} />
+      <ProjectReliability project={project} />
+      <ProjectTechnologyIndex project={project} />
+      <ProjectOutcomes project={project} />
+      <ProjectGallery project={project} />
+      <ProjectNavigation previous={previous} next={next} />
     </main>
   );
 }

@@ -17,7 +17,7 @@ export default function GridShell({
   gridClassName,
 }: GridShellProps) {
   return (
-    <Component id={id} className={cn('page-container section-boundary section-space', className)}>
+    <Component id={id} className={cn('page-container section-space', className)}>
       <div className={cn('grid-container', gridClassName)}>{children}</div>
     </Component>
   );

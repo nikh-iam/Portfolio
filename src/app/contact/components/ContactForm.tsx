@@ -3,7 +3,7 @@
 import React, { useState } from 'react';
 
 export default function ContactForm() {
-  const [formData, setFormData] = useState({ name: '', email: '', message: '' });
+  const [formData, setFormData] = useState({ name: '', email: '', message: '', website: '' });
   const [submitted, setSubmitted] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -26,10 +26,10 @@ export default function ContactForm() {
       });
 
       const result = await response.json();
-      if (!response.ok) throw new Error(result.error || 'Failed to send message');
+      if (!response.ok) throw new Error(result.message || 'Failed to send message');
 
       setSubmitted(true);
-      setFormData({ name: '', email: '', message: '' });
+      setFormData({ name: '', email: '', message: '', website: '' });
       window.setTimeout(() => setSubmitted(false), 4000);
     } catch (err) {
       const errorMessage = err instanceof Error ? err.message : 'Failed to send message';
@@ -40,7 +40,19 @@ export default function ContactForm() {
   };
 
   return (
-    <form onSubmit={handleSubmit} className="flex flex-col gap-4">
+    <form onSubmit={handleSubmit} className="flex flex-col gap-5">
+      <div className="hidden" aria-hidden="true">
+        <label htmlFor="website">Website</label>
+        <input
+          id="website"
+          type="text"
+          name="website"
+          value={formData.website}
+          onChange={handleChange}
+          autoComplete="off"
+          tabIndex={-1}
+        />
+      </div>
       <div>
         <label className="metadata mb-2 block text-muted" htmlFor="name">
           Name
@@ -53,8 +65,9 @@ export default function ContactForm() {
           onChange={handleChange}
           onFocus={() => setFocused('name')}
           onBlur={() => setFocused(null)}
-          className="w-full border border-line bg-background px-4 py-3 text-foreground outline-none transition-colors focus:border-signal"
+          className="min-h-12 w-full border border-line bg-background px-4 py-3 text-foreground outline-none transition-colors focus:border-signal"
           required
+          maxLength={80}
           autoComplete="name"
           data-focused={focused === 'name'}
         />
@@ -72,8 +85,9 @@ export default function ContactForm() {
           onChange={handleChange}
           onFocus={() => setFocused('email')}
           onBlur={() => setFocused(null)}
-          className="w-full border border-line bg-background px-4 py-3 text-foreground outline-none transition-colors focus:border-signal"
+          className="min-h-12 w-full border border-line bg-background px-4 py-3 text-foreground outline-none transition-colors focus:border-signal"
           required
+          maxLength={254}
           autoComplete="email"
           data-focused={focused === 'email'}
         />
@@ -93,23 +107,32 @@ export default function ContactForm() {
           className="w-full resize-none border border-line bg-background px-4 py-3 text-foreground outline-none transition-colors focus:border-signal"
           rows={5}
           required
+          minLength={10}
+          maxLength={3000}
+          autoComplete="off"
+          aria-describedby="contact-status"
           data-focused={focused === 'message'}
         />
       </div>
 
       <button
         type="submit"
-        className="metadata border border-signal bg-signal px-4 py-3 text-background transition-colors hover:bg-foreground disabled:cursor-not-allowed disabled:opacity-70"
+        className="metadata mt-2 border border-signal bg-signal px-4 py-3 text-background transition-colors hover:bg-foreground disabled:cursor-not-allowed disabled:opacity-70"
         disabled={loading || submitted}
+        data-cursor="submit"
       >
-        {loading ? 'Sending...' : submitted ? "Thanks! I'll get back to you soon." : 'Send Message'}
+        {loading ? 'SENDING' : submitted ? 'MESSAGE SENT' : 'SEND MESSAGE'}
       </button>
 
-      {error && (
-        <p className="metadata text-signal" role="alert">
-          Error: {error}
-        </p>
-      )}
+      <div id="contact-status" className="min-h-5" aria-live="polite">
+        {error ? (
+          <p className="metadata text-signal" role="alert">
+            COULD NOT SEND - TRY AGAIN
+          </p>
+        ) : submitted ? (
+          <p className="metadata text-signal">MESSAGE SENT</p>
+        ) : null}
+      </div>
     </form>
   );
 }

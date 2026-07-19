@@ -3,7 +3,8 @@
   --surface: #111111;
   --surface-raised: #171717;
   --foreground: #f1f0ec;
-  --muted: #8d8d88;
+  --muted: #9a9994;
+  --muted-subtle: #6f6e69;
 
   --line: rgba(241, 240, 236, 0.14);
   --line-strong: rgba(241, 240, 236, 0.32);
@@ -12,7 +13,16 @@
   --signal-soft: rgba(255, 59, 31, 0.14);
 
   --page-padding: clamp(1rem, 3vw, 4rem);
-  --section-spacing: clamp(6rem, 12vw, 12rem);
+  --section-spacing: clamp(3.5rem, 8vw, 7rem);
+  --space-section-lg: clamp(6rem, 9vw, 9rem);
+  --space-section-md: clamp(4.5rem, 7vw, 7rem);
+  --space-section-sm: clamp(3.5rem, 5vw, 5rem);
+  --space-content-lg: clamp(2.5rem, 4vw, 4.5rem);
+  --space-content-md: clamp(1.75rem, 3vw, 3rem);
+  --section-space-desktop: var(--space-section-lg);
+  --section-space-compact: var(--space-section-md);
+  --section-space-mobile: var(--space-section-sm);
+  --header-height: 3.5rem;
 
   --radius-small: 0.25rem;
   --radius-medium: 0.75rem;
@@ -94,4 +104,29 @@ svg {
 :focus-visible {
   outline: 2px solid var(--signal);
   outline-offset: 4px;
+}
+
+.skip-link {
+  position: fixed;
+  left: var(--page-padding);
+  top: 0.75rem;
+  z-index: 100;
+  transform: translateY(-150%);
+  border: 1px solid var(--signal);
+  background: var(--signal);
+  color: var(--background);
+  padding: 0.75rem 1rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transition: transform var(--duration-fast) var(--ease-out-expo);
+}
+
+.skip-link:focus-visible {
+  transform: translateY(0);
+}
+
+section[id] {
+  scroll-margin-top: calc(var(--header-height) + 1.25rem);
 }

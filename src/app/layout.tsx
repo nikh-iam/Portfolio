@@ -4,6 +4,10 @@ import { Geist, Geist_Mono } from 'next/font/google';
 import '../styles/tailwind.css';
 import SiteHeader from '@/components/layout/SiteHeader';
 import SiteFooter from '@/components/layout/SiteFooter';
+import SiteGrain from '@/components/layout/SiteGrain';
+import ExperienceLayer from '@/components/experience/ExperienceLayer';
+import { SmoothScrollProvider } from '@/components/providers/SmoothScrollProvider';
+import { getSiteUrl } from '@/lib/env';
 
 const geistSans = Geist({
   subsets: ['latin'],
@@ -23,7 +27,7 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000'),
+  metadataBase: new URL(getSiteUrl()),
   title: 'Nikhil A Mathew - Systems Software Engineer',
   description:
     'Portfolio of Nikhil A Mathew, focused on scalable backend systems, realtime workflows, cloud-native infrastructure, AI workflows, and immersive product interfaces.',
@@ -36,12 +40,19 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return (
     <html lang="en" className={`${geistSans.variable} ${geistMono.variable}`}>
       <body>
-        <div className="site-shell">
-          <div className="structural-grid" aria-hidden="true" />
-          <SiteHeader />
-          {children}
-          <SiteFooter />
-        </div>
+        <a className="skip-link" href="#main-content">
+          Skip to content
+        </a>
+        <SmoothScrollProvider>
+          <div className="site-shell">
+            <div className="structural-grid" aria-hidden="true" />
+            <SiteHeader />
+            {children}
+            <SiteFooter />
+            <SiteGrain />
+            <ExperienceLayer />
+          </div>
+        </SmoothScrollProvider>
       </body>
     </html>
   );

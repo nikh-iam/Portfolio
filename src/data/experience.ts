@@ -4,7 +4,7 @@ export const experience: ExperienceEntry[] = [
   {
     company: 'Triassic Solution Pvt Ltd',
     role: 'Software Engineer',
-    location: 'Trivandrum, India',
+    location: 'Kerala, India',
     period: '2025 - Present',
     isPresent: true,
     summary:
@@ -13,7 +13,7 @@ export const experience: ExperienceEntry[] = [
   {
     company: 'Triassic Solution Pvt Ltd',
     role: 'Engineer Trainee',
-    location: 'Trivandrum, India',
+    location: 'Kerala, India',
     period: '2024 - 2025',
     summary:
       'Developed production foundations across React, Angular, Java, and SQL while strengthening backend logic, OOP design, database workflows, and structured debugging habits.',
