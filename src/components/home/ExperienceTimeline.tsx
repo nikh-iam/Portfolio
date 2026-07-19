@@ -24,7 +24,7 @@ export default function ExperienceTimeline() {
             <SignalHeadline
               id="experience"
               visibleLines={['Work shaped by', 'production', 'systems.']}
-              alternateLines={['Lessons shaped by', 'real', 'failures.']}
+              alternateLines={['Brain shaped by', 'production system', 'trauma.']}
               className="heading-section experience-signal"
               radius={210}
             />

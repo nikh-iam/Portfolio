@@ -1,3 +1,4 @@
+import SignalHeadline from '@/components/experience/SignalHeadline';
 import { profile } from '@/data/profile';
 
 export default function SiteFooter() {
@@ -37,8 +38,15 @@ export default function SiteFooter() {
           </div>
         </div>
 
-        <div className="col-span-4 md:col-span-2 md:col-start-7">
-          <p className="metadata mt-2 text-muted">Designed on a fluid-grid</p>
+        <div className="col-span-4 md:col-span-3 md:col-start-7">
+          <SignalHeadline
+            id="footer-design"
+            as="p"
+            visibleLines={['Designed on', 'a fluid-grid.']}
+            alternateLines={['Designed on', 'quick style-sheet', 'hacks.']}
+            className="footer-signal metadata text-muted"
+            radius={150}
+          />
         </div>
 
         <p className="metadata col-span-4 text-muted md:col-span-2 md:col-start-11 md:text-right">

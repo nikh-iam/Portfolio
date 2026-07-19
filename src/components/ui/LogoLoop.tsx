@@ -11,17 +11,6 @@ import {
 } from 'react';
 import { cn } from '@/lib/utils';
 
-declare global {
-  interface Window {
-    __portfolioChecks?: {
-      logoLoopTicks?: number;
-      logoLoopStarts?: number;
-      logoLoopStops?: number;
-      lenisInstances?: number;
-    };
-  }
-}
-
 export type LogoNodeItem = {
   node: ReactNode;
   title: string;
@@ -175,8 +164,6 @@ function LogoLoop({
       if (frameRef.current !== null) window.cancelAnimationFrame(frameRef.current);
       frameRef.current = null;
       lastTimeRef.current = 0;
-      window.__portfolioChecks = window.__portfolioChecks ?? {};
-      window.__portfolioChecks.logoLoopStops = (window.__portfolioChecks.logoLoopStops ?? 0) + 1;
     };
 
     const shouldRun = () =>
@@ -195,8 +182,6 @@ function LogoLoop({
       if (!lastTimeRef.current) lastTimeRef.current = time;
       const delta = (time - lastTimeRef.current) / 1000;
       lastTimeRef.current = time;
-      window.__portfolioChecks = window.__portfolioChecks ?? {};
-      window.__portfolioChecks.logoLoopTicks = (window.__portfolioChecks.logoLoopTicks ?? 0) + 1;
 
       const currentSpeed = hoverRef.current ? hoverSpeed : speed;
       const size = sequenceSizeRef.current;
@@ -214,8 +199,6 @@ function LogoLoop({
 
     const start = () => {
       if (frameRef.current !== null || !shouldRun()) return;
-      window.__portfolioChecks = window.__portfolioChecks ?? {};
-      window.__portfolioChecks.logoLoopStarts = (window.__portfolioChecks.logoLoopStarts ?? 0) + 1;
       frameRef.current = window.requestAnimationFrame(tick);
     };
 

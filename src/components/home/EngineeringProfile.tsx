@@ -32,10 +32,10 @@ export default function EngineeringProfile() {
               'and intelligent systems.',
             ]}
             alternateLines={[
-              'Local success is',
-              'only one test.',
-              'Production has',
-              'different questions.',
+              'I design systems that',
+              'move data securely because',
+              'HIPAA lawyers are terrifying',
+              'and I look bad in orange.',
             ]}
             className="heading-section profile-signal"
             lineClassName="profile-signal__line"

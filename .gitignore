@@ -8,6 +8,7 @@ out/
 
 # Production build
 build/
+dist/
 
 # Logs
 *.log
@@ -29,6 +30,8 @@ Thumbs.db
 # Optional: if using testing tools
 coverage/
 jest-test-results.json
+playwright-report/
+test-results/
 
 # Environment files
 .env
@@ -41,9 +44,22 @@ jest-test-results.json
 
 # Optional: if using TurboRepo or monorepo
 turbo/
+.turbo/
 
 # Local headless browser screenshot profiles
 .chrome-shot-profile*/
 .edge-shot-profile*/
 .chrome-cdp-profile*/
 .tmp-phase*-chrome/
+browser-profile/
+chrome-profile/
+
+# Generated validation evidence
+docs/screenshots/
+docs/videos/
+
+# Temporary files
+*.tmp
+*.temp
+*.bak
+*.swp

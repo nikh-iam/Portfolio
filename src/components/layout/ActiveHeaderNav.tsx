@@ -15,7 +15,7 @@ export default function ActiveHeaderNav() {
 
   return (
     <nav className="hidden md:block" aria-label="Primary navigation">
-      <ul className="flex items-center gap-6">
+      <ul className="site-nav-list">
         {links.map((link) => {
           const active = activeId === link.id;
 

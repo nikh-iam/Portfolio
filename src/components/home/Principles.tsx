@@ -11,13 +11,13 @@ export default function Principles() {
       </div>
       <div className="col-span-4 md:col-span-8 lg:col-span-9">
         <Reveal>
-          <div className="border-y border-line py-8 md:py-10 lg:py-12">
+          <div className="py-8 md:py-10 lg:py-12">
             <p className="numeric-index text-signal">01</p>
             <div className="mt-8">
               <SignalHeadline
                 id="principles"
                 visibleLines={['Systems should', 'fail predictably.']}
-                alternateLines={['Chaos should', 'stay off-call.']}
+                alternateLines={['Systems should fail', 'right after my', 'shift ends.']}
                 className="display-lg max-w-[13ch] uppercase"
                 radius={230}
               />

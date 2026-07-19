@@ -102,13 +102,6 @@ function toLogoItems(items: TechnologyItem[], direction: 'left' | 'right'): Logo
 
 export default function EngineeringSkillsArchiveClient() {
   const [firstBand, secondBand, thirdBand] = flattenSkills();
-  const allSkills = skillGroups.flatMap((group) =>
-    group.skills.map((skill) => ({
-      group,
-      skill,
-      label: skillDisplayLabels[skill.id] ?? skill.name.toUpperCase(),
-    }))
-  );
 
   return (
     <div className="technology-archive">
@@ -164,12 +157,6 @@ export default function EngineeringSkillsArchiveClient() {
               ))}
             </ul>
           </section>
-        ))}
-      </div>
-
-      <div className="technology-archive__index" aria-hidden="true">
-        {allSkills.map(({ skill, label }) => (
-          <span key={skill.id}>{label}</span>
         ))}
       </div>
     </div>

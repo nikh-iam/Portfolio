@@ -4,24 +4,11 @@ import { ReactLenis, useLenis } from 'lenis/react';
 import { useEffect, useState, type ReactNode } from 'react';
 import { useMotionMode } from '@/hooks/useMotionMode';
 
-declare global {
-  interface Window {
-    __portfolioChecks?: {
-      logoLoopTicks?: number;
-      logoLoopStarts?: number;
-      logoLoopStops?: number;
-      lenisInstances?: number;
-    };
-  }
-}
-
 function LenisRuntimeMarker() {
   const lenis = useLenis();
 
   useEffect(() => {
     if (!lenis) return undefined;
-    window.__portfolioChecks = window.__portfolioChecks ?? {};
-    window.__portfolioChecks.lenisInstances = 1;
     document.documentElement.dataset.lenisState = 'active';
     lenis.start();
 
