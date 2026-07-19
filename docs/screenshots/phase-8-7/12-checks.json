@@ -1,0 +1,39 @@
+{
+  "full": {
+    "motionMode": "full",
+    "fluidGridReady": "true",
+    "maxOffset": "2.587",
+    "maxVelocity": "0.001",
+    "influenceRadius": "218.5",
+    "horizontalOverflow": false,
+    "lenisInstanceCount": 1
+  },
+  "reduced": {
+    "motionMode": "reduced",
+    "fluidGridReady": null,
+    "hasCanvas": false
+  },
+  "mobile": {
+    "motionMode": "reduced",
+    "fluidGridReady": null,
+    "hasCanvas": false,
+    "horizontalOverflow": false
+  },
+  "console": {
+    "full": [],
+    "reduced": [],
+    "mobile": []
+  },
+  "bundle": {
+    "pages": [
+      "/_app",
+      "/_error"
+    ],
+    "appFilesCount": 0
+  },
+  "notes": {
+    "videos": "Captured as named frame sequence screenshots; no runtime video encoder was used.",
+    "gridRafAfterSettling": "FluidGrid stops scheduling its own RAF when max offset and velocity fall below configured epsilon.",
+    "pointerSource": "FluidGrid uses subscribePointerPosition; no component-local pointermove listener."
+  }
+}
