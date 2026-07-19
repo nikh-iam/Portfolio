@@ -17,28 +17,28 @@ const systemAreasByRole: Record<string, string[]> = {
 export default function ExperienceTimeline() {
   return (
     <GridShell id="experience" gridClassName="gap-y-9 md:gap-y-10">
-      <div className="col-span-4 md:col-span-8 lg:col-span-4">
+      <div className="col-span-4 md:col-span-8 lg:col-span-5">
         <Reveal>
           <SectionLabel index="05">Experience</SectionLabel>
           <div className="mt-5">
             <SignalHeadline
               id="experience"
-              visibleLines={['Work shaped by', 'production', 'systems.']}
-              alternateLines={['Brain shaped by', 'production system', 'trauma.']}
+              visibleLines={['Work shaped', 'by production', 'systems.']}
+              alternateLines={['Brain shaped', 'by production system', 'trauma.']}
               className="heading-section experience-signal"
               radius={210}
             />
           </div>
         </Reveal>
       </div>
-      <div className="col-span-4 md:col-span-8 lg:col-span-8">
+      <div className="col-span-4 md:col-span-8 lg:col-span-6">
         <div>
           {experience.map((entry, index) => (
             <Reveal
               as="article"
               key={`${entry.company}-${entry.role}`}
               delay={index * 0.08}
-              className="group grid gap-5 py-4 transition-colors duration-300 md:grid-cols-8"
+              className="group grid gap-2 py-2 transition-colors duration-300 md:grid-cols-8"
             >
               <div className="md:col-span-2">
                 <p className={entry.isPresent ? 'numeric-index' : 'metadata text-muted'}>

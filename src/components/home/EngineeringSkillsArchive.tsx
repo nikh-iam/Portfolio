@@ -14,7 +14,7 @@ export default function EngineeringSkillsArchive() {
             <SignalHeadline
               id="skills"
               visibleLines={['Tools for', 'building', 'production', 'systems.']}
-              alternateLines={['Tools for', 'fixing production', 'at', '3 AM.']}
+              alternateLines={['Tools for', 'fixing production', 'at 3 AM.']}
               className="heading-section max-w-[10ch]"
               radius={210}
             />
@@ -23,7 +23,7 @@ export default function EngineeringSkillsArchive() {
       </div>
       <div className="col-span-4 md:col-span-8 lg:col-span-8 lg:col-start-5">
         <Reveal delay={0.08}>
-          <p className="body-large max-w-[52ch] text-muted">
+          <p className="body-large max-w-[70ch] text-muted">
             Technologies used across backend platforms, healthcare workflows, cloud infrastructure,
             security and applied computer vision.
           </p>

@@ -51,7 +51,7 @@ export default function Hero() {
         </HeroReveal>
       </div>
 
-      <div className="col-span-4 md:col-span-5 md:col-start-4 lg:col-span-4 lg:col-start-7">
+      {/* <div className="col-span-4 md:col-span-5 md:col-start-4 lg:col-span-4 lg:col-start-7">
         <HeroReveal delay={0.18}>
           <p className="body-large max-w-[42ch] text-muted">
             Software engineer building secure backend platforms, medical-imaging workflows, cloud
@@ -66,7 +66,7 @@ export default function Hero() {
             </a>
           </div>
         </HeroReveal>
-      </div>
+      </div> */}
     </GridShell>
   );
 }

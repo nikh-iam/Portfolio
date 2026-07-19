@@ -17,7 +17,7 @@ export default function ContactSection() {
             <SignalHeadline
               id="contact"
               visibleLines={["Let's build", 'a system', 'that lasts.']}
-              alternateLines={["Let's build", 'a system that lasts', 'until Friday.']}
+              alternateLines={["Let's build a system that", 'lasts until Friday.']}
               className="display-lg"
               radius={210}
             />

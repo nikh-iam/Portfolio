@@ -20,7 +20,7 @@ export default function EngineeringProfile() {
 
   return (
     <GridShell id="profile" gridClassName="gap-y-9 md:gap-y-10">
-      <div className="col-span-4 md:col-span-8 lg:col-span-8">
+      <div className="col-span-5 md:col-span-8 lg:col-span-9">
         <SectionLabel index="03">Engineering profile</SectionLabel>
         <div className="mt-5">
           <SignalHeadline
@@ -32,8 +32,8 @@ export default function EngineeringProfile() {
               'and intelligent systems.',
             ]}
             alternateLines={[
-              'I design systems that',
-              'move data securely because',
+              'I design systems that move',
+              'data securely because',
               'HIPAA lawyers are terrifying',
               'and I look bad in orange.',
             ]}
