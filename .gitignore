@@ -3,6 +3,7 @@ node_modules/
 
 # Next.js build output
 .next/
+.next.*/
 out/
 
 # Production build
@@ -45,3 +46,4 @@ turbo/
 .chrome-shot-profile*/
 .edge-shot-profile*/
 .chrome-cdp-profile*/
+.tmp-phase*-chrome/
