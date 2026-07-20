@@ -35,6 +35,9 @@ export default function SignalHeadline({
           '--mask-x': '-1000px',
           '--mask-y': '-1000px',
           '--mask-radius': '0px',
+          '--lens-width': '11px',
+          '--lens-height': '11px',
+          '--lens-rotation': '0deg',
           '--mask-target-radius': `${radius}px`,
           '--mask-overscan': '260px',
         } as CSSProperties

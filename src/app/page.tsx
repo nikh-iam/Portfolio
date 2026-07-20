@@ -1,6 +1,6 @@
 import React from 'react';
 import type { Metadata } from 'next';
-import Hero from '@/components/home/Hero';
+import HeroScene from '@/components/home/HeroScene';
 import SelectedWork from '@/components/home/SelectedWork';
 import EngineeringProfile from '@/components/home/EngineeringProfile';
 import EngineeringSkillsArchive from '@/components/home/EngineeringSkillsArchive';
@@ -72,7 +72,7 @@ export default function HomePage() {
           ],
         }}
       />
-      <Hero />
+      <HeroScene />
       <SelectedWork />
       <EngineeringProfile />
       <EngineeringSkillsArchive />

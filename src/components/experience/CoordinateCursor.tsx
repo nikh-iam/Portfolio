@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef } from 'react';
 import { usePointerPosition, type PointerPoint } from '@/hooks/usePointerPosition';
+import { getLensShape, type CursorVelocity } from '@/lib/cursorMath';
 import { motionThemes, type MotionMode } from '@/lib/gridAnomaly';
 
 type CoordinateCursorProps = {
@@ -35,6 +36,22 @@ const cursorConfig: Record<CursorKind, { radius: number; label: string }> = {
   submit: { radius: 36, label: 'SEND' },
   input: { radius: 9, label: '' },
 };
+
+function clamp(value: number, min: number, max: number) {
+  return Math.min(max, Math.max(min, value));
+}
+
+function getLensVisual(radius: number, targetRadius: number, velocity: CursorVelocity) {
+  const progress = clamp((radius - DEFAULT_RADIUS) / (targetRadius - DEFAULT_RADIUS), 0, 1);
+  const shape = getLensShape(velocity);
+  const dotSize = DEFAULT_RADIUS * 2;
+
+  return {
+    width: dotSize + (shape.width - dotSize) * progress,
+    height: dotSize + (shape.height - dotSize) * progress,
+    rotation: shape.rotation * progress,
+  };
+}
 
 function selectionActive() {
   const selection = window.getSelection();
@@ -76,10 +93,28 @@ function setMaskPoint(mask: HTMLElement, x: number, y: number) {
   mask.style.setProperty('--mask-y', `${y - rect.top + MASK_OVERSCAN}px`);
 }
 
+function setMaskVisual(
+  mask: HTMLElement,
+  x: number,
+  y: number,
+  radius: number,
+  velocity: CursorVelocity
+) {
+  const lens = getLensVisual(radius, maskTargetRadius(mask), velocity);
+  setMaskPoint(mask, x, y);
+  mask.style.setProperty('--mask-radius', `${radius}px`);
+  mask.style.setProperty('--lens-width', `${lens.width}px`);
+  mask.style.setProperty('--lens-height', `${lens.height}px`);
+  mask.style.setProperty('--lens-rotation', `${lens.rotation}rad`);
+}
+
 function clearMask(mask: HTMLElement) {
   mask.getAnimations().forEach((animation) => animation.cancel());
   mask.dataset.maskState = 'inactive';
   mask.style.setProperty('--mask-radius', `${DEFAULT_RADIUS}px`);
+  mask.style.setProperty('--lens-width', `${DEFAULT_RADIUS * 2}px`);
+  mask.style.setProperty('--lens-height', `${DEFAULT_RADIUS * 2}px`);
+  mask.style.setProperty('--lens-rotation', '0rad');
   mask.style.setProperty('--mask-x', '-1000px');
   mask.style.setProperty('--mask-y', '-1000px');
 }
@@ -124,6 +159,8 @@ export default function CoordinateCursor({ mode }: CoordinateCursorProps) {
   const frameRef = useRef<number | null>(null);
   const returnFrameRef = useRef<number | null>(null);
   const livePointRef = useRef({ x: -100, y: -100 });
+  const previousPointRef = useRef({ x: -100, y: -100, time: 0 });
+  const velocityRef = useRef<CursorVelocity>({ x: 0, y: 0 });
   const visualPointRef = useRef({ x: -100, y: -100 });
   const activeMaskRef = useRef<HTMLElement | null>(null);
   const phaseRef = useRef<VisualPhase>('cursor');
@@ -190,10 +227,20 @@ export default function CoordinateCursor({ mode }: CoordinateCursorProps) {
       labelNode.textContent = config.label;
     };
 
-    const setOrb = (x: number, y: number, radius: number, opacity: number) => {
+    const setOrb = (
+      x: number,
+      y: number,
+      radius: number,
+      opacity: number,
+      velocity: CursorVelocity = { x: 0, y: 0 },
+      targetRadius = motionThemes.system.maskRadius
+    ) => {
+      const lens = getLensVisual(radius, targetRadius, velocity);
       orb.style.setProperty('--return-orb-x', `${x}px`);
       orb.style.setProperty('--return-orb-y', `${y}px`);
-      orb.style.setProperty('--return-orb-size', `${radius * 2}px`);
+      orb.style.setProperty('--return-orb-width', `${lens.width}px`);
+      orb.style.setProperty('--return-orb-height', `${lens.height}px`);
+      orb.style.setProperty('--return-orb-rotation', `${lens.rotation}rad`);
       orb.style.opacity = String(opacity);
     };
 
@@ -267,10 +314,27 @@ export default function CoordinateCursor({ mode }: CoordinateCursorProps) {
       cancelMaskAnimation();
       radiusRef.current = from;
       setMaskPhase(mask, phase);
-      mask.style.setProperty('--mask-radius', `${from}px`);
+      const velocity = velocityRef.current;
+      const targetRadius = maskTargetRadius(mask);
+      const fromLens = getLensVisual(from, targetRadius, velocity);
+      const toLens = getLensVisual(to, targetRadius, velocity);
+      setMaskVisual(mask, visualPointRef.current.x, visualPointRef.current.y, from, velocity);
 
       const animation = mask.animate(
-        [{ '--mask-radius': `${from}px` }, { '--mask-radius': `${to}px` }] as Keyframe[],
+        [
+          {
+            '--mask-radius': `${from}px`,
+            '--lens-width': `${fromLens.width}px`,
+            '--lens-height': `${fromLens.height}px`,
+            '--lens-rotation': `${fromLens.rotation}rad`,
+          },
+          {
+            '--mask-radius': `${to}px`,
+            '--lens-width': `${toLens.width}px`,
+            '--lens-height': `${toLens.height}px`,
+            '--lens-rotation': `${toLens.rotation}rad`,
+          },
+        ] as Keyframe[],
         { duration, easing, fill: 'forwards' }
       );
       maskAnimationRef.current = animation;
@@ -280,7 +344,7 @@ export default function CoordinateCursor({ mode }: CoordinateCursorProps) {
           if (maskAnimationRef.current !== animation) return;
           maskAnimationRef.current = null;
           radiusRef.current = to;
-          mask.style.setProperty('--mask-radius', `${to}px`);
+          setMaskVisual(mask, visualPointRef.current.x, visualPointRef.current.y, to, velocityRef.current);
           writeDebugState();
           onComplete?.();
         })
@@ -297,8 +361,7 @@ export default function CoordinateCursor({ mode }: CoordinateCursorProps) {
       activeMaskRef.current = nextMask;
       radiusRef.current = currentRadius;
       visualPointRef.current = { x, y };
-      setMaskPoint(nextMask, x, y);
-      nextMask.style.setProperty('--mask-radius', `${currentRadius}px`);
+      setMaskVisual(nextMask, x, y, currentRadius, velocityRef.current);
       nextMask.style.setProperty('--mask-reveal-opacity', '1');
       setMaskPhase(nextMask, 'masked');
     };
@@ -331,7 +394,7 @@ export default function CoordinateCursor({ mode }: CoordinateCursorProps) {
       }
 
       activeMaskRef.current = mask;
-      setMaskPoint(mask, x, y);
+      setMaskVisual(mask, x, y, radiusRef.current, velocityRef.current);
 
       if (phaseRef.current === 'returning') {
         const currentRadius = readMaskRadius(mask);
@@ -386,7 +449,8 @@ export default function CoordinateCursor({ mode }: CoordinateCursorProps) {
       const startTime = performance.now();
       radiusRef.current = from;
       setMaskPhase(activeMask, 'returning');
-      setOrb(start.x, start.y, from, 0);
+      const targetRadius = maskTargetRadius(activeMask);
+      setOrb(start.x, start.y, from, 0, velocityRef.current, targetRadius);
 
       const tick = (time: number) => {
         if (activeMaskRef.current !== activeMask || phaseRef.current !== 'returning') {
@@ -407,10 +471,9 @@ export default function CoordinateCursor({ mode }: CoordinateCursorProps) {
 
         visualPointRef.current = { x, y };
         radiusRef.current = radius;
-        setMaskPoint(activeMask, x, y);
-        activeMask.style.setProperty('--mask-radius', `${radius}px`);
+        setMaskVisual(activeMask, x, y, radius, velocityRef.current);
         activeMask.style.setProperty('--mask-reveal-opacity', String(revealOpacity));
-        setOrb(x, y, radius, orbOpacity);
+        setOrb(x, y, radius, orbOpacity, velocityRef.current, targetRadius);
         writeDebugState();
 
         if (progress < 1) {
@@ -421,7 +484,14 @@ export default function CoordinateCursor({ mode }: CoordinateCursorProps) {
         returnFrameRef.current = null;
         visualPointRef.current = { ...livePointRef.current };
         radiusRef.current = DEFAULT_RADIUS;
-        setOrb(livePointRef.current.x, livePointRef.current.y, DEFAULT_RADIUS, 1);
+        setOrb(
+          livePointRef.current.x,
+          livePointRef.current.y,
+          DEFAULT_RADIUS,
+          1,
+          { x: 0, y: 0 },
+          targetRadius
+        );
         finishCollapse(activeMask);
       };
 
@@ -474,6 +544,14 @@ export default function CoordinateCursor({ mode }: CoordinateCursorProps) {
     };
 
     scheduleRef.current = (nextPoint: PointerPoint) => {
+      const now = performance.now();
+      const previous = previousPointRef.current;
+      const elapsed = previous.time > 0 ? Math.max(16, now - previous.time) : 16;
+      velocityRef.current = {
+        x: ((nextPoint.x - previous.x) / elapsed) * 1000,
+        y: ((nextPoint.y - previous.y) / elapsed) * 1000,
+      };
+      previousPointRef.current = { ...nextPoint, time: now };
       livePointRef.current = nextPoint;
       if (phaseRef.current !== 'returning') {
         visualPointRef.current = nextPoint;
@@ -484,7 +562,13 @@ export default function CoordinateCursor({ mode }: CoordinateCursorProps) {
     const refreshLayout = () => {
       refreshMaskBounds();
       if (!activeMaskRef.current) return;
-      setMaskPoint(activeMaskRef.current, visualPointRef.current.x, visualPointRef.current.y);
+      setMaskVisual(
+        activeMaskRef.current,
+        visualPointRef.current.x,
+        visualPointRef.current.y,
+        radiusRef.current,
+        velocityRef.current
+      );
     };
 
     const hide = () => {

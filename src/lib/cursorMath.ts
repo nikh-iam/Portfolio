@@ -5,12 +5,12 @@ export type CursorVelocity = {
 
 export const SIGNAL_LENS = {
   dotRadius: 5.5,
-  minWidth: 240,
+  minWidth: 280,
   maxWidth: 320,
-  minHeight: 130,
+  minHeight: 156,
   maxHeight: 190,
-  velocityStretch: 0.018,
-  rotationFactor: 0.08,
+  velocityStretch: 0.014,
+  rotationFactor: 0.045,
 } as const;
 
 export function clamp(value: number, min: number, max: number) {

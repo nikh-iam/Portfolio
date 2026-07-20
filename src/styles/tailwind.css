@@ -1,6 +1,7 @@
 @import './tokens.css';
 @import './grid.css';
 @import './typography.css';
+@import './home.css';
 @import './motion.css';
 
 @tailwind base;

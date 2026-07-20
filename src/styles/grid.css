@@ -78,12 +78,6 @@
   padding-top: 0.875rem;
 }
 
-.hero-section {
-  min-height: min(82svh, 48rem);
-  padding-top: var(--space-content-md);
-  padding-bottom: var(--space-section-sm);
-}
-
 .skills-section {
   padding-top: var(--space-section-sm);
   padding-bottom: var(--space-section-sm);
@@ -95,10 +89,6 @@
 }
 
 @media (max-width: 767px) {
-  .hero-section {
-    min-height: auto;
-  }
-
   .skills-section {
     padding-top: var(--section-space-mobile);
     padding-bottom: var(--section-space-mobile);

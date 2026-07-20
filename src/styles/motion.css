@@ -60,6 +60,9 @@
   --mask-x: -1000px;
   --mask-y: -1000px;
   --mask-radius: 0px;
+  --lens-width: 11px;
+  --lens-height: 11px;
+  --lens-rotation: 0deg;
   --mask-reveal-opacity: 1;
   --mask-overscan: 260px;
   position: relative;
@@ -111,12 +114,14 @@
   opacity: 0;
   transition: opacity var(--duration-fast) var(--ease-out-expo);
   mask-image: radial-gradient(
-    circle var(--mask-radius) at var(--mask-x) var(--mask-y),
+    ellipse calc(var(--lens-width) / 2) calc(var(--lens-height) / 2) at var(--mask-x)
+      var(--mask-y),
     #000 0 99%,
     transparent 100%
   );
   -webkit-mask-image: radial-gradient(
-    circle var(--mask-radius) at var(--mask-x) var(--mask-y),
+    ellipse calc(var(--lens-width) / 2) calc(var(--lens-height) / 2) at var(--mask-x)
+      var(--mask-y),
     #000 0 99%,
     transparent 100%
   );
@@ -520,18 +525,20 @@
 .mask-return-orb {
   --return-orb-x: -100px;
   --return-orb-y: -100px;
-  --return-orb-size: 11px;
+  --return-orb-width: 11px;
+  --return-orb-height: 11px;
+  --return-orb-rotation: 0deg;
   pointer-events: none;
   position: fixed;
   left: var(--return-orb-x);
   top: var(--return-orb-y);
   z-index: 119;
-  width: var(--return-orb-size);
-  height: var(--return-orb-size);
-  border-radius: 999px;
+  width: var(--return-orb-width);
+  height: var(--return-orb-height);
+  border-radius: 52% 48% 50% 50%;
   background: var(--signal);
   opacity: 0;
-  transform: translate(-50%, -50%);
+  transform: translate(-50%, -50%) rotate(var(--return-orb-rotation));
   will-change: transform, width, height, opacity;
 }
 
