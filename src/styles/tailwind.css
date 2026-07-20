@@ -2,6 +2,7 @@
 @import './grid.css';
 @import './typography.css';
 @import './home.css';
+@import './selected-systems.css';
 @import './motion.css';
 
 @tailwind base;

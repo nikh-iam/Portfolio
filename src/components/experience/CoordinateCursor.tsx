@@ -25,13 +25,14 @@ const hiddenSelector = 'input, textarea, select, [contenteditable="true"]';
 const expandEase = 'cubic-bezier(0.16, 1, 0.3, 1)';
 const returnDuration = 680;
 
-type CursorKind = 'default' | 'text' | 'link' | 'project' | 'next' | 'submit' | 'input';
+type CursorKind = 'default' | 'text' | 'link' | 'project' | 'open' | 'next' | 'submit' | 'input';
 
 const cursorConfig: Record<CursorKind, { radius: number; label: string }> = {
   default: { radius: 5.5, label: '' },
   text: { radius: 5.5, label: '' },
   link: { radius: 23, label: '->' },
-  project: { radius: 36, label: 'VIEW' },
+  project: { radius: 36, label: 'VIEW CASE' },
+  open: { radius: 28, label: 'OPEN' },
   next: { radius: 36, label: 'NEXT' },
   submit: { radius: 36, label: 'SEND' },
   input: { radius: 9, label: '' },
@@ -125,6 +126,7 @@ function normalizeCursorKind(value?: string): CursorKind | undefined {
     normalized === 'text' ||
     normalized === 'link' ||
     normalized === 'project' ||
+    normalized === 'open' ||
     normalized === 'next' ||
     normalized === 'submit' ||
     normalized === 'input'
@@ -132,7 +134,6 @@ function normalizeCursorKind(value?: string): CursorKind | undefined {
     return normalized;
   }
   if (normalized === 'view') return 'project';
-  if (normalized === 'open') return 'link';
   if (normalized === 'send') return 'submit';
   return undefined;
 }

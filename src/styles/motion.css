@@ -576,6 +576,20 @@
   border-radius: 0;
 }
 
+.coordinate-cursor[data-cursor-kind='project'] {
+  width: clamp(110px, 9vw, 150px);
+  height: clamp(54px, 4.6vw, 72px);
+  border-color: var(--signal);
+  border-radius: 0.35rem;
+  background: rgba(8, 8, 8, 0.1);
+  backdrop-filter: blur(6px);
+}
+
+.coordinate-cursor[data-cursor-kind='open'] {
+  border-color: var(--signal);
+  background: var(--signal);
+}
+
 .fluid-grid-canvas {
   pointer-events: none;
   position: fixed;

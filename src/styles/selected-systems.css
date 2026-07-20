@@ -1,0 +1,433 @@
+.selected-systems {
+  padding-top: clamp(5rem, 10vw, 9rem);
+  padding-bottom: clamp(4rem, 8vw, 7rem);
+}
+
+.selected-systems__intro {
+  display: grid;
+  grid-template-columns: repeat(var(--grid-columns), minmax(0, 1fr));
+  gap: var(--grid-gap);
+  align-items: end;
+  padding-bottom: clamp(2rem, 5vw, 4.5rem);
+}
+
+.selected-systems__intro > :first-child {
+  grid-column: 1 / -1;
+}
+
+.selected-systems__intro > :nth-child(2),
+.selected-systems__intro-copy {
+  grid-column: 1 / -1;
+}
+
+.selected-systems__heading {
+  font-size: clamp(3rem, 7vw, 7.5rem);
+  font-weight: 750;
+  letter-spacing: -0.055em;
+  line-height: 0.9;
+}
+
+.selected-systems__intro-copy {
+  display: grid;
+  gap: 1.2rem;
+  max-width: 35rem;
+  color: var(--muted);
+  font-size: clamp(1rem, 1.35vw, 1.2rem);
+  line-height: 1.55;
+}
+
+.selected-systems__scenes {
+  display: grid;
+  gap: clamp(1rem, 2.5vw, 2rem);
+}
+
+.project-scene {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  color: var(--foreground);
+  background: var(--background);
+}
+
+.project-scene--light {
+  color: var(--background);
+  background: #f1f0ec;
+}
+
+.project-scene__inner {
+  display: grid;
+  grid-template-columns: repeat(var(--grid-columns), minmax(0, 1fr));
+  gap: var(--grid-gap);
+  min-height: auto;
+  padding: clamp(1.2rem, 3vw, 3rem);
+}
+
+.project-scene__copy,
+.project-scene__visual-link {
+  grid-column: 1 / -1;
+}
+
+.project-scene__copy {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  align-content: space-between;
+  gap: clamp(1.1rem, 2vw, 1.8rem);
+}
+
+.project-scene__meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.project-scene--light .metadata,
+.project-scene--light .project-scene__details dt,
+.project-scene--light .project-scene__tech,
+.project-scene--light .project-scene__thesis {
+  color: rgba(8, 8, 8, 0.64);
+}
+
+.project-scene--light .numeric-index {
+  color: var(--signal);
+}
+
+.project-scene__title-link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.project-scene__title {
+  max-width: 9.5ch;
+  font-size: clamp(3.1rem, 6.4vw, 7.2rem);
+  font-weight: 760;
+  letter-spacing: -0.058em;
+  line-height: 0.9;
+}
+
+.project-scene__thesis {
+  max-width: 34rem;
+  color: var(--muted);
+  font-size: clamp(1rem, 1.4vw, 1.22rem);
+  line-height: 1.55;
+}
+
+.project-scene__details {
+  display: grid;
+  gap: 0.8rem;
+  margin: 0;
+}
+
+.project-scene__details div {
+  display: grid;
+  grid-template-columns: minmax(5rem, 0.42fr) 1fr;
+  gap: 1rem;
+  padding-top: 0.65rem;
+  border-top: 1px solid currentColor;
+}
+
+.project-scene__details dt,
+.project-scene__details dd,
+.project-scene__tech,
+.project-scene__cta,
+.medical-plate,
+.workflow-strip,
+.threat-field {
+  font-family: var(--font-mono);
+}
+
+.project-scene__details dt,
+.project-scene__details dd {
+  margin: 0;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  line-height: 1.45;
+  text-transform: uppercase;
+}
+
+.project-scene__details dt {
+  color: var(--muted);
+}
+
+.project-scene__tech {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin: 0;
+  padding: 0;
+  color: var(--muted);
+  list-style: none;
+}
+
+.project-scene__tech li {
+  border: 1px solid currentColor;
+  padding: 0.45rem 0.55rem;
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.project-scene__cta {
+  width: fit-content;
+  color: inherit;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  line-height: 1.2;
+  text-decoration: underline;
+  text-decoration-color: var(--signal);
+  text-underline-offset: 0.45rem;
+}
+
+.project-scene__visual-link {
+  position: relative;
+  z-index: 1;
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+
+.project-scene__visual {
+  min-height: clamp(20rem, 46vw, 42rem);
+}
+
+.medical-plate,
+.workflow-strip,
+.threat-field {
+  position: relative;
+  height: 100%;
+  min-height: clamp(20rem, 42vw, 38rem);
+  overflow: hidden;
+}
+
+.medical-plate {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  gap: 1rem;
+  padding: clamp(1rem, 2vw, 1.6rem);
+  background:
+    linear-gradient(to right, rgba(8, 8, 8, 0.12) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(8, 8, 8, 0.08) 1px, transparent 1px),
+    #f1f0ec;
+  background-size:
+    12.5% 100%,
+    100% 16.66%,
+    auto;
+}
+
+.medical-plate__header,
+.medical-plate__footer,
+.workflow-strip__states {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 1rem;
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  line-height: 1.35;
+  text-transform: uppercase;
+}
+
+.medical-plate svg,
+.workflow-strip svg,
+.threat-field svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.medical-plate path,
+.workflow-strip path,
+.threat-field path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 0.34;
+  vector-effect: non-scaling-stroke;
+}
+
+.medical-plate path:first-child,
+.workflow-strip__signal-path,
+.threat-field__alert-path {
+  stroke: var(--signal);
+}
+
+.medical-plate circle,
+.workflow-strip circle,
+.threat-field circle {
+  fill: currentColor;
+}
+
+.medical-plate g:first-of-type circle,
+.workflow-strip g:nth-of-type(3) circle,
+.threat-field g:last-of-type circle {
+  fill: var(--signal);
+}
+
+.medical-plate text,
+.workflow-strip text,
+.threat-field text {
+  fill: currentColor;
+  font-size: 2.2px;
+  letter-spacing: 0.08em;
+  text-anchor: middle;
+}
+
+.workflow-strip,
+.threat-field {
+  background:
+    linear-gradient(to right, rgba(241, 240, 236, 0.1) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(241, 240, 236, 0.07) 1px, transparent 1px);
+  background-size:
+    10% 100%,
+    100% 20%;
+}
+
+.workflow-strip {
+  display: grid;
+  align-items: center;
+  padding: clamp(1rem, 2vw, 2rem);
+}
+
+.workflow-strip__rail {
+  position: absolute;
+  left: 5%;
+  right: 5%;
+  top: 50%;
+  height: 1px;
+  background: var(--line-strong);
+}
+
+.workflow-strip__states {
+  position: absolute;
+  right: clamp(1rem, 2vw, 2rem);
+  bottom: clamp(1rem, 2vw, 2rem);
+  color: var(--muted);
+}
+
+.threat-field {
+  padding: clamp(1rem, 2vw, 2rem);
+}
+
+.threat-field::before {
+  content: '';
+  position: absolute;
+  inset: 14% 8%;
+  border: 1px solid var(--line);
+}
+
+.threat-field__boundary {
+  position: absolute;
+  top: clamp(1rem, 2vw, 2rem);
+  color: var(--muted);
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+}
+
+.threat-field__boundary--client {
+  left: clamp(1rem, 2vw, 2rem);
+}
+
+.threat-field__boundary--backend {
+  right: clamp(1rem, 2vw, 2rem);
+}
+
+@media (min-width: 768px) {
+  .selected-systems__intro > :first-child {
+    grid-column: 1 / 3;
+  }
+
+  .selected-systems__intro > :nth-child(2) {
+    grid-column: 3 / 7;
+  }
+
+  .selected-systems__intro-copy {
+    grid-column: 3 / 8;
+  }
+}
+
+@media (min-width: 1100px) {
+  .selected-systems__intro > :first-child {
+    grid-column: 1 / 3;
+  }
+
+  .selected-systems__intro > :nth-child(2) {
+    grid-column: 4 / 9;
+  }
+
+  .selected-systems__intro-copy {
+    grid-column: 9 / -1;
+  }
+
+  .project-scene__inner {
+    min-height: min(96svh, 58rem);
+    padding: clamp(1.6rem, 3vw, 3.5rem);
+  }
+
+  .project-scene__copy {
+    grid-column: 1 / 5;
+    grid-row: 1;
+  }
+
+  .project-scene__visual-link {
+    grid-column: 6 / -1;
+    grid-row: 1;
+    align-self: stretch;
+  }
+
+  .project-scene--workflow .project-scene__copy {
+    grid-column: 8 / -1;
+    grid-row: 1;
+  }
+
+  .project-scene--workflow .project-scene__visual-link {
+    grid-column: 1 / 8;
+    grid-row: 1;
+  }
+
+  .project-scene--threat .project-scene__copy {
+    grid-column: 1 / 6;
+  }
+
+  .project-scene--threat .project-scene__visual-link {
+    grid-column: 6 / -1;
+  }
+}
+
+@media (max-width: 767px) {
+  .selected-systems {
+    padding-top: clamp(4rem, 16vw, 6rem);
+  }
+
+  .project-scene__inner {
+    padding: 1rem 0;
+  }
+
+  .project-scene--light,
+  .project-scene--dark {
+    background: var(--background);
+    color: var(--foreground);
+  }
+
+  .project-scene--light .metadata,
+  .project-scene--light .project-scene__details dt,
+  .project-scene--light .project-scene__tech,
+  .project-scene--light .project-scene__thesis {
+    color: var(--muted);
+  }
+
+  .project-scene__title {
+    font-size: clamp(2.75rem, 13vw, 4.8rem);
+  }
+
+  .project-scene__visual {
+    min-height: 22rem;
+  }
+
+  .medical-plate,
+  .workflow-strip,
+  .threat-field {
+    min-height: 21rem;
+  }
+}
