@@ -30,13 +30,13 @@
   inset: 0;
   z-index: -1;
   background-image:
-    linear-gradient(to right, var(--line) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(241, 240, 236, 0.045) 1px, transparent 1px);
+    linear-gradient(to right, rgba(241, 240, 236, 0.09) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(241, 240, 236, 0.026) 1px, transparent 1px);
   background-position: var(--page-padding) 0;
   background-size:
     calc((100vw - (var(--page-padding) * 2)) / var(--grid-columns)) 100%,
     100% 8rem;
-  opacity: 0.52;
+  opacity: 0.36;
   transition: opacity var(--duration-fast) var(--ease-out-expo);
 }
 

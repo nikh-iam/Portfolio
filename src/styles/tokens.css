@@ -1,4 +1,11 @@
 :root {
+  --ink: #080808;
+  --paper: #f1f0ea;
+  --muted-dark: #8f8d87;
+  --muted-light: #67655f;
+  --line-dark: rgba(255, 255, 255, 0.12);
+  --line-light: rgba(0, 0, 0, 0.14);
+
   --background: #080808;
   --surface: #111111;
   --surface-raised: #171717;
@@ -9,10 +16,13 @@
   --line: rgba(241, 240, 236, 0.14);
   --line-strong: rgba(241, 240, 236, 0.32);
 
-  --signal: #ff3b1f;
-  --signal-soft: rgba(255, 59, 31, 0.14);
+  --signal: #ff3522;
+  --signal-soft: rgba(255, 53, 34, 0.14);
 
   --page-padding: clamp(1rem, 3vw, 4rem);
+  --scene-space: clamp(5rem, 9vw, 10rem);
+  --content-space: clamp(1.5rem, 3vw, 3.5rem);
+  --gutter: var(--grid-gap);
   --section-spacing: clamp(3.5rem, 8vw, 7rem);
   --space-section-lg: clamp(6rem, 9vw, 9rem);
   --space-section-md: clamp(4.5rem, 7vw, 7rem);
@@ -22,15 +32,21 @@
   --section-space-desktop: var(--space-section-lg);
   --section-space-compact: var(--space-section-md);
   --section-space-mobile: var(--space-section-sm);
-  --header-height: 3.5rem;
+  --header-height: clamp(3.375rem, 4.4vw, 4rem);
 
   --radius-small: 0.25rem;
   --radius-medium: 0.75rem;
 
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-fluid: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
   --duration-fast: 180ms;
   --duration-medium: 500ms;
   --duration-slow: 900ms;
+  --duration-scene: 1000ms;
+
+  --font-display: var(--font-sans);
+  --font-body: var(--font-sans);
 }
 
 *,

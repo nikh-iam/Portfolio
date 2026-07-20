@@ -6,9 +6,9 @@ import { cn } from '@/lib/utils';
 import LocalStatus from './LocalStatus';
 
 const links = [
-  { label: 'Index', href: '/#hero' },
   { label: 'Work', href: '/#work' },
-  { label: 'Profile', href: '/#profile' },
+  { label: 'Practice', href: '/#profile' },
+  { label: 'About', href: '/#experience' },
   { label: 'Contact', href: '/#contact' },
 ];
 

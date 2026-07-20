@@ -5,7 +5,7 @@ import MobileMenu from './MobileMenu';
 
 export default function SiteHeader() {
   return (
-    <header className="fixed inset-x-0 top-0 z-50 h-[var(--header-height)] border-b border-line bg-background">
+    <header className="site-header fixed inset-x-0 top-0 z-50 h-[var(--header-height)]">
       <div className="page-container grid h-full grid-cols-[minmax(0,1fr)_auto] items-center gap-4 md:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)]">
         <Link
           href="/#hero"
@@ -13,7 +13,7 @@ export default function SiteHeader() {
           data-cursor="default"
         >
           <span className="md:hidden">Nikhil</span>
-          <span className="hidden md:inline">Nikhil / Software Engineer</span>
+          <span className="hidden md:inline">Nikhil A Mathew</span>
         </Link>
 
         <ActiveHeaderNav />
