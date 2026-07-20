@@ -1,7 +1,7 @@
 .engineering-practice {
   position: relative;
   overflow: hidden;
-  padding-block: clamp(5.5rem, 10vw, 9rem);
+  padding-block: clamp(5rem, 8vw, 7.5rem);
   background:
     linear-gradient(180deg, rgba(241, 240, 236, 0.98), rgba(222, 219, 207, 0.96)),
     var(--foreground);
@@ -56,9 +56,9 @@
 }
 
 .engineering-practice__title {
-  max-width: 14ch;
+  max-width: 12ch;
   color: var(--background);
-  font-size: clamp(3.15rem, 7vw, 7.5rem);
+  font-size: clamp(3.15rem, 5.4vw, 5.8rem);
   font-weight: 760;
   letter-spacing: -0.06em;
   line-height: 0.88;
@@ -66,8 +66,8 @@
 }
 
 [data-cursor-surface='light'] .signal-headline__paint {
-  background: var(--background);
-  color: var(--foreground);
+  background: #ff8a1f;
+  color: var(--background);
 }
 
 .engineering-practice__client {
@@ -145,69 +145,6 @@
 
 .practice-row[data-active='true'] .practice-row__description {
   color: rgba(8, 8, 8, 0.88);
-}
-
-.practice-visual {
-  grid-column: 1 / -1;
-  align-self: end;
-  min-height: clamp(18rem, 30vw, 28rem);
-  border-top: 1px solid rgba(8, 8, 8, 0.18);
-  padding-top: clamp(1.5rem, 3vw, 2.5rem);
-}
-
-.practice-visual svg {
-  display: block;
-  width: 100%;
-  height: auto;
-  overflow: visible;
-}
-
-.practice-visual__path {
-  fill: none;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  stroke-dasharray: 1;
-}
-
-.practice-visual__path--base {
-  stroke: rgba(8, 8, 8, 0.22);
-  stroke-width: 0.34;
-}
-
-.practice-visual__path--active {
-  stroke: var(--signal);
-  stroke-width: 0.58;
-}
-
-.practice-visual g {
-  color: rgba(8, 8, 8, 0.45);
-  transition: color var(--duration-fast) var(--ease-out-expo);
-}
-
-.practice-visual g[data-active='true'] {
-  color: var(--signal);
-}
-
-.practice-visual circle {
-  fill: currentColor;
-}
-
-.practice-visual text {
-  fill: currentColor;
-  font-family: var(--font-mono);
-  font-size: 2.1px;
-  font-weight: 800;
-  letter-spacing: 0.08em;
-  text-anchor: middle;
-}
-
-.practice-visual__readout {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 0.75rem;
-  margin-top: 1rem;
-  color: rgba(8, 8, 8, 0.62);
 }
 
 .technical-territory {
@@ -396,14 +333,12 @@
 }
 
 @media (min-width: 768px) {
-  .engineering-practice__rows {
+  .engineering-practice__headline {
     grid-column: 1 / 5;
   }
 
-  .practice-visual {
+  .engineering-practice__rows {
     grid-column: 5 / -1;
-    border-top: 0;
-    padding-top: 0;
   }
 
   .territory-band {
@@ -428,18 +363,13 @@
   }
 
   .engineering-practice__headline {
-    grid-column: 1 / 8;
+    grid-column: 1 / 7;
   }
 
   .engineering-practice__rows {
     grid-column: 8 / -1;
     grid-row: 2;
-    margin-top: 0.3rem;
-  }
-
-  .practice-visual {
-    grid-column: 1 / 9;
-    margin-top: clamp(2rem, 4vw, 4rem);
+    margin-top: 0.2rem;
   }
 
   .technical-territory__intro {
@@ -467,19 +397,175 @@
     grid-template-columns: 2.5rem minmax(0, 1fr);
   }
 
-  .practice-visual {
-    min-height: 0;
-  }
-
-  .practice-visual svg {
-    display: none;
-  }
-
   .territory-band:nth-child(even) {
     padding-left: 0;
   }
 
   .territory-band__projects {
     grid-column: 2;
+  }
+}
+
+.contact-section {
+  min-height: auto;
+  display: block;
+  padding-top: clamp(7rem, 12vw, 10rem);
+  padding-bottom: clamp(5rem, 9vw, 8rem);
+}
+
+.contact-section__grid {
+  align-items: start;
+  gap: 0;
+}
+
+.contact-section__content {
+  grid-column: 1 / -1;
+  display: grid;
+  justify-items: stretch;
+  text-align: left;
+}
+
+.contact-section__label {
+  display: flex;
+  justify-content: flex-start;
+}
+
+.contact-section .signal-headline__line {
+  margin-inline: 0;
+}
+
+.contact-section__headline {
+  max-width: 13ch;
+  color: var(--foreground);
+  font-size: clamp(2.4rem, 9vw, 7rem);
+  font-weight: 900;
+  letter-spacing: -0.05em;
+  line-height: 0.96;
+  text-transform: uppercase;
+}
+
+.contact-section__sub {
+  max-width: 44ch;
+  margin-top: 1.4rem;
+  color: var(--muted);
+  font-size: 1.05rem;
+  line-height: 1.55;
+}
+
+.contact-section__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  margin-top: clamp(3rem, 5vw, 4rem);
+  padding-top: 2rem;
+  border-top: 1px solid var(--line);
+}
+
+.contact-email-copy {
+  margin-top: 0;
+}
+
+.contact-email-copy__button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--foreground);
+  padding: 0;
+  transition:
+    color var(--duration-fast) var(--ease-out-expo);
+}
+
+.contact-email-copy__button:hover,
+.contact-email-copy__button:focus-visible {
+  color: var(--signal);
+  outline: 0;
+}
+
+.contact-email-copy__button:focus-visible {
+  box-shadow: 0 0 0 2px var(--signal);
+}
+
+.contact-email-copy__address {
+  font-family: var(--font-mono);
+  font-size: clamp(1.1rem, 2.6vw, 1.5rem);
+  letter-spacing: 0;
+  line-height: 1.2;
+  text-transform: none;
+}
+
+.contact-email-copy__hint {
+  border: 1px solid var(--line);
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  line-height: 1.2;
+  padding: 0.38rem 0.62rem;
+  text-transform: uppercase;
+  transition:
+    border-color var(--duration-fast) var(--ease-out-expo),
+    color var(--duration-fast) var(--ease-out-expo);
+}
+
+.contact-email-copy__button:hover .contact-email-copy__hint,
+.contact-email-copy__button:focus-visible .contact-email-copy__hint {
+  border-color: var(--signal);
+  color: var(--signal);
+}
+
+.contact-section__socials {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.35rem;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.contact-section__socials a {
+  color: var(--muted);
+  padding-bottom: 0.15rem;
+  border-bottom: 1px solid transparent;
+  text-decoration: none;
+  transition:
+    border-color var(--duration-fast) var(--ease-out-expo),
+    color var(--duration-fast) var(--ease-out-expo);
+}
+
+.contact-section__socials a:hover,
+.contact-section__socials a:focus-visible {
+  border-color: var(--signal);
+  color: var(--signal);
+  outline: 0;
+}
+
+@media (max-width: 767px) {
+  .contact-section {
+    padding-top: clamp(4.5rem, 16vw, 6rem);
+  }
+
+  .contact-email-copy__button {
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+
+  .contact-email-copy__address {
+    overflow-wrap: anywhere;
+  }
+
+  .contact-section__row {
+    align-items: flex-start;
+  }
+
+  .contact-section__socials {
+    width: 100%;
   }
 }

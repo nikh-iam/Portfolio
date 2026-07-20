@@ -37,6 +37,8 @@ export default function SignalHeadline({
           '--mask-radius': '0px',
           '--lens-width': '11px',
           '--lens-height': '11px',
+          '--lens-half-width': '5.5px',
+          '--lens-half-height': '5.5px',
           '--lens-rotation': '0deg',
           '--mask-target-radius': `${radius}px`,
           '--mask-overscan': '260px',
