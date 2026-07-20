@@ -78,19 +78,7 @@
   padding-top: 0.875rem;
 }
 
-.skills-section {
-  padding-top: var(--space-section-sm);
-  padding-bottom: var(--space-section-sm);
-}
-
 .contact-section {
   padding-top: var(--space-section-md);
   padding-bottom: var(--space-section-sm);
-}
-
-@media (max-width: 767px) {
-  .skills-section {
-    padding-top: var(--section-space-mobile);
-    padding-bottom: var(--section-space-mobile);
-  }
 }

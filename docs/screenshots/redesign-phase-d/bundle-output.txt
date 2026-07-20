@@ -1,0 +1,2 @@
+Homepage First Load JS: 128 kB
+Previous Phase C baseline: 137 kB

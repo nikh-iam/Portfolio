@@ -3,6 +3,7 @@
 @import './typography.css';
 @import './home.css';
 @import './selected-systems.css';
+@import './practice-territory.css';
 @import './motion.css';
 
 @tailwind base;

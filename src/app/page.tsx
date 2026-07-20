@@ -2,8 +2,8 @@ import React from 'react';
 import type { Metadata } from 'next';
 import HeroScene from '@/components/home/HeroScene';
 import SelectedSystemsScene from '@/components/home/SelectedSystemsScene';
-import EngineeringProfile from '@/components/home/EngineeringProfile';
-import EngineeringSkillsArchive from '@/components/home/EngineeringSkillsArchive';
+import EngineeringPractice from '@/components/home/EngineeringPractice';
+import TechnicalTerritory from '@/components/home/TechnicalTerritory';
 import ExperienceTimeline from '@/components/home/ExperienceTimeline';
 import Principles from '@/components/home/Principles';
 import ContactSection from '@/components/home/ContactSection';
@@ -74,8 +74,8 @@ export default function HomePage() {
       />
       <HeroScene />
       <SelectedSystemsScene />
-      <EngineeringProfile />
-      <EngineeringSkillsArchive />
+      <EngineeringPractice />
+      <TechnicalTerritory />
       <ExperienceTimeline />
       <Principles />
       <ContactSection />
