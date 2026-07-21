@@ -1,0 +1,5 @@
+{
+  "method": "chrome-headless-screenshot with virtual-time-budget",
+  "dynamicHover": "not synthesized; active/hover filenames are section-state captures",
+  "console": "not available in screenshot mode"
+}

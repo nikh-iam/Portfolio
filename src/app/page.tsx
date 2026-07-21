@@ -1,11 +1,10 @@
 import React from 'react';
 import type { Metadata } from 'next';
-import Hero from '@/components/home/Hero';
-import SelectedWork from '@/components/home/SelectedWork';
-import EngineeringProfile from '@/components/home/EngineeringProfile';
-import EngineeringSkillsArchive from '@/components/home/EngineeringSkillsArchive';
+import HeroScene from '@/components/home/HeroScene';
+import SelectedSystemsScene from '@/components/home/SelectedSystemsScene';
+import EngineeringPractice from '@/components/home/EngineeringPractice';
+import TechnicalTerritory from '@/components/home/TechnicalTerritory';
 import ExperienceTimeline from '@/components/home/ExperienceTimeline';
-import Principles from '@/components/home/Principles';
 import ContactSection from '@/components/home/ContactSection';
 import StructuredData from '@/components/seo/StructuredData';
 import { profile } from '@/data/profile';
@@ -72,12 +71,11 @@ export default function HomePage() {
           ],
         }}
       />
-      <Hero />
-      <SelectedWork />
-      <EngineeringProfile />
-      <EngineeringSkillsArchive />
+      <HeroScene />
+      <SelectedSystemsScene />
+      <EngineeringPractice />
+      <TechnicalTerritory />
       <ExperienceTimeline />
-      <Principles />
       <ContactSection />
     </main>
   );

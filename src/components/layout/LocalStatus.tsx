@@ -86,7 +86,7 @@ export default function LocalStatus({
     <p className={cn('local-status metadata', className)} aria-label={`Local status: ${label}`}>
       <span className="local-status__dot" aria-hidden="true" />
       <span>{compact ? 'Kerala' : 'Kerala, IN'}</span>
-      <span aria-hidden="true">—</span>
+      <span aria-hidden="true">-</span>
       <span className="local-status__time">{time || (compact ? '--:--' : '--:--:--')}</span>
       <span>IST</span>
     </p>

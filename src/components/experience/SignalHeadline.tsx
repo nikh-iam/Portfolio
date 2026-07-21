@@ -35,6 +35,12 @@ export default function SignalHeadline({
           '--mask-x': '-1000px',
           '--mask-y': '-1000px',
           '--mask-radius': '0px',
+          '--lens-width': '11px',
+          '--lens-height': '11px',
+          '--lens-half-width': '5.5px',
+          '--lens-half-height': '5.5px',
+          '--lens-radius': '28% 34% 30% 38% / 34% 28% 38% 30%',
+          '--lens-rotation': '0deg',
           '--mask-target-radius': `${radius}px`,
           '--mask-overscan': '260px',
         } as CSSProperties
@@ -55,7 +61,7 @@ export default function SignalHeadline({
         ))}
       </Component>
       <div className={cn('signal-headline__paint', alternateClassName)} aria-hidden="true">
-        <div className={cn('signal-headline__text', className)}>
+        <div className={cn('signal-headline__text signal-headline__paint-content', className)}>
           {Array.from({ length: lineCount }).map((_, index) => (
             <span
               key={`${alternateLines[index] ?? ''}-${index}`}

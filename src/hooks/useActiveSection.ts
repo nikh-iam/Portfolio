@@ -4,12 +4,17 @@ import { useEffect, useMemo, useState } from 'react';
 import { usePathname } from 'next/navigation';
 
 export const sectionGroups = [
-  { active: 'hero', ids: ['hero'], label: 'Index' },
   { active: 'work', ids: ['work'], label: 'Work' },
+  { active: 'practice', ids: ['profile'], label: 'Practice' },
   {
-    active: 'profile',
-    ids: ['profile', 'capabilities', 'experience', 'principles'],
-    label: 'Profile',
+    active: 'stack',
+    ids: ['capabilities'],
+    label: 'Stack',
+  },
+  {
+    active: 'experience',
+    ids: ['experience'],
+    label: 'Experience',
   },
   { active: 'contact', ids: ['contact'], label: 'Contact' },
 ] as const;
@@ -21,13 +26,13 @@ export type ActiveSectionId = (typeof sectionGroups)[number]['active'];
 function getRouteActiveSection(pathname: string): ActiveSectionId {
   if (pathname === '/archive' || pathname.startsWith('/work/')) return 'work';
   if (pathname === '/contact') return 'contact';
-  return 'hero';
+  return 'work';
 }
 
 export function useActiveSection() {
   const pathname = usePathname();
   const [activeId, setActiveId] = useState<ActiveSectionId>(() =>
-    pathname === '/' ? 'hero' : getRouteActiveSection(pathname)
+    pathname === '/' ? 'work' : getRouteActiveSection(pathname)
   );
   const [activeIndex, setActiveIndex] = useState(0);
 
@@ -67,7 +72,7 @@ export function useActiveSection() {
       const current = sectionElements
         .filter((section) => section.element.offsetTop <= probe)
         .at(-1);
-      const nextId = current?.active ?? 'hero';
+      const nextId = current?.active ?? 'work';
       const nextIndex = current ? orderedSectionIds.indexOf(current.id) : 0;
 
       setActiveId(nextId);

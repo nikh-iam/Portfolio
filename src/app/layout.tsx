@@ -6,6 +6,7 @@ import SiteHeader from '@/components/layout/SiteHeader';
 import SiteFooter from '@/components/layout/SiteFooter';
 import SiteGrain from '@/components/layout/SiteGrain';
 import ExperienceLayer from '@/components/experience/ExperienceLayer';
+import GsapProvider from '@/components/motion/GsapProvider';
 import { SmoothScrollProvider } from '@/components/providers/SmoothScrollProvider';
 import { getSiteUrl } from '@/lib/env';
 
@@ -43,16 +44,18 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <a className="skip-link" href="#main-content">
           Skip to content
         </a>
-        <SmoothScrollProvider>
-          <div className="site-shell">
-            <div className="structural-grid" aria-hidden="true" />
-            <SiteHeader />
-            {children}
-            <SiteFooter />
-            <SiteGrain />
-            <ExperienceLayer />
-          </div>
-        </SmoothScrollProvider>
+        <GsapProvider>
+          <SmoothScrollProvider>
+            <div className="site-shell">
+              <div className="structural-grid" aria-hidden="true" />
+              <SiteHeader />
+              {children}
+              <SiteFooter />
+              <SiteGrain />
+              <ExperienceLayer />
+            </div>
+          </SmoothScrollProvider>
+        </GsapProvider>
       </body>
     </html>
   );

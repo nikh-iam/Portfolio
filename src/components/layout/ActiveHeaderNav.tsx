@@ -14,7 +14,7 @@ export default function ActiveHeaderNav() {
   const { activeId } = useActiveSection();
 
   return (
-    <nav className="hidden md:block" aria-label="Primary navigation">
+    <nav className="site-nav-links hidden md:flex" aria-label="Primary navigation">
       <ul className="site-nav-list">
         {links.map((link) => {
           const active = activeId === link.id;
@@ -23,15 +23,12 @@ export default function ActiveHeaderNav() {
             <li key={link.href}>
               <Link
                 href={link.href}
-                data-cursor="default"
+                data-cursor="link"
                 aria-current={active ? 'page' : undefined}
                 className={cn('site-nav-track metadata', active && 'is-active')}
               >
+                <span className="site-nav-track__marker" aria-hidden="true" />
                 <span className="site-nav-track__label">{link.label}</span>
-                <span className="site-nav-track__rail" aria-hidden="true">
-                  <span className="site-nav-track__fill" />
-                  <span className="site-nav-track__node" />
-                </span>
               </Link>
             </li>
           );

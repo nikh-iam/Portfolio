@@ -3,18 +3,27 @@
 import { ReactLenis, useLenis } from 'lenis/react';
 import { useEffect, useState, type ReactNode } from 'react';
 import { useMotionMode } from '@/hooks/useMotionMode';
+import { getGsap } from '@/lib/gsap';
 
 function LenisRuntimeMarker() {
   const lenis = useLenis();
 
   useEffect(() => {
     if (!lenis) return undefined;
+    const { gsap, ScrollTrigger } = getGsap();
+
+    const updateScrollTrigger = () => ScrollTrigger.update();
+    const tick = (time: number) => lenis.raf(time * 1000);
+
+    lenis.on('scroll', updateScrollTrigger);
+    gsap.ticker.add(tick);
     document.documentElement.dataset.lenisState = 'active';
     lenis.start();
 
     return () => {
+      lenis.off('scroll', updateScrollTrigger);
+      gsap.ticker.remove(tick);
       delete document.documentElement.dataset.lenisState;
-      lenis.start();
     };
   }, [lenis]);
 
@@ -44,7 +53,7 @@ export function SmoothScrollProvider({ children }: { children: ReactNode }) {
           offset: -72,
           duration: 0.9,
         },
-        autoRaf: true,
+        autoRaf: false,
         prevent: (node) => node.hasAttribute('data-lenis-prevent'),
         stopInertiaOnNavigate: true,
       }}
