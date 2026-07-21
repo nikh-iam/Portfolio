@@ -8,7 +8,8 @@ import LocalStatus from './LocalStatus';
 const links = [
   { label: 'Work', href: '/#work' },
   { label: 'Practice', href: '/#profile' },
-  { label: 'About', href: '/#experience' },
+  { label: 'Stack', href: '/#capabilities' },
+  { label: 'Experience', href: '/#experience' },
   { label: 'Contact', href: '/#contact' },
 ];
 

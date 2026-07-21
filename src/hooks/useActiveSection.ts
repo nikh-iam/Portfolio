@@ -5,11 +5,16 @@ import { usePathname } from 'next/navigation';
 
 export const sectionGroups = [
   { active: 'work', ids: ['work'], label: 'Work' },
-  { active: 'practice', ids: ['profile', 'capabilities'], label: 'Practice' },
+  { active: 'practice', ids: ['profile'], label: 'Practice' },
   {
-    active: 'about',
-    ids: ['experience', 'principles'],
-    label: 'About',
+    active: 'stack',
+    ids: ['capabilities'],
+    label: 'Stack',
+  },
+  {
+    active: 'experience',
+    ids: ['experience'],
+    label: 'Experience',
   },
   { active: 'contact', ids: ['contact'], label: 'Contact' },
 ] as const;

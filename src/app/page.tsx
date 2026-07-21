@@ -5,7 +5,6 @@ import SelectedSystemsScene from '@/components/home/SelectedSystemsScene';
 import EngineeringPractice from '@/components/home/EngineeringPractice';
 import TechnicalTerritory from '@/components/home/TechnicalTerritory';
 import ExperienceTimeline from '@/components/home/ExperienceTimeline';
-import Principles from '@/components/home/Principles';
 import ContactSection from '@/components/home/ContactSection';
 import StructuredData from '@/components/seo/StructuredData';
 import { profile } from '@/data/profile';
@@ -77,7 +76,6 @@ export default function HomePage() {
       <EngineeringPractice />
       <TechnicalTerritory />
       <ExperienceTimeline />
-      <Principles />
       <ContactSection />
     </main>
   );

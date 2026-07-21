@@ -17,7 +17,6 @@ export default function HeroPortrait() {
         ) : null}
         <span className="hero-scene__registration" aria-hidden="true" />
       </div>
-      <figcaption className="hero-scene__caption metadata">PORTRAIT / MONOCHROME SIGNAL</figcaption>
     </figure>
   );
 }

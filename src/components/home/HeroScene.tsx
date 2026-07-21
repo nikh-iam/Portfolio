@@ -26,10 +26,10 @@ export default function HeroScene() {
           </div>
 
           <div className="hero-scene__summary">
-            <p>
+            {/* <p>
               Backend platforms, healthcare workflows, cloud infrastructure and applied computer
               vision.
-            </p>
+            </p> */}
             <div className="hero-scene__actions">
               <a href="#work" data-cursor="link">
                 VIEW SELECTED SYSTEMS
