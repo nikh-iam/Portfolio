@@ -186,6 +186,11 @@
   left: var(--mask-overscan);
   top: var(--mask-overscan);
   width: calc(100% - (var(--mask-overscan) * 2));
+  color: var(--background);
+}
+
+.signal-headline__paint .signal-headline__paint-line {
+  color: var(--background);
 }
 
 @media (min-width: 1100px) and (hover: hover) and (pointer: fine) {
