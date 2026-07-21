@@ -5,11 +5,13 @@ export type CursorVelocity = {
 
 export const SIGNAL_LENS = {
   dotRadius: 5.5,
-  minWidth: 164,
-  maxWidth: 190,
-  minHeight: 138,
-  maxHeight: 162,
-  velocityStretch: 0.004,
+  minWidth: 188,
+  maxWidth: 220,
+  minHeight: 154,
+  maxHeight: 184,
+  velocityStretch: 0.006,
+  offsetFactor: 0.012,
+  maxOffset: 12,
   rotationFactor: 0,
 } as const;
 
@@ -35,6 +37,8 @@ export function getLensShape(velocity: CursorVelocity) {
     -0.18,
     0.18
   );
+  const offsetX = clamp(-velocity.x * SIGNAL_LENS.offsetFactor, -SIGNAL_LENS.maxOffset, SIGNAL_LENS.maxOffset);
+  const offsetY = clamp(-velocity.y * SIGNAL_LENS.offsetFactor, -SIGNAL_LENS.maxOffset, SIGNAL_LENS.maxOffset);
 
-  return { width, height, rotation };
+  return { width, height, offsetX, offsetY, rotation };
 }

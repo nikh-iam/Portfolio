@@ -12,7 +12,7 @@ type CoordinateCursorProps = {
 
 type CursorKind = 'default' | 'text' | 'link' | 'project' | 'open' | 'next' | 'submit' | 'input';
 type CursorVisualMode = CursorKind | 'lens';
-type CursorPhase = 'default' | 'expanding' | 'lens' | 'shrinking';
+type CursorPhase = 'default' | 'expanding' | 'lens' | 'shrinking' | 'reentering';
 
 type MaskBound = {
   headline: HTMLElement;
@@ -47,6 +47,11 @@ type GeometryState = {
 const MASK_OVERSCAN = 260;
 const DEFAULT_BLOB_SIZE = 22;
 const MASK_LEAVE_GRACE = 55;
+const FOLLOWER_EASE = 0.28;
+const FOLLOWER_EPSILON = 0.18;
+const LENS_EXPAND_DURATION = 0.18;
+const LENS_SHRINK_DURATION = 0.22;
+const BLOB_REENTRY_DELAY = 0.14;
 const hiddenSelector = 'input, textarea, select, [contenteditable="true"]';
 
 const blobScales = [1, 1.08, 0.94] as const;
@@ -54,7 +59,7 @@ const blobDurations = [0, 0.1, 0.16] as const;
 const blobEases = ['power3.out', 'power2.out', 'power2.out'] as const;
 
 const DEFAULT_BORDER_RADIUS = '28% 34% 30% 38% / 34% 28% 38% 30%';
-const LENS_BORDER_RADIUS = '18% 24% 20% 26% / 24% 18% 28% 20%';
+const LENS_BORDER_RADIUS = '22% 30% 24% 34% / 30% 22% 36% 26%';
 
 const defaultGeometry: CursorGeometry = {
   width: DEFAULT_BLOB_SIZE,
@@ -210,6 +215,7 @@ function clearMask(mask: HTMLElement) {
   mask.style.setProperty('--lens-height', `${DEFAULT_BLOB_SIZE}px`);
   mask.style.setProperty('--lens-half-width', `${DEFAULT_BLOB_SIZE / 2}px`);
   mask.style.setProperty('--lens-half-height', `${DEFAULT_BLOB_SIZE / 2}px`);
+  mask.style.setProperty('--lens-radius', DEFAULT_BORDER_RADIUS);
   mask.style.setProperty('--mask-reveal-opacity', '0');
 }
 
@@ -218,6 +224,8 @@ export default function CoordinateCursor({ mode }: CoordinateCursorProps) {
   const cursorBlobsRef = useRef<Array<HTMLDivElement | null>>([]);
   const labelRef = useRef<HTMLSpanElement | null>(null);
   const livePointRef = useRef({ x: -100, y: -100 });
+  const followerPointRef = useRef({ x: -100, y: -100 });
+  const visualLagRef = useRef({ x: 0, y: 0 });
   const previousPointRef = useRef({ x: -100, y: -100, time: 0 });
   const velocityRef = useRef<CursorVelocity>({ x: 0, y: 0 });
   const maskBoundsRef = useRef<MaskBound[]>([]);
@@ -225,6 +233,7 @@ export default function CoordinateCursor({ mode }: CoordinateCursorProps) {
   const phaseRef = useRef<CursorPhase>('default');
   const currentModeRef = useRef<CursorVisualMode>('default');
   const leaveTimerRef = useRef<number | null>(null);
+  const reentryTimerRef = useRef<number | null>(null);
   const frameRef = useRef<number | null>(null);
   const geometryTweenRef = useRef<gsap.core.Tween | null>(null);
   const scheduleRef = useRef<((point: PointerPoint) => void) | null>(null);
@@ -232,6 +241,7 @@ export default function CoordinateCursor({ mode }: CoordinateCursorProps) {
   const ySettersRef = useRef<Array<(value: number) => void>>([]);
   const labelXSetterRef = useRef<((value: number) => void) | null>(null);
   const labelYSetterRef = useRef<((value: number) => void) | null>(null);
+  const labelTextRef = useRef('');
   const geometryRef = useRef<GeometryState>({
     width: defaultGeometry.width,
     height: defaultGeometry.height,
@@ -290,6 +300,12 @@ export default function CoordinateCursor({ mode }: CoordinateCursorProps) {
       leaveTimerRef.current = null;
     };
 
+    const cancelReentryTimer = () => {
+      if (reentryTimerRef.current === null) return;
+      window.clearTimeout(reentryTimerRef.current);
+      reentryTimerRef.current = null;
+    };
+
     const refreshMaskBounds = () => {
       maskBoundsRef.current = Array.from(document.querySelectorAll<HTMLElement>('[data-mask-line]'))
         .map((line) => {
@@ -312,23 +328,36 @@ export default function CoordinateCursor({ mode }: CoordinateCursorProps) {
       if (!mask) return;
       const rect = mask.getBoundingClientRect();
       const geometry = geometryRef.current;
-      const x = livePointRef.current.x - rect.left + MASK_OVERSCAN;
-      const y = livePointRef.current.y - rect.top + MASK_OVERSCAN;
+      const lens = getLensShape(velocityRef.current);
+      const x = followerPointRef.current.x + lens.offsetX - rect.left + MASK_OVERSCAN;
+      const y = followerPointRef.current.y + lens.offsetY - rect.top + MASK_OVERSCAN;
       mask.style.setProperty('--mask-x', `${x}px`);
       mask.style.setProperty('--mask-y', `${y}px`);
       mask.style.setProperty('--lens-width', `${geometry.width}px`);
       mask.style.setProperty('--lens-height', `${geometry.height}px`);
       mask.style.setProperty('--lens-half-width', `${geometry.width / 2}px`);
       mask.style.setProperty('--lens-half-height', `${geometry.height / 2}px`);
+      mask.style.setProperty('--lens-radius', LENS_BORDER_RADIUS);
       mask.style.setProperty('--mask-reveal-opacity', String(geometry.paintOpacity));
     };
 
     const writeGeometry = (geometry: CursorGeometry) => {
       cursor.dataset.cursorKind = geometry.mode;
-      labelNode.textContent = geometry.label;
+      if (labelTextRef.current !== geometry.label) {
+        labelTextRef.current = geometry.label;
+        labelNode.textContent = geometry.label;
+        gsap.to(labelNode, {
+          opacity: geometry.label ? 1 : 0,
+          duration: geometry.label ? 0.16 : 0.1,
+          ease: 'power2.out',
+          overwrite: 'auto',
+        });
+      }
 
       cursorBlobs.forEach((blob, index) => {
         const scale = blobScales[index] ?? 1;
+        const stretchX = geometry.mode === 'lens' ? 0 : Math.min(12, Math.abs(visualLagRef.current.x) * 0.1);
+        const stretchY = geometry.mode === 'lens' ? 0 : Math.min(9, Math.abs(visualLagRef.current.y) * 0.075);
         const opacity =
           index === 0
             ? geometryRef.current.primaryOpacity
@@ -337,18 +366,11 @@ export default function CoordinateCursor({ mode }: CoordinateCursorProps) {
               : geometryRef.current.tertiaryOpacity;
 
         gsap.set(blob, {
-          width: Math.max(2, geometryRef.current.width * scale),
-          height: Math.max(2, geometryRef.current.height * scale),
+          width: Math.max(2, geometryRef.current.width * scale + stretchX),
+          height: Math.max(2, geometryRef.current.height * scale + stretchY),
           borderRadius: geometry.borderRadius,
           opacity: selectionActive() ? Math.min(opacity, 0.2) : opacity,
         });
-      });
-
-      gsap.to(labelNode, {
-        opacity: geometry.label ? 1 : 0,
-        duration: geometry.label ? 0.16 : 0.1,
-        ease: 'power2.out',
-        overwrite: 'auto',
       });
 
       writeMask(activeMaskRef.current);
@@ -372,7 +394,7 @@ export default function CoordinateCursor({ mode }: CoordinateCursorProps) {
         tertiaryOpacity: geometry.tertiaryOpacity,
         paintOpacity: geometry.paintOpacity,
         duration,
-        ease: 'power3.out',
+        ease: phase === 'shrinking' ? 'power2.out' : 'power3.out',
         overwrite: 'auto',
         onUpdate: () => writeGeometry(geometry),
         onComplete: () => {
@@ -404,11 +426,12 @@ export default function CoordinateCursor({ mode }: CoordinateCursorProps) {
         clearMask(activeMaskRef.current);
       }
 
+      cancelReentryTimer();
       activeMaskRef.current = headline;
       headline.dataset.maskState = phaseRef.current === 'lens' ? 'masked' : 'expanding';
 
       if (currentModeRef.current !== 'lens') {
-        animateGeometry(resolveCursorGeometry('lens', velocityRef.current), 0.34, 'expanding', () => {
+        animateGeometry(resolveCursorGeometry('lens', velocityRef.current), LENS_EXPAND_DURATION, 'expanding', () => {
           if (activeMaskRef.current !== headline) return;
           phaseRef.current = 'lens';
           cursor.dataset.cursorPhase = 'lens';
@@ -429,18 +452,20 @@ export default function CoordinateCursor({ mode }: CoordinateCursorProps) {
       const target = document.elementFromPoint(livePointRef.current.x, livePointRef.current.y);
       const nextKind = resolveCursorKind(target instanceof Element ? target : null);
       const maskCollapseGeometry: CursorGeometry = {
-        ...resolveCursorGeometry('lens', velocityRef.current),
+        ...resolveCursorGeometry('default', velocityRef.current),
         width: DEFAULT_BLOB_SIZE,
         height: DEFAULT_BLOB_SIZE,
         borderRadius: DEFAULT_BORDER_RADIUS,
-        primaryOpacity: 0,
-        secondaryOpacity: 0,
-        tertiaryOpacity: 0,
-        paintOpacity: 1,
+        paintOpacity: 0,
       };
 
       mask.dataset.maskState = 'returning';
-      animateGeometry(maskCollapseGeometry, 0.42, 'shrinking', () => {
+      cancelReentryTimer();
+      reentryTimerRef.current = window.setTimeout(() => {
+        reentryTimerRef.current = null;
+        cursor.dataset.cursorPhase = 'reentering';
+      }, BLOB_REENTRY_DELAY);
+      animateGeometry(maskCollapseGeometry, LENS_SHRINK_DURATION, 'shrinking', () => {
         if (activeMaskRef.current) {
           clearMask(activeMaskRef.current);
           activeMaskRef.current = null;
@@ -450,12 +475,11 @@ export default function CoordinateCursor({ mode }: CoordinateCursorProps) {
         const finalKind =
           nextKind === 'input' || nextKind === 'text' || selectionActive() ? 'default' : nextKind;
         const defaultCursorGeometry = resolveCursorGeometry('default', velocityRef.current);
-        animateGeometry(defaultCursorGeometry, 0.1, 'default', () => {
-          const finalGeometry = resolveCursorGeometry(finalKind, velocityRef.current);
-          if (finalGeometry.mode !== 'default') {
-            animateGeometry(finalGeometry, 0.18, 'default');
-          }
-        });
+        writeGeometry(defaultCursorGeometry);
+        const finalGeometry = resolveCursorGeometry(finalKind, velocityRef.current);
+        if (finalGeometry.mode !== 'default') {
+          animateGeometry(finalGeometry, 0.18, 'default');
+        }
       });
     };
 
@@ -468,8 +492,15 @@ export default function CoordinateCursor({ mode }: CoordinateCursorProps) {
     };
 
     const update = () => {
-      frameRef.current = null;
       const { x, y } = livePointRef.current;
+      const follower = followerPointRef.current;
+      follower.x += (x - follower.x) * FOLLOWER_EASE;
+      follower.y += (y - follower.y) * FOLLOWER_EASE;
+      visualLagRef.current = {
+        x: x - follower.x,
+        y: y - follower.y,
+      };
+
       const target = document.elementFromPoint(x, y);
       const targetElement = target instanceof Element ? target : null;
       const hide = !targetElement || document.documentElement.dataset.routeTransition === 'active';
@@ -477,23 +508,39 @@ export default function CoordinateCursor({ mode }: CoordinateCursorProps) {
 
       cursor.dataset.cursorHidden = hide ? 'true' : 'false';
       document.documentElement.classList.toggle('custom-cursor-ready', !hide);
-      moveVisuals(x, y);
+      moveVisuals(follower.x, follower.y);
+
+      const modeGeometry = resolveCursorGeometry(currentModeRef.current, velocityRef.current);
+      if (phaseRef.current === 'lens') {
+        geometryRef.current.width = modeGeometry.width;
+        geometryRef.current.height = modeGeometry.height;
+        writeGeometry(modeGeometry);
+      } else if (phaseRef.current === 'default') {
+        writeGeometry(modeGeometry);
+      }
 
       if (maskTarget) {
         activateMask(maskTarget.headline);
-        return;
-      }
-
-      if (activeMaskRef.current) {
+      } else if (activeMaskRef.current) {
         scheduleMaskExit();
+      } else {
+        const kind = selectionActive() ? 'default' : resolveCursorKind(targetElement);
+        const geometry = resolveCursorGeometry(kind, velocityRef.current);
+        if (geometry.mode !== currentModeRef.current) {
+          animateGeometry(geometry, geometry.mode === 'default' ? 0.2 : 0.24, 'default');
+        }
+      }
+
+      const stillSettling =
+        Math.abs(visualLagRef.current.x) > FOLLOWER_EPSILON ||
+        Math.abs(visualLagRef.current.y) > FOLLOWER_EPSILON;
+
+      if (stillSettling) {
+        frameRef.current = window.requestAnimationFrame(update);
         return;
       }
 
-      const kind = selectionActive() ? 'default' : resolveCursorKind(targetElement);
-      const geometry = resolveCursorGeometry(kind, velocityRef.current);
-      if (geometry.mode !== currentModeRef.current) {
-        animateGeometry(geometry, geometry.mode === 'default' ? 0.2 : 0.24, 'default');
-      }
+      frameRef.current = null;
     };
 
     scheduleRef.current = (nextPoint: PointerPoint) => {
@@ -527,6 +574,7 @@ export default function CoordinateCursor({ mode }: CoordinateCursorProps) {
       if (frameRef.current !== null) window.cancelAnimationFrame(frameRef.current);
       scheduleRef.current = null;
       cancelLeaveTimer();
+      cancelReentryTimer();
       geometryTweenRef.current?.kill();
       window.removeEventListener('scroll', refreshMaskBounds);
       window.removeEventListener('resize', refreshMaskBounds);
