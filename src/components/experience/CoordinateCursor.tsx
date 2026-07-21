@@ -45,16 +45,16 @@ type GeometryState = {
 };
 
 const MASK_OVERSCAN = 260;
-const DEFAULT_BLOB_SIZE = 20;
+const DEFAULT_BLOB_SIZE = 22;
 const MASK_LEAVE_GRACE = 55;
 const hiddenSelector = 'input, textarea, select, [contenteditable="true"]';
 
 const blobScales = [1, 1.08, 0.94] as const;
-const blobDurations = [0.055, 0.13, 0.21] as const;
+const blobDurations = [0, 0.1, 0.16] as const;
 const blobEases = ['power3.out', 'power2.out', 'power2.out'] as const;
 
-const DEFAULT_BORDER_RADIUS = '42% 48% 44% 50% / 48% 42% 52% 46%';
-const LENS_BORDER_RADIUS = '34% 42% 38% 46% / 44% 36% 48% 40%';
+const DEFAULT_BORDER_RADIUS = '28% 34% 30% 38% / 34% 28% 38% 30%';
+const LENS_BORDER_RADIUS = '18% 24% 20% 26% / 24% 18% 28% 20%';
 
 const defaultGeometry: CursorGeometry = {
   width: DEFAULT_BLOB_SIZE,
@@ -62,7 +62,7 @@ const defaultGeometry: CursorGeometry = {
   borderRadius: DEFAULT_BORDER_RADIUS,
   label: '',
   mode: 'default',
-  primaryOpacity: 0.82,
+  primaryOpacity: 0.92,
   secondaryOpacity: 0.24,
   tertiaryOpacity: 0.14,
   paintOpacity: 0,
@@ -132,8 +132,8 @@ function resolveCursorGeometry(kind: CursorVisualMode, velocity: CursorVelocity)
       borderRadius: LENS_BORDER_RADIUS,
       label: '',
       mode: 'lens',
-      primaryOpacity: 0.12,
-      secondaryOpacity: 0.06,
+      primaryOpacity: 0,
+      secondaryOpacity: 0,
       tertiaryOpacity: 0,
       paintOpacity: 1,
     };
@@ -281,14 +281,8 @@ export default function CoordinateCursor({ mode }: CoordinateCursorProps) {
         ease: blobEases[index] ?? 'power2.out',
       })
     );
-    labelXSetterRef.current = gsap.quickTo(labelNode, 'x', {
-      duration: blobDurations[0],
-      ease: 'power3.out',
-    });
-    labelYSetterRef.current = gsap.quickTo(labelNode, 'y', {
-      duration: blobDurations[0],
-      ease: 'power3.out',
-    });
+    labelXSetterRef.current = (value: number) => gsap.set(labelNode, { x: value });
+    labelYSetterRef.current = (value: number) => gsap.set(labelNode, { y: value });
 
     const cancelLeaveTimer = () => {
       if (leaveTimerRef.current === null) return;
@@ -368,6 +362,7 @@ export default function CoordinateCursor({ mode }: CoordinateCursorProps) {
     ) => {
       currentModeRef.current = geometry.mode;
       phaseRef.current = phase;
+      cursor.dataset.cursorPhase = phase;
       geometryTweenRef.current?.kill();
       geometryTweenRef.current = gsap.to(geometryRef.current, {
         width: geometry.width,
@@ -389,8 +384,14 @@ export default function CoordinateCursor({ mode }: CoordinateCursorProps) {
     };
 
     const moveVisuals = (x: number, y: number) => {
-      xSettersRef.current.forEach((setter) => setter(x));
-      ySettersRef.current.forEach((setter) => setter(y));
+      cursorBlobs.forEach((blob, index) => {
+        if (index === 0) {
+          gsap.set(blob, { x, y });
+          return;
+        }
+        xSettersRef.current[index]?.(x);
+        ySettersRef.current[index]?.(y);
+      });
       labelXSetterRef.current?.(x);
       labelYSetterRef.current?.(y);
       writeMask(activeMaskRef.current);
@@ -410,10 +411,12 @@ export default function CoordinateCursor({ mode }: CoordinateCursorProps) {
         animateGeometry(resolveCursorGeometry('lens', velocityRef.current), 0.34, 'expanding', () => {
           if (activeMaskRef.current !== headline) return;
           phaseRef.current = 'lens';
+          cursor.dataset.cursorPhase = 'lens';
           headline.dataset.maskState = 'masked';
         });
       } else {
         phaseRef.current = 'lens';
+        cursor.dataset.cursorPhase = 'lens';
         headline.dataset.maskState = 'masked';
         writeGeometry(resolveCursorGeometry('lens', velocityRef.current));
       }
@@ -425,23 +428,34 @@ export default function CoordinateCursor({ mode }: CoordinateCursorProps) {
 
       const target = document.elementFromPoint(livePointRef.current.x, livePointRef.current.y);
       const nextKind = resolveCursorKind(target instanceof Element ? target : null);
-      const nextGeometry = resolveCursorGeometry('default', velocityRef.current);
+      const maskCollapseGeometry: CursorGeometry = {
+        ...resolveCursorGeometry('lens', velocityRef.current),
+        width: DEFAULT_BLOB_SIZE,
+        height: DEFAULT_BLOB_SIZE,
+        borderRadius: DEFAULT_BORDER_RADIUS,
+        primaryOpacity: 0,
+        secondaryOpacity: 0,
+        tertiaryOpacity: 0,
+        paintOpacity: 1,
+      };
 
       mask.dataset.maskState = 'returning';
-      animateGeometry(nextGeometry, 0.42, 'shrinking', () => {
+      animateGeometry(maskCollapseGeometry, 0.42, 'shrinking', () => {
         if (activeMaskRef.current) {
           clearMask(activeMaskRef.current);
           activeMaskRef.current = null;
         }
         phaseRef.current = 'default';
+        cursor.dataset.cursorPhase = 'default';
         const finalKind =
           nextKind === 'input' || nextKind === 'text' || selectionActive() ? 'default' : nextKind;
-        const finalGeometry = resolveCursorGeometry(finalKind, velocityRef.current);
-        if (finalGeometry.mode !== 'default') {
-          animateGeometry(finalGeometry, 0.18, 'default');
-        } else {
-          currentModeRef.current = 'default';
-        }
+        const defaultCursorGeometry = resolveCursorGeometry('default', velocityRef.current);
+        animateGeometry(defaultCursorGeometry, 0.1, 'default', () => {
+          const finalGeometry = resolveCursorGeometry(finalKind, velocityRef.current);
+          if (finalGeometry.mode !== 'default') {
+            animateGeometry(finalGeometry, 0.18, 'default');
+          }
+        });
       });
     };
 
@@ -502,6 +516,7 @@ export default function CoordinateCursor({ mode }: CoordinateCursorProps) {
 
     refreshMaskBounds();
     writeGeometry(defaultGeometry);
+    cursor.dataset.cursorPhase = 'default';
     document.documentElement.classList.add('custom-cursor-ready');
     window.addEventListener('scroll', refreshMaskBounds, { passive: true });
     window.addEventListener('resize', refreshMaskBounds);
@@ -535,23 +550,31 @@ export default function CoordinateCursor({ mode }: CoordinateCursorProps) {
     >
       <svg className="coordinate-cursor__filter" aria-hidden="true">
         <filter id="coordinate-cursor-blob" x="-50%" y="-50%" width="200%" height="200%">
-          <feGaussianBlur in="SourceGraphic" result="blur" stdDeviation="13" />
+          <feGaussianBlur in="SourceGraphic" result="blur" stdDeviation="7" />
           <feColorMatrix
             in="blur"
-            values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 28 -8"
+            values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 20 -7"
           />
         </filter>
       </svg>
       <div className="coordinate-cursor__blob-field">
-        {Array.from({ length: 3 }).map((_, index) => (
-          <div
-            key={index}
-            ref={(node) => {
-              cursorBlobsRef.current[index] = node;
-            }}
-            className="coordinate-cursor__blob"
-          />
-        ))}
+        <div className="coordinate-cursor__trail-field">
+          {[1, 2].map((index) => (
+            <div
+              key={index}
+              ref={(node) => {
+                cursorBlobsRef.current[index] = node;
+              }}
+              className="coordinate-cursor__blob coordinate-cursor__blob--trail"
+            />
+          ))}
+        </div>
+        <div
+          ref={(node) => {
+            cursorBlobsRef.current[0] = node;
+          }}
+          className="coordinate-cursor__blob coordinate-cursor__blob--primary"
+        />
       </div>
       <span ref={labelRef} className="coordinate-cursor__label" />
     </div>

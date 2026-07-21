@@ -5,10 +5,10 @@ export type CursorVelocity = {
 
 export const SIGNAL_LENS = {
   dotRadius: 5.5,
-  minWidth: 124,
-  maxWidth: 146,
-  minHeight: 108,
-  maxHeight: 126,
+  minWidth: 164,
+  maxWidth: 190,
+  minHeight: 138,
+  maxHeight: 162,
   velocityStretch: 0.004,
   rotationFactor: 0,
 } as const;

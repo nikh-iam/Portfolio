@@ -60,7 +60,7 @@ export default function SignalHeadline({
         ))}
       </Component>
       <div className={cn('signal-headline__paint', alternateClassName)} aria-hidden="true">
-        <div className={cn('signal-headline__text', className)}>
+        <div className={cn('signal-headline__text signal-headline__paint-content', className)}>
           {Array.from({ length: lineCount }).map((_, index) => (
             <span
               key={`${alternateLines[index] ?? ''}-${index}`}
